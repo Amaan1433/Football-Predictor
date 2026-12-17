@@ -20,6 +20,23 @@ python -m pytest tests        # leakage, feature, model and secret-handling test
 python -m src.api_client usage   # API call usage report
 ```
 
+## App (browser UI)
+
+```
+python -m streamlit run app.py
+```
+
+Opens a local page in the browser with:
+- **API meter** (sidebar): Highlightly calls left today (the stricter of our own count and the
+  provider's rate-limit header) and an offline switch (cached data only, 0 calls).
+- **Predict**: competition and team, then the next match's probabilities, expected goals, likeliest
+  scores, ratings, qualification odds (knockouts), recent form and head-to-head. Before each run
+  the page shows how many calls it needs, counted from the cache (`src/budget.py`: listing pages
+  older than 12 h, uncached match stats / extra-time details); the button is disabled when that is
+  more than what is left. **Download PDF** exports the report (`src/report_pdf.py`).
+- **Dashboard**: every prediction made in the app (`data/predictions/history.csv`), graded once the
+  match is in the cached results: whether the most likely outcome happened and its RPS.
+
 ## Predict a team's next match
 
 ```
@@ -263,5 +280,9 @@ src/names_europe.py club identities across leagues and sources
 src/europe.py      UCL + domestic tables, validation
 src/euro_elo.py    cross-league Elo + tuning
 src/ucl.py         UCL match models, tie probabilities, backtest
+src/budget.py      API meter: calls left today, cost of a run counted from the cache
+src/history.py     prediction log and outcome grading
+src/report_pdf.py  PDF export of a prediction
+app.py             Streamlit UI (meter, predict, dashboard, PDF)
 tests/             leakage, feature, model, tie-logic and secret tests
 ```

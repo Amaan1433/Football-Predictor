@@ -262,90 +262,105 @@ def last_results(played: pd.DataFrame, club: str, n: int = 5) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def predict_ucl(team_text: str, offline: bool = False, now: pd.Timestamp | None = None,
-                refresh_leagues: bool = False) -> int:
-    """Run the full Champions League prediction for one club. Returns a process exit code."""
+def ucl_report(team_text: str, offline: bool = False, now: pd.Timestamp | None = None,
+               refresh_leagues: bool = False) -> dict:
+    """Forecast a club's next Champions League fixture as a report dict (keys: see src.predict.laliga_report).
+
+    Raises ClubNotFoundError or src.predict.NoFixtureError.
+    """
+    from src.predict import NoFixtureError, top_scores
+
     now = now or pd.Timestamp(datetime.now(timezone.utc))
     today = now.tz_localize(None).normalize() if now.tzinfo else now.normalize()
     calls = 0 if offline else refresh_ucl(refresh_leagues)
     played, fixtures = load_euro_matches(), load_ucl_fixtures()
     clubs = season_clubs(played, fixtures)
-    try:
-        club = resolve_club(team_text, clubs)
-    except ClubNotFoundError as e:
-        print(e)
-        return 2
+    club = resolve_club(team_text, clubs)
     name = clubs.set_index("club_id").name[club]
 
     mine = fixtures[(fixtures.home_id == club) | (fixtures.away_id == club)].sort_values("date")
     overdue, upcoming = mine[mine.date < today], mine[mine.date >= today]
+    warnings = []
     if len(overdue):
-        print(f"WARNING: {len(overdue)} fixture(s) for {name} are past their date but have no result "
-              "(postponed, or data not refreshed): "
-              + "; ".join(f"{r.home_raw} v {r.away_raw} {r.date:%Y-%m-%d}" for r in overdue.itertuples()))
+        warnings.append(f"{len(overdue)} fixture(s) for {name} are past their date but have no result "
+                        "(postponed, or data not refreshed): "
+                        + "; ".join(f"{r.home_raw} v {r.away_raw} {r.date:%Y-%m-%d}" for r in overdue.itertuples()))
     if upcoming.empty:
         status = ("was eliminated in qualifying" if not clubs.set_index("club_id").in_main[club]
                   else "has no upcoming fixture in the published schedule")
-        print(f"{name} {status} ({UCL_SEASON} Champions League). Not guessing.")
-        return 1
+        raise NoFixtureError(f"{name} {status} ({UCL_SEASON} Champions League). Not guessing.")
     fixture = upcoming.iloc[0]
     before = played[played.date < fixture.date]
     fc = forecast(before, fixtures, fixture)
-    pr, grid, r = fc["proba"], fc["grid"], fc["row"].iloc[0]
-    top = np.dstack(np.unravel_index(np.argsort(grid, axis=None)[::-1][:3], grid.shape))[0]
+    r = fc["row"].iloc[0]
     home, away = fixture.home_raw, fixture.away_raw
 
-    print(f"\n{home} vs {away}{' (neutral venue)' if fixture.neutral else ''}")
-    print(f"Champions League {fixture.season}, {fixture.stage}, {fixture.date:%a %d %b %Y}")
     countries = {fixture.home_id.split(':')[0], fixture.away_id.split(':')[0]}
     latest = ", ".join(f"{c} {before[before.competition == c].date.max():%Y-%m-%d}" for c in sorted(countries)
                        if (before.competition == c).any())
-    print(f"Data: latest league results {latest or 'n/a'}; latest UCL result "
-          f"{before[before.competition.isin(['UCL', 'UCLQ'])].date.max():%Y-%m-%d}; Highlightly calls this run: {calls}\n")
-
-    width = max(len(home), len(away), 4) + 6
-    print("90 minutes:")
-    for label, prob in zip([f"{home} win", "Draw", f"{away} win"], pr):
-        print(f"  {label:<{width}} {prob:6.1%}")
-    print(f"\n  Expected goals: {home} {fc['xg_home']:.2f} - {fc['xg_away']:.2f} {away}")
-    print("  Most likely scores: " + ", ".join(f"{i}-{j} ({grid[i, j]:.0%})" for i, j in top))
     league = lambda cid: LEAGUE_NAMES.get(cid.split(":")[0], cid.split(":")[0])  # noqa: E731
-    print(f"  Rating (cross-league Elo): {home} {r.home_elo:.0f} ({league(fixture.home_id)}), "
-          f"{away} {r.away_elo:.0f} ({league(fixture.away_id)})")
 
-    if fc["role"] == "league":
-        print("\n  League-phase match: qualification depends on the whole 36-team table (not modelled here).")
-    else:
-        ph = fc["p_home_through"]
+    through = None
+    if fc["role"] != "league":
         what = {"single": "single match: extra time, then penalties if level",
                 "leg1": "first leg of two; return leg at " + away,
                 "leg2_pending": "second leg; first leg at " + away + " not played yet",
                 "leg2": "second leg; first leg {0} {1}-{2} {3}".format(
                     fc["first_leg"].home_raw, int(fc["first_leg"].home_goals), int(fc["first_leg"].away_goals),
                     fc["first_leg"].away_raw)}[fc["role"]]
-        print(f"\nTo qualify ({what}):")
-        print(f"  {home:<{width}} {ph:6.1%}\n  {away:<{width}} {1 - ph:6.1%}")
+        through = {"desc": what, "home": float(fc["p_home_through"])}
 
-    print("\nDomestic league (context only, not a model input):")
+    context = []
     for cid, label in ((fixture.home_id, home), (fixture.away_id, away)):
         c = league_context(before, cid, fixture.season)
         if c is None:
-            print(f"  {label}: league not covered by our data")
+            context.append(f"{label}: league not covered by our data")
             continue
         l3 = ", ".join(f"{x.result} {x.score} {'v' if x.venue == 'H' else 'at'} {x.opponent}" for x in c["last3"].itertuples())
-        print(f"  {label}: {_ordinal(c['pos'])} of {c['of']} in the {c['league']} ({c['pts']} pts from {c['played']}, "
-              f"GD {c['gd']:+d}); last 3: {l3}")
+        context.append(f"{label}: {_ordinal(c['pos'])} of {c['of']} in the {c['league']} ({c['pts']} pts from "
+                       f"{c['played']}, GD {c['gd']:+d}); last 3: {l3}")
 
-    for cid, label in ((fixture.home_id, home), (fixture.away_id, away)):
-        lr = last_results(before, cid)
-        print(f"\nLast 5 results, {label} ({''.join(lr.result)}):")
-        print(lr.to_string(index=False))
     h2h = before[before.competition.isin(["UCL", "UCLQ"])
                  & (((before.home_id == fixture.home_id) & (before.away_id == fixture.away_id))
                     | ((before.home_id == fixture.away_id) & (before.away_id == fixture.home_id)))]
-    print(f"\nChampions League meetings since {FIRST_UCL_SEASON}: "
-          + ("; ".join(f"{m.date:%Y-%m-%d} {m.home_raw} {int(m.home_goals)}-{int(m.away_goals)} {m.away_raw}"
-                       for m in h2h.tail(6).itertuples()) or "none"))
-    print("\nNote: based on past results only - no lineups, injuries or odds. Backtest 2019-20..2025-26: "
-          "RPS 0.190, log loss 0.908 per match; treat as rough probabilities, not certainties.")
+    team = home if club == fixture.home_id else away
+    return {
+        "competition": "Champions League", "team": team, "home": home, "away": away,
+        "title": f"{home} vs {away}{' (neutral venue)' if fixture.neutral else ''}",
+        "when": f"{fixture.date:%a %d %b %Y}", "kickoff_date": fixture.date.date().isoformat(),
+        "stage": fixture.stage, "season": fixture.season,
+        "proba": [float(x) for x in fc["proba"]], "xg_home": fc["xg_home"], "xg_away": fc["xg_away"],
+        "top_scores": top_scores(fc["grid"]),
+        "ratings_label": "Rating (cross-league Elo)", "rating_home": float(r.home_elo), "rating_away": float(r.away_elo),
+        "rating_home_text": f"{home} {r.home_elo:.0f} ({league(fixture.home_id)})",
+        "rating_away_text": f"{away} {r.away_elo:.0f} ({league(fixture.away_id)})",
+        "through": through, "context": context,
+        "last5": {label: last_results(before, cid) for cid, label in ((fixture.home_id, home), (fixture.away_id, away))},
+        "h2h_title": f"Champions League meetings since {FIRST_UCL_SEASON}: "
+                     + ("; ".join(f"{m.date:%Y-%m-%d} {m.home_raw} {int(m.home_goals)}-{int(m.away_goals)} {m.away_raw}"
+                                  for m in h2h.tail(6).itertuples()) or "none"),
+        "h2h": None,
+        "data_note": f"latest league results {latest or 'n/a'}; latest UCL result "
+                     f"{before[before.competition.isin(['UCL', 'UCLQ'])].date.max():%Y-%m-%d}; "
+                     f"Highlightly calls this run: {calls}",
+        "calls": calls, "warnings": warnings,
+        "note": "Based on past results only - no lineups, injuries or odds. Backtest 2019-20..2025-26: "
+                "RPS 0.190, log loss 0.908 per match; treat as rough probabilities, not certainties.",
+    }
+
+
+def predict_ucl(team_text: str, offline: bool = False, now: pd.Timestamp | None = None,
+                refresh_leagues: bool = False) -> int:
+    """Run the full Champions League prediction for one club. Returns a process exit code."""
+    from src.predict import NoFixtureError, print_report
+
+    try:
+        rep = ucl_report(team_text, offline, now, refresh_leagues)
+    except ClubNotFoundError as e:
+        print(e)
+        return 2
+    except NoFixtureError as e:
+        print(e)
+        return 1
+    print_report(rep)
     return 0
