@@ -33,6 +33,13 @@ HIGHLIGHTLY_LALIGA_ID = 119924
 HIGHLIGHTLY_UCL_ID = 2486  # "UEFA Champions League", found via /leagues?leagueName=...
 # Current-season domestic leagues (openfootball lags by weeks); fetched only on request (~22 calls).
 HIGHLIGHTLY_DOMESTIC_IDS = {"ENG": 33973, "GER": 67162, "ITA": 115669, "FRA": 52695, "POR": 80778, "NED": 75672}
+# Domestic cups and lower divisions, found via /leagues?countryCode=ES and GB-ENG.
+# openfootball has the cups up to 2024-25 (no Supercopa at all) and lower divisions up to 2025-26.
+HIGHLIGHTLY_CUP_IDS = {"FA Cup": 39079, "League Cup": 41632, "Copa del Rey": 122477, "Supercopa": 473940}
+HIGHLIGHTLY_LOWER_IDS = {"ENG2": 34824, "ENG3": 35675, "ENG4": 36526, "ENG5": 37377, "ESP2": 120775}
+CUP_SEASONS = {"FA Cup": (2025, 2026), "League Cup": (2025, 2026), "Copa del Rey": (2025, 2026),
+               "Supercopa": tuple(range(2020, 2027))}
+FINISHED_MAX_AGE_H = 24.0 * 365 * 10  # past seasons do not change: effectively cached forever
 HIGHLIGHTLY_MAX_AGE_H = 12.0
 STATS_MAX_CALLS_PER_RUN = 80  # leaves headroom in the 100/day budget for fixture refreshes
 
@@ -204,6 +211,20 @@ def download_openfootball() -> None:
 def download_highlightly_domestic(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
     """Current season of the six non-Spanish leagues from Highlightly (3-4 calls each if the cache is stale)."""
     for league_id in HIGHLIGHTLY_DOMESTIC_IDS.values():
+        download_highlightly_season(CURRENT_SEASON_START, max_age_h, league_id=league_id)
+
+
+def download_highlightly_cups(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
+    """Cup seasons openfootball lacks (1 call per 100 matches; finished seasons are cached forever)."""
+    for cup, seasons in CUP_SEASONS.items():
+        for year in seasons:
+            age = max_age_h if year == CURRENT_SEASON_START else FINISHED_MAX_AGE_H
+            download_highlightly_season(year, age, league_id=HIGHLIGHTLY_CUP_IDS[cup])
+
+
+def download_highlightly_lower(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
+    """Current season of the English tiers 2-5 and Segunda (openfootball lacks most of 2026-27)."""
+    for league_id in HIGHLIGHTLY_LOWER_IDS.values():
         download_highlightly_season(CURRENT_SEASON_START, max_age_h, league_id=league_id)
 
 
