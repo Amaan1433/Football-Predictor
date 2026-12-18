@@ -1,0 +1,1120 @@
+season,competition,stage,home,away,home_tier,away_tier,rule,p_home_through,home_through
+2022-23,League Cup,Round 1,Cambridge United,Millwall FC,3,2,pens,0.3369929376200842,True
+2022-23,League Cup,Round 1,Accrington Stanley,Tranmere Rovers,3,4,pens,0.5909888318871614,False
+2022-23,League Cup,Round 1,Blackpool FC,Barrow AFC,2,4,pens,0.7605447327796114,False
+2022-23,League Cup,Round 1,Bolton Wanderers,Salford City,3,4,pens,0.6377256622955754,True
+2022-23,League Cup,Round 1,Bradford City,Hull City,4,2,pens,0.2742386537596232,True
+2022-23,League Cup,Round 1,Cardiff City,Portsmouth FC,2,3,pens,0.5374296272287756,False
+2022-23,League Cup,Round 1,Charlton Athletic,Queens Park Rangers,3,2,pens,0.4351501835406508,True
+2022-23,League Cup,Round 1,Cheltenham Town,Exeter City,3,3,pens,0.44989885645567396,False
+2022-23,League Cup,Round 1,Crawley Town,Bristol Rovers,4,3,pens,0.35816652951588124,True
+2022-23,League Cup,Round 1,Doncaster Rovers,Lincoln City,4,3,pens,0.40337438062066433,False
+2022-23,League Cup,Round 1,Fleetwood Town,Wigan Athletic,3,2,pens,0.3190369860240064,True
+2022-23,League Cup,Round 1,Forest Green Rovers,Leyton Orient,3,4,pens,0.6020574670506261,True
+2022-23,League Cup,Round 1,Grimsby Town,Crewe Alexandra,4,4,pens,0.5044548473403481,True
+2022-23,League Cup,Round 1,Harrogate Town,Stockport County,4,4,pens,0.41211032682599585,False
+2022-23,League Cup,Round 1,Huddersfield Town,Preston North End,2,2,pens,0.5368377419372635,False
+2022-23,League Cup,Round 1,Ipswich Town,Colchester United,3,4,pens,0.7328067885205019,False
+2022-23,League Cup,Round 1,Luton Town,Newport County,2,4,pens,0.7611325634918187,False
+2022-23,League Cup,Round 1,Mansfield Town,Derby County,4,3,pens,0.4227878895188623,False
+2022-23,League Cup,Round 1,Milton Keynes Dons,Sutton United,3,4,pens,0.6879357494188204,True
+2022-23,League Cup,Round 1,Morecambe FC,Stoke City,3,2,pens,0.2951650329105632,True
+2022-23,League Cup,Round 1,Northampton Town,Wycombe Wanderers,4,3,pens,0.39576109232082735,False
+2022-23,League Cup,Round 1,Norwich City,Birmingham City,2,2,pens,0.6202010755440572,True
+2022-23,League Cup,Round 1,Oxford United,Swansea City,3,2,pens,0.47420356046248163,True
+2022-23,League Cup,Round 1,Reading FC,Stevenage FC,2,4,pens,0.7152398452936334,False
+2022-23,League Cup,Round 1,Rochdale AFC,Burton Albion,4,3,pens,0.43514901772157,True
+2022-23,League Cup,Round 1,Shrewsbury Town,Carlisle United,3,4,pens,0.6544995705004205,True
+2022-23,League Cup,Round 1,Walsall FC,Swindon Town,4,4,pens,0.4505254646889818,True
+2022-23,League Cup,Round 1,AFC Wimbledon,Gillingham FC,4,4,pens,0.5106899407313005,False
+2022-23,League Cup,Round 1,Blackburn Rovers,Hartlepool United,2,4,pens,0.8245938811296106,True
+2022-23,League Cup,Round 1,Coventry City,Bristol City,2,2,pens,0.5929319585856945,False
+2022-23,League Cup,Round 1,Middlesbrough FC,Barnsley FC,2,3,pens,0.6757893171453883,False
+2022-23,League Cup,Round 1,Plymouth Argyle,Peterborough United,3,3,pens,0.5626107065710207,False
+2022-23,League Cup,Round 1,Port Vale FC,Rotherham United,3,2,pens,0.35949811766876705,False
+2022-23,League Cup,Round 1,Sheffield Wednesday,Sunderland AFC,3,2,pens,0.4710195950788479,True
+2022-23,League Cup,Round 1,West Bromwich Albion,Sheffield United,2,2,pens,0.46106590708526535,True
+2022-23,League Cup,Round 2,Barrow AFC,Lincoln City,4,3,pens,0.381007372360753,False
+2022-23,League Cup,Round 2,Bolton Wanderers,Aston Villa,3,1,pens,0.25993447054472174,False
+2022-23,League Cup,Round 2,Bradford City,Blackburn Rovers,4,2,pens,0.2701756901769166,False
+2022-23,League Cup,Round 2,Cambridge United,Southampton FC,3,1,pens,0.22101000391312697,False
+2022-23,League Cup,Round 2,Colchester United,Brentford FC,4,1,pens,0.10063223273366026,False
+2022-23,League Cup,Round 2,Crawley Town,Fulham FC,4,1,pens,0.10267854607373517,True
+2022-23,League Cup,Round 2,Derby County,West Bromwich Albion,3,2,pens,0.41092240485879233,True
+2022-23,League Cup,Round 2,Fleetwood Town,Everton FC,3,1,pens,0.19559833752730077,False
+2022-23,League Cup,Round 2,Gillingham FC,Exeter City,4,3,pens,0.346762918631624,True
+2022-23,League Cup,Round 2,Grimsby Town,Nottingham Forest,4,1,pens,0.13516083538769724,False
+2022-23,League Cup,Round 2,Newport County,Portsmouth FC,4,3,pens,0.30814196419877704,True
+2022-23,League Cup,Round 2,Norwich City,AFC Bournemouth,2,1,pens,0.3583080854866798,False
+2022-23,League Cup,Round 2,Oxford United,Crystal Palace,3,1,pens,0.22669919776256414,False
+2022-23,League Cup,Round 2,Rotherham United,Morecambe FC,2,3,pens,0.760330053600546,False
+2022-23,League Cup,Round 2,Sheffield Wednesday,Rochdale AFC,3,4,pens,0.7944606572071603,True
+2022-23,League Cup,Round 2,Shrewsbury Town,Burnley FC,3,2,pens,0.30204075246068823,False
+2022-23,League Cup,Round 2,Stevenage FC,Peterborough United,4,3,pens,0.33696703001106293,True
+2022-23,League Cup,Round 2,Stockport County,Leicester City,4,1,pens,0.1319401244236436,False
+2022-23,League Cup,Round 2,Walsall FC,Charlton Athletic,4,3,pens,0.34749013918594673,False
+2022-23,League Cup,Round 2,Watford FC,Milton Keynes Dons,2,3,pens,0.5937074703955162,False
+2022-23,League Cup,Round 2,Wolverhampton Wanderers,Preston North End,1,2,pens,0.6876709046098906,True
+2022-23,League Cup,Round 2,Forest Green Rovers,Brighton & Hove Albion,3,1,pens,0.16588490027740083,False
+2022-23,League Cup,Round 2,Leeds United,Barnsley FC,1,3,pens,0.8374445786001277,True
+2022-23,League Cup,Round 2,Tranmere Rovers,Newcastle United,4,1,pens,0.13777071811348585,False
+2022-23,League Cup,Round 2,Wycombe Wanderers,Bristol City,3,2,pens,0.5030017473806355,False
+2022-23,Copa del Rey,Preliminary round,CD Algar,Melilla CD,3,3,et,0.5222882531577436,True
+2022-23,Copa del Rey,Preliminary round,CD Amigó,CD Fuentes,3,3,et,0.5222882531577436,False
+2022-23,Copa del Rey,Preliminary round,CD Autol,Dinamo San Juan,3,3,et,0.5222882531577436,True
+2022-23,Copa del Rey,Preliminary round,UD Barbadás,Atlético de Lugones,3,3,et,0.5222882531577436,True
+2022-23,Copa del Rey,Preliminary round,CD Cazalegas,CD Los Yébenes-San Bruno,3,3,et,0.5222882531577436,True
+2022-23,Copa del Rey,Preliminary round,Ceuta 6 de Junio,CD l'Alcora,3,3,et,0.5045367080012634,False
+2022-23,Copa del Rey,Preliminary round,CFJ Mollerussa,CD Cardassar,3,3,et,0.5199579907011996,True
+2022-23,Copa del Rey,Preliminary round,Montilla CF,CD Rincón,3,3,et,0.5128263565530592,False
+2022-23,Copa del Rey,Preliminary round,CD Santa Amalia,Universitario FC,3,3,et,0.5222882531577436,True
+2022-23,Copa del Rey,Preliminary round,Velarde CF,Turégano CF,3,3,et,0.5222882531577436,True
+2022-23,League Cup,Round 3,AFC Bournemouth,Everton FC,1,1,pens,0.4949313635722161,True
+2022-23,League Cup,Round 3,Brentford FC,Gillingham FC,1,4,pens,0.9188345234328014,False
+2022-23,League Cup,Round 3,Bristol City,Lincoln City,2,3,pens,0.6061417743916631,False
+2022-23,League Cup,Round 3,Burnley FC,Crawley Town,2,4,pens,0.8887775458021192,True
+2022-23,League Cup,Round 3,Leicester City,Newport County,1,4,pens,0.9124005386277205,True
+2022-23,League Cup,Round 3,Milton Keynes Dons,Morecambe FC,3,3,pens,0.6937327785575844,True
+2022-23,League Cup,Round 3,Stevenage FC,Charlton Athletic,4,3,pens,0.3956363264308412,False
+2022-23,League Cup,Round 3,Arsenal FC,Brighton & Hove Albion,1,1,pens,0.6609968767950755,False
+2022-23,League Cup,Round 3,Liverpool FC,Derby County,1,3,pens,0.9339160396798923,True
+2022-23,League Cup,Round 3,Manchester City,Chelsea FC,1,1,pens,0.692870613966887,True
+2022-23,League Cup,Round 3,Newcastle United,Crystal Palace,1,1,pens,0.5728760846323344,True
+2022-23,League Cup,Round 3,Nottingham Forest,Tottenham Hotspur,1,1,pens,0.2963592394838374,True
+2022-23,League Cup,Round 3,Southampton FC,Sheffield Wednesday,1,3,pens,0.6243632200515823,True
+2022-23,League Cup,Round 3,West Ham United,Blackburn Rovers,1,2,pens,0.7092596906749358,False
+2022-23,League Cup,Round 3,Wolverhampton Wanderers,Leeds United,1,1,pens,0.5057110130906564,True
+2022-23,League Cup,Round 3,Manchester United,Aston Villa,1,1,pens,0.6313495610504408,True
+2022-23,Copa del Rey,Round 1,SD Almazán,Atlético Madrid,3,1,et,0.06466774112629513,False
+2022-23,Copa del Rey,Round 1,Arenas de Getxo,CD Lugo,3,2,et,0.4044877455774461,True
+2022-23,Copa del Rey,Round 1,Atlético Saguntino,SD Amorebieta,3,3,et,0.4372195073809705,True
+2022-23,Copa del Rey,Round 1,CD Autol,RCD Mallorca,3,1,et,0.16667569943630195,False
+2022-23,Copa del Rey,Round 1,UD Barbadás,Real Valladolid,3,1,et,0.18484671437287697,False
+2022-23,Copa del Rey,Round 1,SD Beasain,Sporting Gijón,3,2,et,0.3292177540553529,False
+2022-23,Copa del Rey,Round 1,CP Cacereño,Córdoba CF,3,3,et,0.4700215864695957,True
+2022-23,Copa del Rey,Round 1,CDA Navalcarnero,UD Logroñés,3,3,et,0.5273234319150073,False
+2022-23,Copa del Rey,Round 1,CD Coria,CF Fuenlabrada,3,3,et,0.47173882869584777,True
+2022-23,Copa del Rey,Round 1,CD Cristo Atlético,UD Ibiza,3,2,et,0.4444785504381388,False
+2022-23,Copa del Rey,Round 1,CD Fuentes,CA Osasuna,3,1,et,0.15430849908737787,False
+2022-23,Copa del Rey,Round 1,SD Gernika,CD Leganés,3,2,et,0.30489457731415276,True
+2022-23,Copa del Rey,Round 1,CD Guadalajara,SD Ponferradina,3,2,et,0.3692594946415552,True
+2022-23,Copa del Rey,Round 1,CD Guijuelo,Deportivo La Coruña,3,3,et,0.36164578970004946,True
+2022-23,Copa del Rey,Round 1,CD Huétor Tájar,Albacete,3,2,et,0.38983291516621654,False
+2022-23,Copa del Rey,Round 1,CD l'Alcora,Elche CF,3,1,et,0.26334172080613494,False
+2022-23,Copa del Rey,Round 1,CD Manacor,FC Andorra,3,2,et,0.38950710439776237,False
+2022-23,Copa del Rey,Round 1,UE Olot,Levante UD,3,2,et,0.2310940130693459,False
+2022-23,Copa del Rey,Round 1,Racing Rioja CF,Gimnàstic de Tarragona,3,3,et,0.48966849281605185,False
+2022-23,Copa del Rey,Round 1,CD Rincón,Espanyol Barcelona,3,1,et,0.19609518265775883,False
+2022-23,Copa del Rey,Round 1,CD Santa Amalia,Villarreal CF,3,1,et,0.09342943186139924,False
+2022-23,Copa del Rey,Round 1,Sestao River,Racing Ferrol,3,3,et,0.5285047787410464,True
+2022-23,Copa del Rey,Round 1,Utrera CD,AD Ceuta FC,3,3,et,0.5222882531577436,False
+2022-23,Copa del Rey,Round 1,CD Alfaro,FC Cartagena,3,2,et,0.29514451637826483,False
+2022-23,Copa del Rey,Round 1,CD Algar,RC Celta,3,1,et,0.19533839815679932,False
+2022-23,Copa del Rey,Round 1,UD Alzira,Athletic Bilbao,3,1,et,0.09739424402885528,False
+2022-23,Copa del Rey,Round 1,CD Arenteiro,UD Almería,3,1,et,0.18408644605595487,True
+2022-23,Copa del Rey,Round 1,CD Arnedo,Atlético Baleares,3,3,et,0.48459290539497335,True
+2022-23,Copa del Rey,Round 1,CD Atlético Paso,Real Murcia,3,3,et,0.5222882531577436,True
+2022-23,Copa del Rey,Round 1,CD Cazalegas,Real Sociedad,3,1,et,0.09240772017506052,False
+2022-23,Copa del Rey,Round 1,CFJ Mollerussa,Rayo Vallecano,3,1,et,0.1604939773783612,False
+2022-23,Copa del Rey,Round 1,CA Cirbonero,CF Intercity,3,3,et,0.5222882531577436,False
+2022-23,Copa del Rey,Round 1,Coruxo FC,CD Eldense,3,3,et,0.5181712112859904,False
+2022-23,Copa del Rey,Round 1,CD Diocesano,Real Zaragoza,3,2,et,0.3578713469248347,True
+2022-23,Copa del Rey,Round 1,Gimnástica Torrelavega,Real Oviedo,3,2,et,0.3150407490779238,False
+2022-23,Copa del Rey,Round 1,Hércules CF,CF La Nucía,3,3,et,0.5107868048072038,False
+2022-23,Copa del Rey,Round 1,CD Ibiza,Rayo Majadahonda,2,3,et,0.550628320787053,True
+2022-23,Copa del Rey,Round 1,Juventud Torremolinos,SD Huesca,3,2,et,0.29399500016705477,True
+2022-23,Copa del Rey,Round 1,Las Rozas CF,SD Eibar,3,2,et,0.2586702337122813,False
+2022-23,Copa del Rey,Round 1,CD Lealtad,CD Tenerife,3,2,et,0.32050673423271026,False
+2022-23,Copa del Rey,Round 1,Lleida Esportiu,CD Alavés,3,2,et,0.2584877561169393,False
+2022-23,Copa del Rey,Round 1,CE Manresa,Pontevedra CF,3,3,et,0.4986473884270245,False
+2022-23,Copa del Rey,Round 1,Ourense CF,AD Alcorcón,3,3,et,0.49321166969947494,False
+2022-23,Copa del Rey,Round 1,Peña Deportiva,Málaga CF,3,2,et,0.4790252549966129,False
+2022-23,Copa del Rey,Round 1,Quintanar del Rey,Girona FC,3,1,et,0.19030246439348997,False
+2022-23,Copa del Rey,Round 1,Real Unión,Cádiz CF,3,1,et,0.2051983395341193,True
+2022-23,Copa del Rey,Round 1,Recreativo Huelva,Burgos CF,3,2,et,0.44436418620074764,False
+2022-23,Copa del Rey,Round 1,AD San Juan,CD Numancia,3,3,et,0.3797215965183579,False
+2022-23,Copa del Rey,Round 1,CD San Roque,Getafe CF,3,1,et,0.18024680439298021,False
+2022-23,Copa del Rey,Round 1,CD Teruel,UD Las Palmas,3,2,et,0.2584952038918493,False
+2022-23,Copa del Rey,Round 1,Unión Adarve,Linares Deportivo,3,3,et,0.499407073461903,False
+2022-23,Copa del Rey,Round 1,Utebo FC,Mérida AD,3,3,et,0.5222882531577436,False
+2022-23,Copa del Rey,Round 1,Velarde CF,Sevilla FC,3,1,et,0.10755830140206799,False
+2022-23,Copa del Rey,Round 1,CF Vimenor,CD Mirandés,3,2,et,0.3843746706271186,False
+2022-23,Copa del Rey,Round 1,Yeclano Deportivo,Granada CF,3,2,et,0.26389478632892993,False
+2022-23,Copa del Rey,Round 2,AD Alcorcón,FC Cartagena,3,2,et,0.3480024548477255,False
+2022-23,Copa del Rey,Round 2,CD Atlético Paso,Espanyol Barcelona,3,1,et,0.18246452142642045,False
+2022-23,Copa del Rey,Round 2,CD Diocesano,Getafe CF,3,1,et,0.19757578281436003,False
+2022-23,Copa del Rey,Round 2,CD Guadalajara,Elche CF,3,1,et,0.24855102687805902,False
+2022-23,Copa del Rey,Round 2,CD Guijuelo,Villarreal CF,3,1,et,0.09629352078164784,False
+2022-23,Copa del Rey,Round 2,CF Intercity,CD Mirandés,3,2,et,0.3482826415835482,True
+2022-23,Copa del Rey,Round 2,Real Unión,RCD Mallorca,3,1,et,0.1644542824565829,False
+2022-23,Copa del Rey,Round 2,Sestao River,Athletic Bilbao,3,1,et,0.10514616052224796,False
+2022-23,League Cup,Round of 16,Milton Keynes Dons,Leicester City,3,1,pens,0.19432771855279873,False
+2022-23,League Cup,Round of 16,Newcastle United,AFC Bournemouth,1,1,pens,0.6430081299179199,True
+2022-23,League Cup,Round of 16,Southampton FC,Lincoln City,1,3,pens,0.7671828106502656,True
+2022-23,League Cup,Round of 16,Wolverhampton Wanderers,Gillingham FC,1,4,pens,0.9021855585980461,True
+2022-23,Copa del Rey,Round 2,Arenas de Getxo,Real Valladolid,3,1,et,0.18071654325018827,False
+2022-23,Copa del Rey,Round 2,CD Arnedo,CA Osasuna,3,1,et,0.13888124155944934,False
+2022-23,Copa del Rey,Round 2,Atlético Saguntino,Rayo Vallecano,3,1,et,0.15629514209517037,False
+2022-23,Copa del Rey,Round 2,AD Ceuta FC,UD Ibiza,3,2,et,0.46057544382040094,True
+2022-23,Copa del Rey,Round 2,CD Coria,Real Sociedad,3,1,et,0.0965410035809311,False
+2022-23,Copa del Rey,Round 2,CD Ibiza,SD Eibar,2,2,et,0.2666997962623463,True
+2022-23,Copa del Rey,Round 2,Juventud Torremolinos,Sevilla FC,3,1,et,0.10203254766707053,False
+2022-23,Copa del Rey,Round 2,Levante UD,FC Andorra,2,2,et,0.7079639726765026,True
+2022-23,Copa del Rey,Round 2,UD Logroñés,Albacete,3,2,et,0.4153876618476854,True
+2022-23,Copa del Rey,Round 2,Mérida AD,CD Alavés,3,2,et,0.28730410306378645,False
+2022-23,Copa del Rey,Round 2,CD Numancia,Sporting Gijón,3,2,et,0.48304024568550097,False
+2022-23,Copa del Rey,Round 2,Pontevedra CF,CD Tenerife,3,2,et,0.347212049627466,True
+2022-23,League Cup,Round of 16,Blackburn Rovers,Nottingham Forest,2,1,pens,0.3860806970590334,False
+2022-23,League Cup,Round of 16,Charlton Athletic,Brighton & Hove Albion,3,1,pens,0.16087345949181875,True
+2022-23,League Cup,Round of 16,Manchester United,Burnley FC,1,2,pens,0.6828157038178312,True
+2022-23,Copa del Rey,Round 2,CD Arenteiro,Atlético Madrid,3,1,et,0.0776644860298734,False
+2022-23,Copa del Rey,Round 2,CP Cacereño,Girona FC,3,1,et,0.1952972256705644,True
+2022-23,Copa del Rey,Round 2,CD Eldense,Burgos CF,3,2,et,0.3075565182853508,True
+2022-23,Copa del Rey,Round 2,SD Gernika,RC Celta,3,1,et,0.1792096209401622,False
+2022-23,Copa del Rey,Round 2,Gimnàstic de Tarragona,Málaga CF,3,2,et,0.47699699599873124,True
+2022-23,Copa del Rey,Round 2,CF La Nucía,UD Las Palmas,3,2,et,0.24651116488351874,True
+2022-23,Copa del Rey,Round 2,Linares Deportivo,Racing Santander,3,2,et,0.4644319923300325,True
+2022-23,Copa del Rey,Round 2,Real Oviedo,Granada CF,2,2,et,0.4567709810010566,True
+2022-23,League Cup,Round of 16,Manchester City,Liverpool FC,1,1,pens,0.6019021442764925,True
+2022-23,Copa del Rey,Round 3,CP Cacereño,Real Madrid,3,1,et,0.03326757886473721,False
+2022-23,Copa del Rey,Round 3,FC Cartagena,Villarreal CF,2,1,et,0.2076651726348946,False
+2022-23,Copa del Rey,Round 3,AD Ceuta FC,Elche CF,3,1,et,0.25350452205186363,True
+2022-23,Copa del Rey,Round 3,Espanyol Barcelona,RC Celta,1,1,et,0.5136906393017998,True
+2022-23,Copa del Rey,Round 3,CF La Nucía,Valencia CF,3,1,et,0.1342851631017129,False
+2022-23,Copa del Rey,Round 3,Levante UD,Getafe CF,2,1,et,0.4824173952533243,True
+2022-23,Copa del Rey,Round 3,Sporting Gijón,Rayo Vallecano,2,1,et,0.3165167819586364,True
+2022-23,Copa del Rey,Round 3,CD Alavés,Real Valladolid,2,1,et,0.3821251323173449,True
+2022-23,Copa del Rey,Round 3,CF Intercity,FC Barcelona,3,1,et,0.037565949938462254,False
+2022-23,Copa del Rey,Round 3,Linares Deportivo,Sevilla FC,3,1,et,0.12358401870635247,False
+2022-23,Copa del Rey,Round 3,UD Logroñés,Real Sociedad,3,1,et,0.0979054577280311,False
+2022-23,Copa del Rey,Round 3,Pontevedra CF,RCD Mallorca,3,1,et,0.20170991779337816,False
+2022-23,Copa del Rey,Round 3,Real Oviedo,Atlético Madrid,2,1,et,0.17884978454464368,False
+2022-23,Copa del Rey,Round 3,CD Eldense,Athletic Bilbao,3,1,et,0.09900976846066775,False
+2022-23,Copa del Rey,Round 3,Gimnàstic de Tarragona,CA Osasuna,3,1,et,0.17918692212265838,False
+2022-23,Copa del Rey,Round 3,CD Ibiza,Real Betis,2,1,et,0.11473918759459556,False
+2022-23,League Cup,Quarterfinals,Manchester United,Charlton Athletic,1,3,pens,0.9133728640389975,True
+2022-23,League Cup,Quarterfinals,Newcastle United,Leicester City,1,1,pens,0.5897055803599187,True
+2022-23,League Cup,Quarterfinals,Nottingham Forest,Wolverhampton Wanderers,1,1,pens,0.5029745840795932,True
+2022-23,League Cup,Quarterfinals,Southampton FC,Manchester City,1,1,pens,0.13925668641221695,True
+2022-23,Supercopa,Semi-finals,Real Madrid,Valencia,1,1,et,0.8012859383081573,True
+2022-23,Supercopa,Semi-finals,Real Betis,Barcelona,1,1,et,0.42348970957842946,False
+2022-23,Supercopa,Final,Real Madrid,Barcelona,1,1,et,0.5758128514495066,False
+2022-23,Copa del Rey,Round of 16,CD Alavés,Sevilla FC,2,1,et,0.26647709338478903,False
+2022-23,Copa del Rey,Round of 16,Real Sociedad,RCD Mallorca,1,1,et,0.7095578523884583,True
+2022-23,Copa del Rey,Round of 16,Athletic Bilbao,Espanyol Barcelona,1,1,et,0.6515538142130496,True
+2022-23,Copa del Rey,Round of 16,Levante UD,Atlético Madrid,2,1,et,0.28038443447210565,False
+2022-23,Copa del Rey,Round of 16,Real Betis,CA Osasuna,1,1,et,0.6550261233354995,False
+2022-23,Copa del Rey,Round of 16,Sporting Gijón,Valencia CF,2,1,et,0.27008348177680563,False
+2022-23,Copa del Rey,Round of 16,AD Ceuta FC,FC Barcelona,3,1,et,0.03565188616337761,False
+2022-23,Copa del Rey,Round of 16,Villarreal CF,Real Madrid,1,1,et,0.37221357555220796,False
+2022-23,Copa del Rey,Quarterfinals,FC Barcelona,Real Sociedad,1,1,et,0.6691794097704937,True
+2022-23,Copa del Rey,Quarterfinals,CA Osasuna,Sevilla FC,1,1,et,0.4280630961002306,True
+2022-23,Copa del Rey,Quarterfinals,Real Madrid,Atlético Madrid,1,1,et,0.6262373663401801,True
+2022-23,Copa del Rey,Quarterfinals,Valencia CF,Athletic Bilbao,1,1,et,0.4782704150651852,False
+2022-23,League Cup,Final,Manchester United,Newcastle United,1,1,et,0.6652374648091688,True
+2022-23,FA Cup,Round of 16,Bristol City,Manchester City,2,1,et,0.05203472759121896,False
+2022-23,FA Cup,Round of 16,Fulham FC,Leeds United,1,1,et,0.625002353594265,True
+2022-23,FA Cup,Round of 16,Leicester City,Blackburn Rovers,1,2,et,0.7562357704209804,False
+2022-23,FA Cup,Round of 16,Stoke City,Brighton & Hove Albion,2,1,et,0.19214621688101458,False
+2022-23,FA Cup,Round of 16,Burnley FC,Fleetwood Town,2,3,et,0.8713182324545395,True
+2022-23,FA Cup,Round of 16,Manchester United,West Ham United,1,1,et,0.7453238936771693,True
+2022-23,FA Cup,Round of 16,Sheffield United,Tottenham Hotspur,2,1,et,0.28644155158560086,True
+2022-23,FA Cup,Round of 16,Southampton FC,Grimsby Town,1,4,et,0.8654120372765833,False
+2022-23,FA Cup,Quarterfinals,Manchester City,Burnley FC,1,2,et,0.8503032981950621,True
+2022-23,FA Cup,Quarterfinals,Brighton & Hove Albion,Grimsby Town,1,4,et,0.9576206956387838,True
+2022-23,FA Cup,Quarterfinals,Manchester United,Fulham FC,1,1,et,0.7239607360946223,True
+2022-23,FA Cup,Quarterfinals,Sheffield United,Blackburn Rovers,2,2,et,0.6478767710873173,True
+2022-23,FA Cup,Semifinals,Manchester City,Sheffield United,1,2,et,0.9180012635514702,True
+2022-23,FA Cup,Semifinals,Brighton & Hove Albion,Manchester United,1,1,et,0.48081708309314763,False
+2022-23,Copa del Rey,Final,Real Madrid,CA Osasuna,1,1,et,0.8246527780822834,True
+2022-23,FA Cup,Final,Manchester City,Manchester United,1,1,et,0.750310920380527,True
+2023-24,League Cup,Round 1,Accrington Stanley,Bradford City,4,4,pens,0.4896337036674696,False
+2023-24,League Cup,Round 1,Barnsley FC,Tranmere Rovers,3,4,pens,0.7503426924547916,False
+2023-24,League Cup,Round 1,Blackburn Rovers,Walsall FC,2,4,pens,0.7997738948416077,True
+2023-24,League Cup,Round 1,Bolton Wanderers,Barrow AFC,3,4,pens,0.7570850642094048,True
+2023-24,League Cup,Round 1,Cheltenham Town,Birmingham City,3,2,pens,0.4126566854718192,False
+2023-24,League Cup,Round 1,Derby County,Blackpool FC,3,3,pens,0.571026705093969,False
+2023-24,League Cup,Round 1,Exeter City,Crawley Town,3,4,pens,0.6984362256651931,True
+2023-24,League Cup,Round 1,Forest Green Rovers,Portsmouth FC,4,3,pens,0.2727319073968907,False
+2023-24,League Cup,Round 1,Gillingham FC,Southampton FC,4,2,pens,0.24253842918826896,True
+2023-24,League Cup,Round 1,Harrogate Town,Carlisle United,4,3,pens,0.4108283291714794,True
+2023-24,League Cup,Round 1,Huddersfield Town,Middlesbrough FC,2,2,pens,0.4448319800544489,False
+2023-24,League Cup,Round 1,Hull City,Doncaster Rovers,2,4,pens,0.7940935023101854,False
+2023-24,League Cup,Round 1,Mansfield Town,Grimsby Town,4,4,pens,0.5798629925833303,True
+2023-24,League Cup,Round 1,Millwall FC,Reading FC,2,3,pens,0.6770639382122078,False
+2023-24,League Cup,Round 1,Milton Keynes Dons,Wycombe Wanderers,4,3,pens,0.4663404502524435,False
+2023-24,League Cup,Round 1,Newport County,Charlton Athletic,4,3,pens,0.37927774859698316,True
+2023-24,League Cup,Round 1,Notts County,Lincoln City,4,3,pens,0.496980643867481,False
+2023-24,League Cup,Round 1,Peterborough United,Swindon Town,3,4,pens,0.7019393409840805,True
+2023-24,League Cup,Round 1,Plymouth Argyle,Leyton Orient,2,3,pens,0.7072268754576961,True
+2023-24,League Cup,Round 1,Port Vale FC,Fleetwood Town,3,3,pens,0.43596001798096895,True
+2023-24,League Cup,Round 1,Preston North End,Salford City,2,4,pens,0.6828148476700014,False
+2023-24,League Cup,Round 1,Rotherham United,Morecambe FC,2,4,pens,0.7000871087285905,True
+2023-24,League Cup,Round 1,Sheffield Wednesday,Stockport County,2,4,pens,0.7192646362697577,True
+2023-24,League Cup,Round 1,Stevenage FC,Watford FC,3,2,pens,0.38101539267219753,True
+2023-24,League Cup,Round 1,Stoke City,West Bromwich Albion,2,2,pens,0.5197476742909382,True
+2023-24,League Cup,Round 1,Sunderland AFC,Crewe Alexandra,2,4,pens,0.8111722668558586,False
+2023-24,League Cup,Round 1,Sutton United,Cambridge United,4,3,pens,0.45928685089739396,True
+2023-24,League Cup,Round 1,Swansea City,Northampton Town,2,3,pens,0.67721035812004,True
+2023-24,League Cup,Round 1,Wrexham AFC,Wigan Athletic,4,3,pens,0.5017911456926449,True
+2023-24,League Cup,Round 1,Bristol City,Oxford United,2,3,pens,0.654972909619511,True
+2023-24,League Cup,Round 1,Burton Albion,Leicester City,3,2,pens,0.23550253768357218,False
+2023-24,League Cup,Round 1,Cardiff City,Colchester United,2,4,pens,0.7362359079355185,True
+2023-24,League Cup,Round 1,Ipswich Town,Bristol Rovers,2,3,pens,0.7881198319741265,True
+2023-24,League Cup,Round 1,Leeds United,Shrewsbury Town,2,3,pens,0.7193185206591988,True
+2023-24,League Cup,Round 1,AFC Wimbledon,Coventry City,4,2,pens,0.20999518410672557,True
+2023-24,League Cup,Round 1,Queens Park Rangers,Norwich City,2,2,pens,0.42133278122275974,False
+2023-24,League Cup,Round 2,Birmingham City,Cardiff City,2,2,pens,0.5745997539510848,False
+2023-24,League Cup,Round 2,Bolton Wanderers,Middlesbrough FC,3,2,pens,0.4728713779253239,False
+2023-24,League Cup,Round 2,Bristol City,Norwich City,2,2,pens,0.46940649779820476,False
+2023-24,League Cup,Round 2,Exeter City,Stevenage FC,3,3,pens,0.5480481056300073,True
+2023-24,League Cup,Round 2,Fulham FC,Tottenham Hotspur,1,1,pens,0.4307225450817645,True
+2023-24,League Cup,Round 2,Luton Town,Gillingham FC,1,4,pens,0.8320527800926787,True
+2023-24,League Cup,Round 2,Newport County,Brentford FC,4,1,pens,0.10598212281554109,False
+2023-24,League Cup,Round 2,Plymouth Argyle,Crystal Palace,2,1,pens,0.33344175529760767,False
+2023-24,League Cup,Round 2,Port Vale FC,Crewe Alexandra,3,4,pens,0.6192252881482689,True
+2023-24,League Cup,Round 2,Portsmouth FC,Peterborough United,3,3,pens,0.5451344670830969,False
+2023-24,League Cup,Round 2,Reading FC,Ipswich Town,3,2,pens,0.30047586214585786,False
+2023-24,League Cup,Round 2,Salford City,Leeds United,4,2,pens,0.27272973022598074,True
+2023-24,League Cup,Round 2,Sheffield Wednesday,Mansfield Town,2,4,pens,0.6981519126410943,False
+2023-24,League Cup,Round 2,Stoke City,Rotherham United,2,2,pens,0.5960054507120579,True
+2023-24,League Cup,Round 2,Swansea City,AFC Bournemouth,2,1,pens,0.3890949798630417,False
+2023-24,League Cup,Round 2,Tranmere Rovers,Leicester City,4,2,pens,0.15034963861370948,False
+2023-24,League Cup,Round 2,Wolverhampton Wanderers,Blackpool FC,1,3,pens,0.8073749431576164,True
+2023-24,League Cup,Round 2,Wrexham AFC,Bradford City,4,4,pens,0.6068674218278696,False
+2023-24,League Cup,Round 2,Wycombe Wanderers,Sutton United,3,4,pens,0.719226727747771,False
+2023-24,League Cup,Round 2,Chelsea FC,AFC Wimbledon,1,4,pens,0.9357058405656938,True
+2023-24,League Cup,Round 2,Doncaster Rovers,Everton FC,4,1,pens,0.11740163812947862,False
+2023-24,League Cup,Round 2,Harrogate Town,Blackburn Rovers,4,2,pens,0.2323254514936717,False
+2023-24,League Cup,Round 2,Nottingham Forest,Burnley FC,1,1,pens,0.459347892631991,False
+2023-24,League Cup,Round 2,Sheffield United,Lincoln City,1,3,pens,0.7705244905689435,False
+2023-24,League Cup,Round 3,Bradford City,Middlesbrough FC,4,2,pens,0.3165551366005862,False
+2023-24,League Cup,Round 3,Exeter City,Luton Town,3,1,pens,0.29719388230648397,True
+2023-24,League Cup,Round 3,Ipswich Town,Wolverhampton Wanderers,2,1,pens,0.47504898802137774,True
+2023-24,League Cup,Round 3,Manchester United,Crystal Palace,1,1,pens,0.6460501654461355,True
+2023-24,League Cup,Round 3,Mansfield Town,Peterborough United,4,3,pens,0.4545484315929311,True
+2023-24,League Cup,Round 3,Port Vale FC,Sutton United,3,4,pens,0.666730920288,True
+2023-24,League Cup,Round 3,Salford City,Burnley FC,4,1,pens,0.135497513234918,False
+2023-24,League Cup,Round 3,Aston Villa,Everton FC,1,1,pens,0.6633108852887266,False
+2023-24,League Cup,Round 3,Blackburn Rovers,Cardiff City,2,2,pens,0.5643324877157604,True
+2023-24,League Cup,Round 3,AFC Bournemouth,Stoke City,1,2,pens,0.689809205243619,True
+2023-24,League Cup,Round 3,Brentford FC,Arsenal FC,1,1,pens,0.37546815808213796,False
+2023-24,League Cup,Round 3,Chelsea FC,Brighton & Hove Albion,1,1,pens,0.4151452227655945,True
+2023-24,League Cup,Round 3,Fulham FC,Norwich City,1,2,pens,0.7293152633345656,True
+2023-24,League Cup,Round 3,Lincoln City,West Ham United,3,1,pens,0.21761382788631384,False
+2023-24,League Cup,Round 3,Liverpool FC,Leicester City,1,2,pens,0.7719024637331197,True
+2023-24,League Cup,Round 3,Newcastle United,Manchester City,1,1,pens,0.3144723990629217,True
+2023-24,Copa del Rey,Preliminary round,Ceuta 6 de Junio,CD Buñol,3,3,et,0.47794965393922206,False
+2023-24,Copa del Rey,Preliminary round,CP Mijas Las Lagunas,Chiclana CF,3,3,et,0.524205284192512,False
+2023-24,Copa del Rey,Preliminary round,CD Pradejón,Atlético de Lugones,3,3,et,0.5318517790035959,False
+2023-24,Copa del Rey,Preliminary round,CD Hernán Cortés,CD Sauzal,3,3,et,0.524205284192512,True
+2023-24,Copa del Rey,Preliminary round,Melilla CD,Deportivo Murcia,3,3,et,0.5097563115580762,False
+2023-24,Copa del Rey,Preliminary round,CD Monte,CD Boiro,3,3,et,0.524205284192512,False
+2023-24,Copa del Rey,Preliminary round,CD Quintanar,Unión Zona Norte,3,3,et,0.524205284192512,True
+2023-24,Copa del Rey,Preliminary round,UE Rubí,Rotlet Molinar,3,3,et,0.524205284192512,True
+2023-24,Copa del Rey,Preliminary round,AD Tardienta,CD Zirauki,3,3,et,0.524205284192512,True
+2023-24,Copa del Rey,Preliminary round,Turégano CF,CD Santurtzi,3,3,et,0.5165552389422676,True
+2023-24,Copa del Rey,Round 1,Lorca Deportiva,SD Eibar,3,2,et,0.23801317547114378,False
+2023-24,Copa del Rey,Round 1,CD Manacor,UD Las Palmas,3,1,et,0.18478630994367395,False
+2023-24,Copa del Rey,Round 1,CD Mensajero,Espanyol Barcelona,3,2,et,0.2311620852593943,False
+2023-24,Copa del Rey,Round 1,CF Talavera,UD Almería,3,1,et,0.26292731420056237,False
+2023-24,Copa del Rey,Round 1,CD Varea,Levante UD,3,2,et,0.2274877264772879,False
+2023-24,League Cup,Round of 16,Exeter City,Middlesbrough FC,3,2,pens,0.3049940706069697,False
+2023-24,League Cup,Round of 16,Mansfield Town,Port Vale FC,4,3,pens,0.6291204469436361,False
+2023-24,Copa del Rey,Round 1,Águilas FC,SD Huesca,3,2,et,0.3916111862967569,False
+2023-24,Copa del Rey,Round 1,CE Andratx,SD Tarazona,3,3,et,0.5526776092042323,True
+2023-24,Copa del Rey,Round 1,CA Antoniano,CD Lugo,3,3,et,0.5259755020045994,False
+2023-24,Copa del Rey,Round 1,Arandina CF,Real Murcia,3,3,et,0.5238964395507374,True
+2023-24,Copa del Rey,Round 1,Atlético Astorga,FC Andorra,3,2,et,0.3610904550631693,True
+2023-24,Copa del Rey,Round 1,Atlético de Lugones,Rayo Vallecano,3,1,et,0.15645632916833263,False
+2023-24,Copa del Rey,Round 1,CD Azuaga,FC Cartagena,3,2,et,0.4223921737364173,False
+2023-24,Copa del Rey,Round 1,CF Badalona Futur,Cádiz CF,3,1,et,0.19246934836246332,False
+2023-24,Copa del Rey,Round 1,Barakaldo CF,Málaga CF,3,3,et,0.41105983712354416,False
+2023-24,Copa del Rey,Round 1,UD Barbastro,SD Ponferradina,3,3,et,0.39891756862149647,True
+2023-24,Copa del Rey,Round 1,CD Boiro,RCD Mallorca,3,1,et,0.17877733034791526,False
+2023-24,Copa del Rey,Round 1,CD Buñol,Real Sociedad,3,1,et,0.08492286344339395,False
+2023-24,Copa del Rey,Round 1,CDA Navalcarnero,AD Alcorcón,3,2,et,0.5167056694135583,False
+2023-24,Copa del Rey,Round 1,CDE Ursaria,CD Cayón,3,3,et,0.5331687602541609,False
+2023-24,Copa del Rey,Round 1,SD Compostela,CD Tenerife,3,2,et,0.294234656170054,False
+2023-24,Copa del Rey,Round 1,CD Covadonga,Deportivo La Coruña,3,3,et,0.37558678169129744,False
+2023-24,Copa del Rey,Round 1,CE Europa,Elche CF,3,2,et,0.29017228411443385,False
+2023-24,Copa del Rey,Round 1,SD Gernika,Unionistas CF,3,3,et,0.5104809173114198,False
+2023-24,Copa del Rey,Round 1,CD Guijuelo,Sporting Gijón,3,2,et,0.32994951360853275,False
+2023-24,Copa del Rey,Round 1,CD Hernán Cortés,Real Betis,3,1,et,0.10386142929485523,False
+2023-24,Copa del Rey,Round 1,AD Llerenense,CD Leganés,3,2,et,0.27839552409336465,False
+2023-24,Copa del Rey,Round 1,CD Manchego Ciudad Real,Antequera CF,3,3,et,0.524205284192512,False
+2023-24,Copa del Rey,Round 1,CE Manresa,Real Oviedo,3,2,et,0.2884105233851071,False
+2023-24,Copa del Rey,Round 1,Marbella FC,Racing Ferrol,3,2,et,0.4083293038144774,False
+2023-24,Copa del Rey,Round 1,Náxara CD,UD Melilla,3,3,et,0.5473783732543942,False
+2023-24,Copa del Rey,Round 1,Orihuela CF,Gimnàstic de Tarragona,3,3,et,0.46210990364438354,True
+2023-24,Copa del Rey,Round 1,Peña Deportiva,Real Valladolid,3,2,et,0.28532921409625345,False
+2023-24,Copa del Rey,Round 1,CD Quintanar,Sevilla FC,3,1,et,0.12039439935045723,False
+2023-24,Copa del Rey,Round 1,Real Avilés,CD Arenteiro,3,3,et,0.4913053485997543,False
+2023-24,Copa del Rey,Round 1,Real Jaén,CD Eldense,3,2,et,0.424012450275978,False
+2023-24,Copa del Rey,Round 1,UE Rubí,Athletic Bilbao,3,1,et,0.10486945589655894,False
+2023-24,Copa del Rey,Round 1,CD San Roque,Girona FC,3,1,et,0.10445577620539961,False
+2023-24,Copa del Rey,Round 1,AD Tardienta,Getafe CF,3,1,et,0.1736103485372017,False
+2023-24,Copa del Rey,Round 1,Terrassa FC,Albacete,3,2,et,0.3748766234337794,True
+2023-24,Copa del Rey,Round 1,CD Tudelano,Recreativo Huelva,3,3,et,0.3734193159630318,True
+2023-24,Copa del Rey,Round 1,Turégano CF,RC Celta,3,1,et,0.19174842825965255,False
+2023-24,Copa del Rey,Round 1,UCAM Murcia CF,Linares Deportivo,3,3,et,0.6108793708410347,False
+2023-24,Copa del Rey,Round 1,Utebo FC,CD Mirandés,3,2,et,0.3730985951270999,False
+2023-24,Copa del Rey,Round 1,CD Valle de Egüés,CD Teruel,3,3,et,0.5293737487384276,True
+2023-24,Copa del Rey,Round 1,Yeclano Deportivo,Atlético Sanluqueño CF,3,3,et,0.5199005973725246,True
+2023-24,Copa del Rey,Round 1,Zamora CF,Racing Santander,3,2,et,0.36768786925345953,True
+2023-24,League Cup,Round of 16,AFC Bournemouth,Liverpool FC,1,1,pens,0.2259658076059867,False
+2023-24,League Cup,Round of 16,Chelsea FC,Blackburn Rovers,1,2,pens,0.7629716309585581,True
+2023-24,League Cup,Round of 16,Everton FC,Burnley FC,1,1,pens,0.5059868543246542,True
+2023-24,League Cup,Round of 16,Ipswich Town,Fulham FC,2,1,pens,0.47067855275104825,False
+2023-24,League Cup,Round of 16,Manchester United,Newcastle United,1,1,pens,0.5083243942612556,False
+2023-24,League Cup,Round of 16,West Ham United,Arsenal FC,1,1,pens,0.31707381298337556,True
+2023-24,Copa del Rey,Round 1,Chiclana CF,Villarreal CF,3,1,et,0.11111198492321545,False
+2023-24,Copa del Rey,Round 1,Deportivo Murcia,CD Alavés,3,1,et,0.2362709605810539,False
+2023-24,Copa del Rey,Round 1,Hércules CF,Burgos CF,3,2,et,0.3772807193109482,False
+2023-24,Copa del Rey,Round 1,UD Logroñés,Valencia CF,3,1,et,0.16152463329232278,False
+2023-24,Copa del Rey,Round 1,CF Villanovense,UD Ibiza,3,3,et,0.4905631814662409,True
+2023-24,Copa del Rey,Round 1,Gimnástica Segoviana,Sestao River,3,3,et,0.5140330255117429,False
+2023-24,Copa del Rey,Round 1,Atzeneta UE,Real Zaragoza,3,2,et,0.3386718524032088,True
+2023-24,Copa del Rey,Round 2,Zamora CF,Villarreal CF,3,1,et,0.1277905059865573,False
+2023-24,Copa del Rey,Round 2,Arosa SC,Valencia CF,3,1,et,0.1462754599294515,False
+2023-24,Copa del Rey,Round 2,Atzeneta UE,Getafe CF,3,1,et,0.1689354776650126,False
+2023-24,Copa del Rey,Round 2,CD Castellón,Real Oviedo,3,2,et,0.34680863919639615,True
+2023-24,Copa del Rey,Round 2,Espanyol Barcelona,Real Valladolid,2,2,et,0.5374175523371001,True
+2023-24,Copa del Rey,Round 2,AD Alcorcón,FC Cartagena,2,2,et,0.4639160076132348,False
+2023-24,Copa del Rey,Round 2,CE Andratx,Real Sociedad,3,1,et,0.07890196555562021,False
+2023-24,Copa del Rey,Round 2,Antequera CF,SD Huesca,3,2,et,0.38557195491990354,False
+2023-24,Copa del Rey,Round 2,CD Arenteiro,Burgos CF,3,2,et,0.40709145405951436,False
+2023-24,Copa del Rey,Round 2,Atlético Astorga,Sevilla FC,3,1,et,0.1236041424674755,False
+2023-24,Copa del Rey,Round 2,UD Barbastro,UD Almería,3,1,et,0.26012389284952897,True
+2023-24,Copa del Rey,Round 2,Deportivo La Coruña,CD Tenerife,3,2,et,0.4446486165598384,False
+2023-24,Copa del Rey,Round 2,Levante UD,SD Amorebieta,2,2,et,0.7366698345432213,False
+2023-24,Copa del Rey,Round 2,CD Lugo,CD Mirandés,3,2,et,0.378335727473565,True
+2023-24,Copa del Rey,Round 2,Málaga CF,CD Eldense,3,2,et,0.5222578148482937,True
+2023-24,Copa del Rey,Round 2,Terrassa FC,CD Alavés,3,1,et,0.22025308976589605,False
+2023-24,Copa del Rey,Round 2,CD Tudelano,UD Las Palmas,3,1,et,0.1679838563441451,False
+2023-24,Copa del Rey,Round 2,Unionistas CF,Sporting Gijón,3,2,et,0.3041325019832494,True
+2023-24,Copa del Rey,Round 2,CD Valle de Egüés,RCD Mallorca,3,1,et,0.179821979318627,False
+2023-24,Copa del Rey,Round 2,CF Villanovense,Real Betis,3,1,et,0.09260874687404541,False
+2023-24,Copa del Rey,Round 2,Yeclano Deportivo,Rayo Vallecano,3,1,et,0.16219617913084083,False
+2023-24,Copa del Rey,Round 2,Arandina CF,Cádiz CF,3,1,et,0.21320051632892117,True
+2023-24,Copa del Rey,Round 2,CD Cayón,Athletic Bilbao,3,1,et,0.09055582038255522,False
+2023-24,Copa del Rey,Round 2,Linares Deportivo,Elche CF,3,2,et,0.3062520819142821,False
+2023-24,Copa del Rey,Round 2,UD Melilla,SD Eibar,3,2,et,0.22538584384411597,False
+2023-24,Copa del Rey,Round 2,Orihuela CF,Girona FC,3,1,et,0.09257142655505633,False
+2023-24,Copa del Rey,Round 2,Racing Ferrol,CD Leganés,2,2,et,0.41235863850035637,True
+2023-24,Copa del Rey,Round 2,Sestao River,RC Celta,3,1,et,0.19563532866627997,False
+2023-24,League Cup,Quarterfinals,Chelsea FC,Newcastle United,1,1,pens,0.42963008198572195,True
+2023-24,League Cup,Quarterfinals,Everton FC,Fulham FC,1,1,pens,0.5161822278988049,False
+2023-24,League Cup,Quarterfinals,Port Vale FC,Middlesbrough FC,3,2,pens,0.29223933957573656,False
+2023-24,League Cup,Quarterfinals,Liverpool FC,West Ham United,1,1,pens,0.7278452792853124,True
+2023-24,Copa del Rey,Round 3,CD Alavés,Real Betis,1,1,et,0.3194627256694419,True
+2023-24,Copa del Rey,Round 3,Arandina CF,Real Madrid,3,1,et,0.033839130496092225,False
+2023-24,Copa del Rey,Round 3,Elche CF,Girona FC,2,1,et,0.2146282911578599,False
+2023-24,Copa del Rey,Round 3,Espanyol Barcelona,Getafe CF,2,1,et,0.41534874737662053,False
+2023-24,Copa del Rey,Round 3,SD Huesca,Rayo Vallecano,2,1,et,0.29488631639366475,False
+2023-24,Copa del Rey,Round 3,CD Lugo,Atlético Madrid,3,1,et,0.055919433828325045,False
+2023-24,Copa del Rey,Round 3,SD Amorebieta,RC Celta,2,1,et,0.2198895857926575,False
+2023-24,Copa del Rey,Round 3,UD Barbastro,FC Barcelona,3,1,et,0.04494180735888614,False
+2023-24,Copa del Rey,Round 3,Burgos CF,RCD Mallorca,2,1,et,0.3119198694515103,False
+2023-24,Copa del Rey,Round 3,FC Cartagena,Valencia CF,2,1,et,0.18533969147079002,False
+2023-24,Copa del Rey,Round 3,CD Castellón,CA Osasuna,3,1,et,0.2115204117831837,False
+2023-24,Copa del Rey,Round 3,SD Eibar,Athletic Bilbao,2,1,et,0.236973235860013,False
+2023-24,Copa del Rey,Round 3,Málaga CF,Real Sociedad,3,1,et,0.11912659467526877,False
+2023-24,Copa del Rey,Round 3,Racing Ferrol,Sevilla FC,2,1,et,0.2693353972331332,False
+2023-24,Copa del Rey,Round 3,CD Tenerife,UD Las Palmas,2,1,et,0.35846604329683895,True
+2023-24,Copa del Rey,Round 3,Unionistas CF,Villarreal CF,3,1,et,0.1491893337064697,True
+2023-24,Supercopa,Semi-finals,Real Madrid,Atlético Madrid,1,1,et,0.6343774898979525,True
+2023-24,Supercopa,Semi-finals,Barcelona,Osasuna,1,1,et,0.8076683083504161,True
+2023-24,Supercopa,Final,Real Madrid,Barcelona,1,1,et,0.5927687996932723,True
+2023-24,Copa del Rey,Round of 16,Athletic Bilbao,CD Alavés,1,1,et,0.7558779691249742,True
+2023-24,Copa del Rey,Round of 16,Getafe CF,Sevilla FC,1,1,et,0.5129824227282778,False
+2023-24,Copa del Rey,Round of 16,CD Tenerife,RCD Mallorca,2,1,et,0.33334845702678717,False
+2023-24,Copa del Rey,Round of 16,Girona FC,Rayo Vallecano,1,1,et,0.6976188314805217,True
+2023-24,Copa del Rey,Round of 16,CA Osasuna,Real Sociedad,1,1,et,0.3275075066209564,False
+2023-24,Copa del Rey,Round of 16,Valencia CF,RC Celta,1,1,et,0.5929492923341945,False
+2023-24,Copa del Rey,Round of 16,Atlético Madrid,Real Madrid,1,1,et,0.42595690980247397,True
+2023-24,Copa del Rey,Round of 16,Unionistas CF,FC Barcelona,3,1,et,0.052504825962629585,False
+2023-24,Copa del Rey,Quarterfinals,RC Celta,Real Sociedad,1,1,et,0.3212322797567475,False
+2023-24,Copa del Rey,Quarterfinals,Athletic Bilbao,FC Barcelona,1,1,et,0.41228670081712043,True
+2023-24,Copa del Rey,Quarterfinals,RCD Mallorca,Girona FC,1,1,et,0.3289597109945625,True
+2023-24,Copa del Rey,Quarterfinals,Atlético Madrid,Sevilla FC,1,1,et,0.7368822960492676,True
+2023-24,League Cup,Final,Chelsea FC,Liverpool FC,1,1,et,0.31910258498361865,False
+2023-24,FA Cup,Round of 16,Coventry City,Maidstone United,2,6,et,0.9855296136549577,True
+2023-24,FA Cup,Round of 16,Blackburn Rovers,Newcastle United,2,1,et,0.15456001599288713,False
+2023-24,FA Cup,Round of 16,AFC Bournemouth,Leicester City,1,2,et,0.46870002179228376,False
+2023-24,FA Cup,Round of 16,Luton Town,Manchester City,1,1,et,0.1060018557412162,False
+2023-24,FA Cup,Round of 16,Chelsea FC,Leeds United,1,2,et,0.6423453954151327,True
+2023-24,FA Cup,Round of 16,Liverpool FC,Southampton FC,1,2,et,0.8941442319575168,True
+2023-24,FA Cup,Round of 16,Nottingham Forest,Manchester United,1,1,et,0.2742352689319061,False
+2023-24,FA Cup,Round of 16,Wolverhampton Wanderers,Brighton & Hove Albion,1,1,et,0.42909720311095634,True
+2023-24,FA Cup,Quarterfinals,Manchester City,Newcastle United,1,1,et,0.7755821823105283,True
+2023-24,FA Cup,Quarterfinals,Wolverhampton Wanderers,Coventry City,1,2,et,0.6965165075153767,False
+2023-24,FA Cup,Quarterfinals,Chelsea FC,Leicester City,1,2,et,0.6281528271062828,True
+2023-24,FA Cup,Quarterfinals,Manchester United,Liverpool FC,1,1,et,0.331707026396686,True
+2023-24,Copa del Rey,Final,Athletic Bilbao,RCD Mallorca,1,1,et,0.7417577710365909,True
+2023-24,FA Cup,Semifinals,Manchester City,Chelsea FC,1,1,et,0.8048641539385128,True
+2023-24,FA Cup,Semifinals,Coventry City,Manchester United,2,1,et,0.274956785699494,False
+2023-24,FA Cup,Final,Manchester City,Manchester United,1,1,et,0.8314338838518969,False
+2024-25,League Cup,Round 1,Barrow AFC,Port Vale FC,4,4,pens,0.5373496258261464,True
+2024-25,League Cup,Round 1,Bolton Wanderers,Mansfield Town,3,3,pens,0.5994515037300178,True
+2024-25,League Cup,Round 1,Bristol City,Coventry City,2,2,pens,0.4917876214446898,False
+2024-25,League Cup,Round 1,Bromley FC,AFC Wimbledon,4,4,pens,0.4967770665632003,False
+2024-25,League Cup,Round 1,Burton Albion,Blackpool FC,3,3,pens,0.3693670386918193,False
+2024-25,League Cup,Round 1,Cambridge United,Queens Park Rangers,3,2,pens,0.3623638735454005,False
+2024-25,League Cup,Round 1,Cardiff City,Bristol Rovers,2,3,pens,0.6177191487413816,True
+2024-25,League Cup,Round 1,Carlisle United,Stoke City,4,2,pens,0.22321806979775327,False
+2024-25,League Cup,Round 1,Charlton Athletic,Birmingham City,3,3,pens,0.4885421542911672,False
+2024-25,League Cup,Round 1,Colchester United,Reading FC,4,3,pens,0.309964244611381,True
+2024-25,League Cup,Round 1,Crawley Town,Swindon Town,3,4,pens,0.6160631843212299,True
+2024-25,League Cup,Round 1,Derby County,Chesterfield FC,2,4,pens,0.7493981422341164,True
+2024-25,League Cup,Round 1,Fleetwood Town,West Bromwich Albion,4,2,pens,0.2486931583119535,True
+2024-25,League Cup,Round 1,Grimsby Town,Bradford City,4,4,pens,0.43102306327768924,True
+2024-25,League Cup,Round 1,Huddersfield Town,Morecambe FC,3,4,pens,0.6982551019648197,True
+2024-25,League Cup,Round 1,Leyton Orient,Newport County,3,4,pens,0.6697715898481971,True
+2024-25,League Cup,Round 1,Lincoln City,Harrogate Town,3,4,pens,0.7378848342769919,False
+2024-25,League Cup,Round 1,Northampton Town,Wycombe Wanderers,3,3,pens,0.4572408599727936,False
+2024-25,League Cup,Round 1,Norwich City,Stevenage FC,2,3,pens,0.6570598716043614,True
+2024-25,League Cup,Round 1,Oxford United,Peterborough United,2,3,pens,0.5623902062848056,True
+2024-25,League Cup,Round 1,Portsmouth FC,Millwall FC,2,2,pens,0.6000212770147143,False
+2024-25,League Cup,Round 1,Preston North End,Sunderland AFC,2,2,pens,0.4873324700250765,True
+2024-25,League Cup,Round 1,Rotherham United,Crewe Alexandra,3,4,pens,0.5808757920335127,True
+2024-25,League Cup,Round 1,Salford City,Doncaster Rovers,4,4,pens,0.4430091714760221,False
+2024-25,League Cup,Round 1,Sheffield United,Wrexham AFC,2,3,pens,0.5996095038284533,True
+2024-25,League Cup,Round 1,Shrewsbury Town,Notts County,3,4,pens,0.533242049572506,True
+2024-25,League Cup,Round 1,Stockport County,Blackburn Rovers,3,2,pens,0.45773792008612657,False
+2024-25,League Cup,Round 1,Swansea City,Gillingham FC,2,4,pens,0.7497922902200799,True
+2024-25,League Cup,Round 1,Tranmere Rovers,Accrington Stanley,4,4,pens,0.5365195019798981,True
+2024-25,League Cup,Round 1,Walsall FC,Exeter City,4,3,pens,0.40520783423381135,True
+2024-25,League Cup,Round 1,Watford FC,Milton Keynes Dons,2,4,pens,0.6994050098845304,True
+2024-25,League Cup,Round 1,Wigan Athletic,Barnsley FC,3,3,pens,0.4856797925351132,False
+2024-25,League Cup,Round 1,Hull City,Sheffield Wednesday,2,2,pens,0.5071420344179188,False
+2024-25,League Cup,Round 1,Leeds United,Middlesbrough FC,2,2,pens,0.5690726784998181,False
+2024-25,League Cup,Round 1,Plymouth Argyle,Cheltenham Town,2,4,pens,0.7357771358558607,True
+2024-25,League Cup,Round 2,Barnsley FC,Sheffield United,3,2,pens,0.4185029145104122,True
+2024-25,League Cup,Round 2,Barrow AFC,Derby County,4,2,pens,0.26864440839722975,True
+2024-25,League Cup,Round 2,Birmingham City,Fulham FC,3,1,pens,0.2094734703728481,False
+2024-25,League Cup,Round 2,Blackburn Rovers,Blackpool FC,2,3,pens,0.6391056770637363,False
+2024-25,League Cup,Round 2,Brighton & Hove Albion,Crawley Town,1,3,pens,0.9106215469552301,True
+2024-25,League Cup,Round 2,Coventry City,Oxford United,2,2,pens,0.6021380437652412,True
+2024-25,League Cup,Round 2,Crystal Palace,Norwich City,1,2,pens,0.7280289417893421,True
+2024-25,League Cup,Round 2,Everton FC,Doncaster Rovers,1,4,pens,0.8799001306185819,True
+2024-25,League Cup,Round 2,Fleetwood Town,Rotherham United,4,3,pens,0.5036432443256461,True
+2024-25,League Cup,Round 2,Grimsby Town,Sheffield Wednesday,4,2,pens,0.23341627868723128,False
+2024-25,League Cup,Round 2,Harrogate Town,Preston North End,4,2,pens,0.2922273992709945,False
+2024-25,League Cup,Round 2,Leicester City,Tranmere Rovers,1,4,pens,0.9150323661840024,True
+2024-25,League Cup,Round 2,Middlesbrough FC,Stoke City,2,2,pens,0.6224512368751138,False
+2024-25,League Cup,Round 2,Millwall FC,Leyton Orient,2,3,pens,0.6332770123582081,False
+2024-25,League Cup,Round 2,Queens Park Rangers,Luton Town,2,2,pens,0.44809492001693507,True
+2024-25,League Cup,Round 2,Shrewsbury Town,Bolton Wanderers,3,3,pens,0.31025675457320767,False
+2024-25,League Cup,Round 2,Walsall FC,Huddersfield Town,4,3,pens,0.356422523391327,True
+2024-25,League Cup,Round 2,Watford FC,Plymouth Argyle,2,2,pens,0.568244181706182,True
+2024-25,League Cup,Round 2,Cardiff City,Southampton FC,2,1,pens,0.26539383419235196,False
+2024-25,League Cup,Round 2,Colchester United,Brentford FC,4,1,pens,0.08019103823402533,False
+2024-25,League Cup,Round 2,Nottingham Forest,Newcastle United,1,1,pens,0.3546612190764907,False
+2024-25,League Cup,Round 2,Swansea City,Wycombe Wanderers,2,3,pens,0.6211292717916549,False
+2024-25,League Cup,Round 2,West Ham United,AFC Bournemouth,1,1,pens,0.5298334347096458,True
+2024-25,League Cup,Round 2,AFC Wimbledon,Ipswich Town,4,1,pens,0.1438563973109681,True
+2024-25,League Cup,Round 2,Wolverhampton Wanderers,Burnley FC,1,2,pens,0.624277355483517,True
+2024-25,League Cup,Round 3,Blackpool FC,Sheffield Wednesday,3,2,pens,0.45418369124869873,False
+2024-25,League Cup,Round 3,Brentford FC,Leyton Orient,1,3,pens,0.8579069060245398,True
+2024-25,League Cup,Round 3,Everton FC,Southampton FC,1,1,pens,0.5556427093548567,False
+2024-25,League Cup,Round 3,Manchester United,Barnsley FC,1,3,pens,0.8700270233609446,True
+2024-25,League Cup,Round 3,Preston North End,Fulham FC,2,1,pens,0.24685224301375663,True
+2024-25,League Cup,Round 3,Queens Park Rangers,Crystal Palace,2,1,pens,0.24337121020356167,False
+2024-25,League Cup,Round 3,Stoke City,Fleetwood Town,2,4,pens,0.7224946685262432,True
+2024-25,League Cup,Round 3,Brighton & Hove Albion,Wolverhampton Wanderers,1,1,pens,0.6178970871544108,True
+2024-25,League Cup,Round 3,Coventry City,Tottenham Hotspur,2,1,pens,0.260492960507529,False
+2024-25,League Cup,Round 3,Chelsea FC,Barrow AFC,1,4,pens,0.9518971284456912,True
+2024-25,League Cup,Round 3,Manchester City,Watford FC,1,2,pens,0.9405663995073524,True
+2024-25,League Cup,Round 3,Walsall FC,Leicester City,4,1,pens,0.1401323091575984,False
+2024-25,League Cup,Round 3,Wycombe Wanderers,Aston Villa,3,1,pens,0.162503134712677,False
+2024-25,League Cup,Round 3,Arsenal FC,Bolton Wanderers,1,3,pens,0.9291171872567693,True
+2024-25,League Cup,Round 3,Liverpool FC,West Ham United,1,1,pens,0.75763999538927,True
+2024-25,League Cup,Round 3,Newcastle United,AFC Wimbledon,1,4,pens,0.9421989525930662,True
+2024-25,Copa del Rey,Preliminary round,Astur CF,DUX Logroño,3,3,et,0.5217500697814403,True
+2024-25,Copa del Rey,Preliminary round,CD Baztán,Ontiñena CF,3,3,et,0.5217500697814403,False
+2024-25,Copa del Rey,Preliminary round,Chiclana CF,Melilla CD,3,3,et,0.539474501847195,True
+2024-25,Copa del Rey,Preliminary round,EF Dolorense,Manises CF,3,3,et,0.5217500697814403,False
+2024-25,Copa del Rey,Preliminary round,CD Gévora,Playas de Sotavento,3,3,et,0.5217500697814403,True
+2024-25,Copa del Rey,Preliminary round,UD San Pedro,Ceuta 6 de Junio,3,3,et,0.5680826964007348,True
+2024-25,Copa del Rey,Preliminary round,San Tirso SD,Selaya FC,3,3,et,0.5217500697814403,True
+2024-25,Copa del Rey,Preliminary round,CD Sonseca,Parla Escuela,3,3,et,0.5217500697814403,False
+2024-25,Copa del Rey,Preliminary round,UE Vic,CF Sporting Mahonés,3,3,et,0.5217500697814403,True
+2024-25,Copa del Rey,Preliminary round,CD Villamuriel,CD Aurrerá de Vitoria,3,3,et,0.5217500697814403,True
+2024-25,Copa del Rey,Round 1,Astur CF,Real Valladolid,3,1,et,0.22016838814653336,False
+2024-25,Copa del Rey,Round 1,SD Compostela,CD Alavés,3,1,et,0.1767196848873589,False
+2024-25,Copa del Rey,Round 1,CD Guijuelo,Ourense CF,3,3,et,0.5281957382378095,False
+2024-25,Copa del Rey,Round 1,CE L'Hospitalet,Real Zaragoza,3,2,et,0.3287649306016667,False
+2024-25,Copa del Rey,Round 1,UD Lanzarote,Racing Santander,3,2,et,0.2535707855900966,False
+2024-25,Copa del Rey,Round 1,UD Poblense,Villarreal CF,3,1,et,0.0888583386610857,False
+2024-25,Copa del Rey,Round 1,Real Jaén,Cádiz CF,3,2,et,0.2943297928967577,False
+2024-25,Copa del Rey,Round 1,CD Villamuriel,Rayo Vallecano,3,1,et,0.15712798681108459,False
+2024-25,League Cup,Round of 16,Brentford FC,Sheffield Wednesday,1,2,pens,0.7532689372694495,True
+2024-25,League Cup,Round of 16,Southampton FC,Stoke City,1,2,pens,0.6795814568823583,True
+2024-25,Copa del Rey,Round 1,Águilas FC,CD Castellón,3,2,et,0.36832882931428784,False
+2024-25,Copa del Rey,Round 1,CD Atlético Paso,CD Eldense,3,2,et,0.41597156001647456,False
+2024-25,Copa del Rey,Round 1,CF Badalona Futur,SD Huesca,3,2,et,0.31510441290184316,False
+2024-25,Copa del Rey,Round 1,SD Beasain,FC Cartagena,3,2,et,0.4334013106892422,False
+2024-25,Copa del Rey,Round 1,Bergantiños FC,Marbella FC,3,3,et,0.5079580018074628,False
+2024-25,Copa del Rey,Round 1,CP Cacereño,Gimnástica Segoviana,3,3,et,0.5444308895999764,True
+2024-25,Copa del Rey,Round 1,Ciudad de Lucena,CD Leganés,3,1,et,0.20233652178551592,False
+2024-25,Copa del Rey,Round 1,CD Coria,Elche CF,3,2,et,0.3236005882890777,False
+2024-25,Copa del Rey,Round 1,CD Cortes,Granada CF,3,2,et,0.29006415075158176,False
+2024-25,Copa del Rey,Round 1,CE Europa,Albacete,3,2,et,0.3499928066847654,True
+2024-25,Copa del Rey,Round 1,CD Extremadura,Girona FC,3,1,et,0.1159315508564577,False
+2024-25,Copa del Rey,Round 1,CD Ibiza,Gimnàstic de Tarragona,3,3,et,0.48336899321661714,False
+2024-25,Copa del Rey,Round 1,Juventud Torremolinos,Zamora CF,3,3,et,0.48390986059054975,False
+2024-25,Copa del Rey,Round 1,CD Laredo,Yeclano Deportivo,3,3,et,0.517874677943836,False
+2024-25,Copa del Rey,Round 1,Las Rozas CF,Sevilla FC,3,1,et,0.13243080958895512,False
+2024-25,Copa del Rey,Round 1,Lleida Esportiu,Barakaldo CF,3,3,et,0.5146081825222404,False
+2024-25,Copa del Rey,Round 1,UD Logroñés,SD Eibar,3,2,et,0.28850577680678025,True
+2024-25,Copa del Rey,Round 1,CD Móstoles URJC,Burgos CF,3,2,et,0.3635491401033784,False
+2024-25,Copa del Rey,Round 1,CD Numancia,Sporting Gijón,3,2,et,0.41694835168592637,False
+2024-25,Copa del Rey,Round 1,UE Olot,Córdoba CF,3,2,et,0.4337247707456172,True
+2024-25,Copa del Rey,Round 1,Salamanca CF UDS,AD Alcorcón,3,3,et,0.45270798754295694,True
+2024-25,Copa del Rey,Round 1,UD San Pedro,RC Celta,3,1,et,0.1553437857399898,False
+2024-25,Copa del Rey,Round 1,UE Sant Andreu,CD Mirandés,3,2,et,0.3477807549289526,True
+2024-25,Copa del Rey,Round 1,UD SS Reyes,UD Almería,3,2,et,0.3136591823228282,False
+2024-25,Copa del Rey,Round 1,UB Conquense,UD Ibiza,3,3,et,0.5046712359253376,True
+2024-25,Copa del Rey,Round 1,UM Escobedo,SD Ponferradina,3,3,et,0.40562018932921523,False
+2024-25,Copa del Rey,Round 1,UP Langreo,Orihuela CF,3,3,et,0.5245270113214666,False
+2024-25,Copa del Rey,Round 1,Utebo FC,Unionistas CF,3,3,et,0.4817006353175852,False
+2024-25,League Cup,Round of 16,Aston Villa,Crystal Palace,1,1,pens,0.6207937235708018,False
+2024-25,League Cup,Round of 16,Brighton & Hove Albion,Liverpool FC,1,1,pens,0.3222368566519629,False
+2024-25,League Cup,Round of 16,Manchester United,Leicester City,1,1,pens,0.633662401077669,True
+2024-25,League Cup,Round of 16,Newcastle United,Chelsea FC,1,1,pens,0.46885282844550946,True
+2024-25,League Cup,Round of 16,Preston North End,Arsenal FC,2,1,pens,0.11453355287711586,False
+2024-25,League Cup,Round of 16,Tottenham Hotspur,Manchester City,1,1,pens,0.29895865802385163,True
+2024-25,Copa del Rey,Round 1,CD Alfaro,CD Tenerife,3,2,et,0.37312598483170184,False
+2024-25,Copa del Rey,Round 1,UD Barbastro,SD Amorebieta,3,3,et,0.4392344516226021,True
+2024-25,Copa del Rey,Round 1,CD Cuarte,Racing Ferrol,3,2,et,0.3968311132192384,False
+2024-25,Copa del Rey,Round 1,Don Benito,FC Andorra,3,3,et,0.4351410142588612,False
+2024-25,Copa del Rey,Round 1,CD Estepona,Málaga CF,3,2,et,0.36609469417368035,True
+2024-25,Copa del Rey,Round 1,CD Gévora,Real Betis,3,1,et,0.09258728632982233,False
+2024-25,Copa del Rey,Round 1,UD Llanera,Cultural Leonesa,3,3,et,0.39697248767780563,False
+2024-25,Copa del Rey,Round 1,Ontiñena CF,UD Las Palmas,3,1,et,0.19841534060019633,False
+2024-25,Copa del Rey,Round 1,Real Ávila CF,Real Oviedo,3,2,et,0.28816036008847645,True
+2024-25,Copa del Rey,Round 1,San Tirso SD,Espanyol Barcelona,3,1,et,0.19315771423858713,False
+2024-25,Copa del Rey,Round 1,CD Tudelano,Deportiva Minera,3,3,et,0.51923421058915,False
+2024-25,Copa del Rey,Round 1,UE Vic,Atlético Madrid,3,1,et,0.058510865024642256,False
+2024-25,FA Cup,Round 1,Notts County,Alfreton Town,4,6,et,0.8435014344904932,True
+2024-25,FA Cup,Round 1,Tamworth FC,Huddersfield Town,5,3,et,0.15088192811310844,True
+2024-25,FA Cup,Round 1,Barrow AFC,Doncaster Rovers,4,4,et,0.47144820315468433,False
+2024-25,FA Cup,Round 1,Brackley Town,Braintree Town,6,5,et,0.44991744496242875,True
+2024-25,FA Cup,Round 1,Bradford City,Aldershot Town,4,5,et,0.7535570590676102,True
+2024-25,FA Cup,Round 1,Bristol Rovers,Weston-super-Mare AFC,3,6,et,0.8320234964854054,True
+2024-25,FA Cup,Round 1,Burton Albion,Scarborough Athletic FC,3,6,et,0.8003828432522202,True
+2024-25,FA Cup,Round 1,Carlisle United,Wigan Athletic,4,3,et,0.23568808112555933,False
+2024-25,FA Cup,Round 1,Chesterfield FC,Horsham FC,4,6,et,0.8793534044393598,True
+2024-25,FA Cup,Round 1,Crewe Alexandra,Dagenham & Redbridge,4,5,et,0.6850596929568988,False
+2024-25,FA Cup,Round 1,Exeter City,Barnet FC,3,5,et,0.6844672784826823,True
+2024-25,FA Cup,Round 1,Gillingham FC,Blackpool FC,4,3,et,0.32330281977053776,False
+2024-25,FA Cup,Round 1,Grimsby Town,Wealdstone FC,4,5,et,0.7100450146714467,False
+2024-25,FA Cup,Round 1,Hednesford Town,Gainsborough Trinity,6,6,et,0.5217500697814403,False
+2024-25,FA Cup,Round 1,Maidenhead United,Crawley Town,5,3,et,0.30288988998737887,False
+2024-25,FA Cup,Round 1,Newport County,Peterborough United,4,3,et,0.29215639032858576,False
+2024-25,FA Cup,Round 1,Northampton Town,Kettering Town,3,6,et,0.8858605261590736,False
+2024-25,FA Cup,Round 1,Port Vale FC,Barnsley FC,4,3,et,0.3438573301475747,False
+2024-25,FA Cup,Round 1,Reading FC,Fleetwood Town,3,4,et,0.6298227925106159,True
+2024-25,FA Cup,Round 1,Rochdale AFC,Bromley FC,5,4,et,0.4586016628950642,False
+2024-25,FA Cup,Round 1,Rotherham United,Cheltenham Town,3,4,et,0.6337479133480283,False
+2024-25,FA Cup,Round 1,Rushall Olympic,Accrington Stanley,6,4,et,0.264839616723333,False
+2024-25,FA Cup,Round 1,Salford City,Shrewsbury Town,4,3,et,0.5096886060069697,True
+2024-25,FA Cup,Round 1,Solihull Moors,Maidstone United,5,6,et,0.7847230054485113,True
+2024-25,FA Cup,Round 1,Southend United,Charlton Athletic,5,3,et,0.3105064468755945,False
+2024-25,FA Cup,Round 1,Stevenage FC,Guiseley AFC,3,6,et,0.8720319670180032,True
+2024-25,FA Cup,Round 1,Stockport County,Forest Green Rovers,3,5,et,0.7896134694371418,True
+2024-25,FA Cup,Round 1,Swindon Town,Colchester United,4,4,et,0.530313568489028,True
+2024-25,FA Cup,Round 1,Tonbridge Angels,Harborough Town,6,6,et,0.543289457773413,False
+2024-25,FA Cup,Round 1,Tranmere Rovers,Oldham Athletic,4,5,et,0.5529365357306784,False
+2024-25,FA Cup,Round 1,Walsall FC,Bolton Wanderers,4,3,et,0.32284536315391543,True
+2024-25,FA Cup,Round 1,Woking FC,Cambridge United,5,3,et,0.31080905587342617,False
+2024-25,FA Cup,Round 1,Worthing FC,Morecambe FC,6,4,et,0.29261788532016597,False
+2024-25,FA Cup,Round 1,Wycombe Wanderers,York City,3,5,et,0.8201960461661689,True
+2024-25,FA Cup,Round 1,Boreham Wood,Leyton Orient,6,3,et,0.23861963743356887,False
+2024-25,FA Cup,Round 1,Curzon Ashton,Mansfield Town,6,3,et,0.0872332707058619,False
+2024-25,FA Cup,Round 1,Harrogate Town,Wrexham AFC,4,3,et,0.2355356395706645,True
+2024-25,FA Cup,Round 1,Milton Keynes Dons,AFC Wimbledon,4,4,et,0.5404869390612191,False
+2024-25,FA Cup,Round 1,Sutton United,Birmingham City,5,3,et,0.17946973666755006,False
+2024-25,FA Cup,Round 1,Chesham United,Lincoln City,6,3,et,0.07894184306254057,False
+2024-25,Copa del Rey,Round 1,Chiclana CF,CA Osasuna,3,1,et,0.1441973881465149,False
+2024-25,Copa del Rey,Round 1,Xerez CD,AD Ceuta FC,3,3,et,0.49243398119806503,False
+2024-25,Copa del Rey,Round 1,SD Ejea,Hércules CF,3,3,et,0.5295853510445618,True
+2024-25,Copa del Rey,Round 1,Pontevedra CF,Levante UD,3,2,et,0.31447337612136017,True
+2024-25,Copa del Rey,Round 1,Jove Español,Real Sociedad,3,1,et,0.08530927630526017,False
+2024-25,Copa del Rey,Round 1,Manises CF,Getafe CF,3,1,et,0.17042372302886372,False
+2024-25,Copa del Rey,Round 1,Parla Escuela,Valencia CF,3,1,et,0.15555310263646555,False
+2024-25,FA Cup,Round 2,Harrogate Town,Gainsborough Trinity,4,6,et,0.8079599894802387,True
+2024-25,FA Cup,Round 2,Accrington Stanley,Swindon Town,4,4,et,0.5848273760622873,True
+2024-25,FA Cup,Round 2,Barnsley FC,Bristol Rovers,3,3,et,0.7036074274425821,False
+2024-25,FA Cup,Round 2,Cambridge United,Wigan Athletic,3,3,et,0.3808478590020427,False
+2024-25,FA Cup,Round 2,Crawley Town,Lincoln City,3,3,et,0.333769777817819,False
+2024-25,FA Cup,Round 2,Exeter City,Chesterfield FC,3,4,et,0.5933232312759418,True
+2024-25,FA Cup,Round 2,Leyton Orient,Oldham Athletic,3,5,et,0.6894932831185634,True
+2024-25,FA Cup,Round 2,Morecambe FC,Bradford City,4,4,et,0.3819216232474181,True
+2024-25,FA Cup,Round 2,Peterborough United,Notts County,3,4,et,0.6555085166741438,True
+2024-25,FA Cup,Round 2,Salford City,Cheltenham Town,4,4,et,0.5110494268101956,True
+2024-25,FA Cup,Round 2,Stevenage FC,Mansfield Town,3,3,et,0.4292789715710417,False
+2024-25,FA Cup,Round 2,Stockport County,Brackley Town,3,6,et,0.941885483487318,True
+2024-25,FA Cup,Round 2,Walsall FC,Charlton Athletic,4,3,et,0.49315692549926043,False
+2024-25,FA Cup,Round 2,Wealdstone FC,Wycombe Wanderers,5,3,et,0.10425490048876777,False
+2024-25,FA Cup,Round 2,AFC Wimbledon,Dagenham & Redbridge,4,5,et,0.7187557743131234,False
+2024-25,FA Cup,Round 2,Blackpool FC,Birmingham City,3,3,et,0.44709727329788784,False
+2024-25,FA Cup,Round 2,Burton Albion,Tamworth FC,3,5,et,0.702452700870309,False
+2024-25,FA Cup,Round 2,Kettering Town,Doncaster Rovers,6,4,et,0.16481623720933597,False
+2024-25,FA Cup,Round 2,Reading FC,Harborough Town,3,6,et,0.9229292614167028,True
+2024-25,FA Cup,Round 2,Solihull Moors,Bromley FC,5,4,et,0.4415869182992005,False
+2024-25,Copa del Rey,Round 2,UD Barbastro,Espanyol Barcelona,3,1,et,0.22017099235097617,True
+2024-25,Copa del Rey,Round 2,CE Europa,UD Las Palmas,3,1,et,0.18112714830660337,False
+2024-25,Copa del Rey,Round 2,Real Ávila CF,Real Valladolid,3,1,et,0.22907979698669229,False
+2024-25,Copa del Rey,Round 2,Real Zaragoza,Granada CF,2,2,et,0.47928168758974254,False
+2024-25,Copa del Rey,Round 2,Salamanca CF UDS,RC Celta,3,1,et,0.15212757367667318,False
+2024-25,Copa del Rey,Round 2,Yeclano Deportivo,Elche CF,3,2,et,0.30170372843217874,False
+2024-25,Copa del Rey,Round 2,Cádiz CF,CD Eldense,2,2,et,0.6261825549197961,False
+2024-25,Copa del Rey,Round 2,Cultural Leonesa,UD Almería,3,2,et,0.3612562730977908,False
+2024-25,Copa del Rey,Round 2,SD Ejea,Valencia CF,3,1,et,0.16596232630731855,False
+2024-25,Copa del Rey,Round 2,CD Estepona,CD Leganés,3,1,et,0.20024264150162124,False
+2024-25,Copa del Rey,Round 2,Gimnàstic de Tarragona,SD Huesca,3,2,et,0.37345232434369596,False
+2024-25,Copa del Rey,Round 2,UD Logroñés,Girona FC,3,1,et,0.08781553150141772,True
+2024-25,Copa del Rey,Round 2,Ourense CF,Deportivo La Coruña,3,2,et,0.3772344992632519,True
+2024-25,Copa del Rey,Round 2,Pontevedra CF,Villarreal CF,3,1,et,0.115997726825245,True
+2024-25,Copa del Rey,Round 2,Racing Santander,Sporting Gijón,2,2,et,0.543367239667135,True
+2024-25,Copa del Rey,Round 2,UE Sant Andreu,Real Betis,3,1,et,0.1108249644683578,False
+2024-25,Copa del Rey,Round 2,Unionistas CF,Rayo Vallecano,3,1,et,0.21095701893096674,False
+2024-25,Copa del Rey,Round 2,Zamora CF,CD Tenerife,3,2,et,0.43389354902659644,False
+2024-25,Copa del Rey,Round 2,FC Andorra,FC Cartagena,3,2,et,0.5473385986721991,False
+2024-25,Copa del Rey,Round 2,Barakaldo CF,Racing Ferrol,3,2,et,0.4172516617976014,False
+2024-25,Copa del Rey,Round 2,CP Cacereño,Atlético Madrid,3,1,et,0.05204024463882391,False
+2024-25,Copa del Rey,Round 2,AD Ceuta FC,CA Osasuna,3,1,et,0.1556594442242316,False
+2024-25,Copa del Rey,Round 2,Deportiva Minera,CD Alavés,3,1,et,0.18946493669761327,True
+2024-25,Copa del Rey,Round 2,Marbella FC,Burgos CF,3,2,et,0.41907793872343,True
+2024-25,Copa del Rey,Round 2,UE Olot,Sevilla FC,3,1,et,0.1299349117982072,False
+2024-25,Copa del Rey,Round 2,Orihuela CF,Getafe CF,3,1,et,0.16089014084457942,False
+2024-25,Copa del Rey,Round 2,SD Ponferradina,CD Castellón,3,2,et,0.4759526086303216,True
+2024-25,Copa del Rey,Round 2,UB Conquense,Real Sociedad,3,1,et,0.08491250330958046,False
+2024-25,League Cup,Quarterfinals,Arsenal FC,Crystal Palace,1,1,pens,0.7336494326340167,True
+2024-25,League Cup,Quarterfinals,Newcastle United,Brentford FC,1,1,pens,0.6137479444609755,True
+2024-25,League Cup,Quarterfinals,Southampton FC,Liverpool FC,1,1,pens,0.15197826328379765,False
+2024-25,League Cup,Quarterfinals,Tottenham Hotspur,Manchester United,1,1,pens,0.5361897416952852,True
+2024-25,Copa del Rey,Round 3,Granada CF,Getafe CF,2,1,et,0.38553560447056573,False
+2024-25,Copa del Rey,Round 3,Pontevedra CF,RCD Mallorca,3,1,et,0.18603991870259423,True
+2024-25,Copa del Rey,Round 3,Racing Ferrol,Rayo Vallecano,2,1,et,0.2287212535091481,False
+2024-25,Copa del Rey,Round 3,UD Almería,Sevilla FC,2,1,et,0.36420362976604814,True
+2024-25,Copa del Rey,Round 3,UD Barbastro,FC Barcelona,3,1,et,0.04946789081133151,False
+2024-25,Copa del Rey,Round 3,SD Huesca,Real Betis,2,1,et,0.2624628776956398,False
+2024-25,Copa del Rey,Round 3,UD Logroñés,Athletic Club,3,1,et,0.06778590800601629,False
+2024-25,Copa del Rey,Round 3,Marbella FC,Atlético Madrid,3,1,et,0.04993508045687422,False
+2024-25,Copa del Rey,Round 3,CD Tenerife,CA Osasuna,2,1,et,0.19852277550563963,False
+2024-25,Copa del Rey,Round 3,FC Cartagena,CD Leganés,2,1,et,0.2613511625909881,False
+2024-25,Copa del Rey,Round 3,Elche CF,UD Las Palmas,2,1,et,0.4069648452782979,True
+2024-25,Copa del Rey,Round 3,Ourense CF,Real Valladolid,3,1,et,0.26204545165032905,True
+2024-25,Copa del Rey,Round 3,SD Ponferradina,Real Sociedad,3,1,et,0.14320182176505714,False
+2024-25,Copa del Rey,Round 3,Racing Santander,RC Celta,2,1,et,0.31079749383580174,False
+2024-25,Copa del Rey,Round 3,Deportiva Minera,Real Madrid,3,1,et,0.025471964237751242,False
+2024-25,Copa del Rey,Round 3,CD Eldense,Valencia CF,2,1,et,0.25277687736279614,False
+2024-25,Supercopa,Semi-finals,Athletic Club,Barcelona,1,1,et,0.4641620593938286,False
+2024-25,FA Cup,Round 3,Everton FC,Peterborough United,1,3,et,0.8579985131654604,True
+2024-25,FA Cup,Round 3,Fulham FC,Watford FC,1,2,et,0.8216897321386452,True
+2024-25,FA Cup,Round 3,Sheffield United,Cardiff City,2,2,et,0.7629973236502086,False
+2024-25,Supercopa,Semi-finals,Real Madrid,Mallorca,1,1,et,0.8546447551521976,True
+2024-25,FA Cup,Round 3,Aston Villa,West Ham United,1,1,et,0.6318769696797926,True
+2024-25,FA Cup,Round 3,Wycombe Wanderers,Portsmouth FC,3,2,et,0.5604823113016082,True
+2024-25,FA Cup,Round 3,Birmingham City,Lincoln City,3,3,et,0.670204955315553,True
+2024-25,FA Cup,Round 3,AFC Bournemouth,West Bromwich Albion,1,2,et,0.7520971560658147,True
+2024-25,FA Cup,Round 3,Brentford FC,Plymouth Argyle,1,2,et,0.8671509577882047,False
+2024-25,FA Cup,Round 3,Bristol City,Wolverhampton Wanderers,2,1,et,0.34919631754434743,False
+2024-25,FA Cup,Round 3,Chelsea FC,Morecambe FC,1,4,et,0.9916849557560486,True
+2024-25,FA Cup,Round 3,Coventry City,Sheffield Wednesday,2,2,et,0.4996608983646095,True
+2024-25,FA Cup,Round 3,Exeter City,Oxford United,3,2,et,0.43318235434335006,True
+2024-25,FA Cup,Round 3,Leeds United,Harrogate Town,2,4,et,0.9512433820638034,True
+2024-25,FA Cup,Round 3,Leicester City,Queens Park Rangers,1,2,et,0.7189130885609383,True
+2024-25,FA Cup,Round 3,Liverpool FC,Accrington Stanley,1,4,et,0.9981000888102206,True
+2024-25,FA Cup,Round 3,Manchester City,Salford City,1,4,et,0.988584660762461,True
+2024-25,FA Cup,Round 3,Middlesbrough FC,Blackburn Rovers,2,2,et,0.5841007356415144,False
+2024-25,FA Cup,Round 3,Norwich City,Brighton & Hove Albion,2,1,et,0.25419623651210466,False
+2024-25,FA Cup,Round 3,Nottingham Forest,Luton Town,1,2,et,0.8517990725343653,True
+2024-25,FA Cup,Round 3,Reading FC,Burnley FC,3,2,et,0.2599779292469204,False
+2024-25,FA Cup,Round 3,Sunderland AFC,Stoke City,2,2,et,0.6490071016421308,False
+2024-25,FA Cup,Round 3,Arsenal FC,Manchester United,1,1,et,0.7360491566184937,False
+2024-25,FA Cup,Round 3,Crystal Palace,Stockport County,1,3,et,0.8460700005870785,True
+2024-25,FA Cup,Round 3,Hull City,Doncaster Rovers,2,4,et,0.6815431967299315,False
+2024-25,FA Cup,Round 3,Ipswich Town,Bristol Rovers,1,3,et,0.9112684413327427,True
+2024-25,FA Cup,Round 3,Newcastle United,Bromley FC,1,4,et,0.982581908977088,True
+2024-25,FA Cup,Round 3,Southampton FC,Swansea City,1,2,et,0.6278304427965218,True
+2024-25,FA Cup,Round 3,Tamworth FC,Tottenham Hotspur,5,1,et,0.008658828430866761,False
+2024-25,Supercopa,Final,Real Madrid,Barcelona,1,1,et,0.6229307442947567,False
+2024-25,FA Cup,Round 3,Millwall FC,Dagenham & Redbridge,2,5,et,0.8670229240153855,True
+2024-25,Copa del Rey,Round of 16,Ourense CF,Valencia CF,3,1,et,0.19681561023393723,False
+2024-25,FA Cup,Round 3,Leyton Orient,Derby County,3,2,et,0.44510320780602064,True
+2024-25,FA Cup,Round 3,Mansfield Town,Wigan Athletic,3,3,et,0.6040762491728068,False
+2024-25,FA Cup,Round 3,Preston North End,Charlton Athletic,2,3,et,0.6259370924338544,True
+2024-25,Copa del Rey,Round of 16,UD Almería,CD Leganés,2,1,et,0.5155208848122054,False
+2024-25,Copa del Rey,Round of 16,FC Barcelona,Real Betis,1,1,et,0.7484802601969199,True
+2024-25,Copa del Rey,Round of 16,Elche CF,Atlético Madrid,2,1,et,0.1692344001080481,False
+2024-25,Copa del Rey,Round of 16,Pontevedra CF,Getafe CF,3,1,et,0.24784002543987427,False
+2024-25,Copa del Rey,Round of 16,Athletic Club,CA Osasuna,1,1,et,0.6883357975784691,False
+2024-25,Copa del Rey,Round of 16,Real Madrid,RC Celta,1,1,et,0.8205812495516499,True
+2024-25,Copa del Rey,Round of 16,Real Sociedad,Rayo Vallecano,1,1,et,0.6501733717601755,True
+2024-25,Copa del Rey,Quarterfinals,Atlético Madrid,Getafe CF,1,1,et,0.7812361063655784,True
+2024-25,Copa del Rey,Quarterfinals,CD Leganés,Real Madrid,1,1,et,0.15491811899687127,False
+2024-25,Copa del Rey,Quarterfinals,Real Sociedad,CA Osasuna,1,1,et,0.5876379564008973,True
+2024-25,Copa del Rey,Quarterfinals,Valencia CF,FC Barcelona,1,1,et,0.1968690164658775,False
+2024-25,FA Cup,Round 4,Manchester United,Leicester City,1,1,et,0.7023914894213519,True
+2024-25,FA Cup,Round 4,Birmingham City,Newcastle United,3,1,et,0.15626612196996534,False
+2024-25,FA Cup,Round 4,Brighton & Hove Albion,Chelsea FC,1,1,et,0.41075236713257596,True
+2024-25,FA Cup,Round 4,Coventry City,Ipswich Town,2,1,et,0.4041254965592977,False
+2024-25,FA Cup,Round 4,Everton FC,AFC Bournemouth,1,1,et,0.420410228305089,False
+2024-25,FA Cup,Round 4,Leeds United,Millwall FC,2,2,et,0.7702763218345424,False
+2024-25,FA Cup,Round 4,Leyton Orient,Manchester City,3,1,et,0.056927141611544316,False
+2024-25,FA Cup,Round 4,Preston North End,Wycombe Wanderers,2,3,et,0.478546122756346,True
+2024-25,FA Cup,Round 4,Southampton FC,Burnley FC,1,2,et,0.4305237507254218,False
+2024-25,FA Cup,Round 4,Stoke City,Cardiff City,2,2,et,0.5693383251772312,False
+2024-25,FA Cup,Round 4,Wigan Athletic,Fulham FC,3,1,et,0.12418547916015839,False
+2024-25,FA Cup,Round 4,Aston Villa,Tottenham Hotspur,1,1,et,0.5084655178773262,True
+2024-25,FA Cup,Round 4,Blackburn Rovers,Wolverhampton Wanderers,2,1,et,0.3427537783341984,False
+2024-25,FA Cup,Round 4,Plymouth Argyle,Liverpool FC,2,1,et,0.0258687091659405,True
+2024-25,FA Cup,Round 4,Doncaster Rovers,Crystal Palace,4,1,et,0.09166963192582725,False
+2024-25,FA Cup,Round 4,Exeter City,Nottingham Forest,3,1,et,0.09323873548715356,False
+2024-25,FA Cup,Round of 16,Aston Villa,Cardiff City,1,2,et,0.8930911273902982,True
+2024-25,FA Cup,Round of 16,AFC Bournemouth,Wolverhampton Wanderers,1,1,et,0.6797462724674619,True
+2024-25,FA Cup,Round of 16,Crystal Palace,Millwall FC,1,2,et,0.8345943767235163,True
+2024-25,FA Cup,Round of 16,Manchester City,Plymouth Argyle,1,2,et,0.9708711960466118,True
+2024-25,FA Cup,Round of 16,Preston North End,Burnley FC,2,2,et,0.30888334941978113,True
+2024-25,FA Cup,Round of 16,Manchester United,Fulham FC,1,1,et,0.5156556679857429,False
+2024-25,FA Cup,Round of 16,Newcastle United,Brighton & Hove Albion,1,1,et,0.6084697411284306,False
+2024-25,FA Cup,Round of 16,Nottingham Forest,Ipswich Town,1,1,et,0.680316373319116,True
+2024-25,League Cup,Final,Liverpool FC,Newcastle United,1,1,et,0.7301427285705135,False
+2024-25,FA Cup,Quarterfinals,Brighton & Hove Albion,Nottingham Forest,1,1,et,0.5712603583810882,False
+2024-25,FA Cup,Quarterfinals,Fulham FC,Crystal Palace,1,1,et,0.500349784041584,False
+2024-25,FA Cup,Quarterfinals,AFC Bournemouth,Manchester City,1,1,et,0.3196420076019503,False
+2024-25,FA Cup,Quarterfinals,Preston North End,Aston Villa,2,1,et,0.20270610831855634,False
+2024-25,Copa del Rey,Final,FC Barcelona,Real Madrid,1,1,et,0.6248357231948641,True
+2024-25,FA Cup,Semifinals,Crystal Palace,Aston Villa,1,1,et,0.5033887057310928,True
+2024-25,FA Cup,Semifinals,Nottingham Forest,Manchester City,1,1,et,0.3177041091219721,False
+2024-25,FA Cup,Final,Crystal Palace,Manchester City,1,1,et,0.3610126594177146,True
+2025-26,League Cup,Preliminary Round,Barnet,Newport County AFC,4,4,pens,0.6769139682407774,False
+2025-26,League Cup,Preliminary Round,Accrington ST,Oldham,4,4,pens,0.507221652792078,True
+2025-26,League Cup,1st Round,Accrington ST,Peterborough,4,3,pens,0.3701995843216763,True
+2025-26,League Cup,1st Round,Barrow,Preston,4,2,pens,0.26449380919700466,False
+2025-26,League Cup,1st Round,Blackburn,Bradford,2,3,pens,0.6592211875285593,False
+2025-26,League Cup,1st Round,Blackpool,Port Vale,3,3,pens,0.6037188737325355,False
+2025-26,League Cup,1st Round,Bristol City,Milton Keynes Dons,2,4,pens,0.8120686979547997,True
+2025-26,League Cup,1st Round,Bristol Rovers,Cambridge United,4,4,pens,0.4803608399470527,False
+2025-26,League Cup,1st Round,Bromley,Ipswich,4,2,pens,0.2358139069424895,True
+2025-26,League Cup,1st Round,Cardiff,Swindon Town,3,4,pens,0.6577619299655698,True
+2025-26,League Cup,1st Round,Charlton,Stevenage,2,3,pens,0.6514303387799629,True
+2025-26,League Cup,1st Round,Chesterfield,Mansfield Town FC,4,3,pens,0.4890964778793333,False
+2025-26,League Cup,1st Round,Coventry,Luton,2,3,pens,0.6107965145402816,True
+2025-26,League Cup,1st Round,Gillingham,AFC Wimbledon,4,3,pens,0.3991554213743732,False
+2025-26,League Cup,1st Round,Grimsby,Shrewsbury,4,4,pens,0.5801275394546189,True
+2025-26,League Cup,1st Round,Harrogate Town,Lincoln,4,3,pens,0.33101289265020706,False
+2025-26,League Cup,1st Round,Leyton Orient,Wycombe,3,3,pens,0.5076453779656374,False
+2025-26,League Cup,1st Round,Middlesbrough,Doncaster,2,3,pens,0.6574252411243784,False
+2025-26,League Cup,1st Round,Newport County AFC,Millwall,4,2,pens,0.19694678146070344,False
+2025-26,League Cup,1st Round,Northampton Town FC,Southampton,3,2,pens,0.3039964324128527,False
+2025-26,League Cup,1st Round,Oxford United,Colchester,2,4,pens,0.7172240957662732,True
+2025-26,League Cup,1st Round,Plymouth,QPR,3,2,pens,0.4300195639463902,True
+2025-26,League Cup,1st Round,Portsmouth FC,Reading FC,2,3,pens,0.6276966975066356,False
+2025-26,League Cup,1st Round,Salford City,Rotherham United,4,3,pens,0.4441616041755694,False
+2025-26,League Cup,1st Round,Stockport County,Crewe,3,4,pens,0.7605004819107558,True
+2025-26,League Cup,1st Round,Stoke City,Walsall,2,4,pens,0.7148614920274096,True
+2025-26,League Cup,1st Round,Swansea,Crawley Town,2,4,pens,0.7685462232237616,True
+2025-26,League Cup,1st Round,Watford,Norwich City,2,2,pens,0.4889632957623252,False
+2025-26,League Cup,1st Round,West Brom,Derby,2,2,pens,0.5769516861708349,False
+2025-26,League Cup,1st Round,Wigan,Notts County,3,4,pens,0.6202247298748793,True
+2025-26,League Cup,1st Round,Wrexham,Hull City,2,2,pens,0.5676000727792574,True
+2025-26,League Cup,1st Round,Barnsley,Fleetwood Town,3,4,pens,0.6581906403179423,True
+2025-26,League Cup,1st Round,Birmingham,Sheffield United,2,2,pens,0.5241223388738763,True
+2025-26,League Cup,1st Round,Bolton,Sheffield Wednesday FC,3,2,pens,0.42964355473015337,False
+2025-26,League Cup,1st Round,Cheltenham,Exeter City,4,3,pens,0.3553075319042087,True
+2025-26,League Cup,1st Round,Huddersfield,Leicester,3,2,pens,0.3330209398707134,True
+2025-26,League Cup,1st Round,Tranmere Rovers,Burton Albion,4,3,pens,0.4210609328302968,False
+2025-26,League Cup,2nd Round,Accrington ST,Doncaster,4,3,pens,0.3045914271244564,False
+2025-26,League Cup,2nd Round,Barnsley,Rotherham United,3,3,pens,0.5915946808953654,True
+2025-26,League Cup,2nd Round,Birmingham,Port Vale,2,3,pens,0.7897252458434458,False
+2025-26,League Cup,2nd Round,Bournemouth,Brentford,1,1,pens,0.5384729632733818,False
+2025-26,League Cup,2nd Round,Bromley,Wycombe,4,3,pens,0.3536154813344497,False
+2025-26,League Cup,2nd Round,Burnley,Derby,1,2,pens,0.793473795147156,True
+2025-26,League Cup,2nd Round,Burton Albion,Lincoln,3,3,pens,0.39053634752850924,False
+2025-26,League Cup,2nd Round,Cambridge United,Charlton,4,2,pens,0.27267206919367093,True
+2025-26,League Cup,2nd Round,Cardiff,Cheltenham,3,4,pens,0.7582793380653896,True
+2025-26,League Cup,2nd Round,Millwall,Coventry,2,2,pens,0.46589327476147585,True
+2025-26,League Cup,2nd Round,Norwich City,Southampton,2,2,pens,0.4933978541508074,False
+2025-26,League Cup,2nd Round,Preston,Wrexham,2,2,pens,0.505476196478166,False
+2025-26,League Cup,2nd Round,Reading FC,AFC Wimbledon,3,3,pens,0.5525564578855163,True
+2025-26,League Cup,2nd Round,Sheffield Wednesday FC,Leeds,2,1,pens,0.23562709408948532,True
+2025-26,League Cup,2nd Round,Stoke City,Bradford,2,3,pens,0.6288679633835309,False
+2025-26,League Cup,2nd Round,Sunderland,Huddersfield,1,3,pens,0.745450877038015,False
+2025-26,League Cup,2nd Round,Swansea,Plymouth,2,3,pens,0.6300343333582046,True
+2025-26,League Cup,2nd Round,Wigan,Stockport County,3,3,pens,0.3956779424164719,True
+2025-26,League Cup,2nd Round,Wolves,West Ham,1,1,pens,0.5354074522418282,True
+2025-26,League Cup,2nd Round,Everton,Mansfield Town FC,1,3,pens,0.873856096274737,True
+2025-26,League Cup,2nd Round,Fulham,Bristol City,1,2,pens,0.7607888278887196,True
+2025-26,League Cup,2nd Round,Grimsby,Manchester United,4,1,pens,0.09740220993715862,True
+2025-26,League Cup,2nd Round,Oxford United,Brighton,2,1,pens,0.17209469202354533,False
+2025-26,League Cup,3rd Round,Brentford,Aston Villa,1,1,pens,0.4769481162685607,True
+2025-26,League Cup,3rd Round,Crystal Palace,Millwall,1,2,pens,0.838389818223328,True
+2025-26,League Cup,3rd Round,Sheffield Wednesday FC,Grimsby,2,4,pens,0.70818091289759,False
+2025-26,League Cup,3rd Round,Swansea,Nottingham Forest,2,1,pens,0.25900146348045394,True
+2025-26,League Cup,3rd Round,Barnsley,Brighton,3,1,pens,0.1527410898861309,False
+2025-26,League Cup,3rd Round,Burnley,Cardiff,1,3,pens,0.8093229619026795,False
+2025-26,League Cup,3rd Round,Fulham,Cambridge United,1,4,pens,0.9363336927209206,True
+2025-26,League Cup,3rd Round,Lincoln,Chelsea,3,1,pens,0.14131215449275975,False
+2025-26,League Cup,3rd Round,Liverpool,Southampton,1,2,pens,0.9182956889165316,True
+2025-26,League Cup,3rd Round,Wigan,Wycombe,3,3,pens,0.47047192004209204,False
+2025-26,League Cup,3rd Round,Wolves,Everton,1,1,pens,0.43417535722759815,True
+2025-26,League Cup,3rd Round,Wrexham,Reading FC,2,3,pens,0.6377956675441087,True
+2025-26,League Cup,3rd Round,Huddersfield,Manchester City,3,1,pens,0.07287454527748402,False
+2025-26,League Cup,3rd Round,Newcastle United,Bradford,1,3,pens,0.9086728927657852,True
+2025-26,League Cup,3rd Round,Port Vale,Arsenal,3,1,pens,0.058861183404552514,False
+2025-26,League Cup,3rd Round,Tottenham,Doncaster,1,3,pens,0.866969369633368,True
+2025-26,Copa del Rey,Round of 128,Atlético Tordesillas,Burgos,3,2,et,0.3229417698141326,False
+2025-26,Copa del Rey,Round of 128,Constància,Girona,3,1,et,0.16029228855404812,False
+2025-26,Copa del Rey,Round of 128,Extremadura 1924,Las Palmas,3,2,et,0.2453824910053388,True
+2025-26,Copa del Rey,Round of 128,CD Guadalajara,Cacereño,3,3,et,0.4961104501424409,True
+2025-26,Copa del Rey,Round of 128,Inter de Valdemoro,Getafe,3,1,et,0.15405646000296075,False
+2025-26,Copa del Rey,Round of 128,Langreo,Racing Ferrol,3,3,et,0.5250635833444041,False
+2025-26,Copa del Rey,Round of 128,SD Logroñés,Racing Santander,3,2,et,0.2993260047264293,False
+2025-26,Copa del Rey,Round of 128,Maracena,Valencia,3,1,et,0.14379643460610547,False
+2025-26,Copa del Rey,Round of 128,SD Negreira,Real Sociedad,3,1,et,0.12965720828677926,False
+2025-26,Copa del Rey,Round of 128,Ourense CF,Oviedo,3,1,et,0.25726528874061566,True
+2025-26,Copa del Rey,Round of 128,Rayo Majadahonda,CF Talavera,3,3,et,0.5512179906908846,False
+2025-26,Copa del Rey,Round of 128,Roda,Granada CF,3,2,et,0.3087602266939202,False
+2025-26,Copa del Rey,Round of 128,RSD Alcalá,Tenerife,3,3,et,0.4158109613969949,False
+2025-26,Copa del Rey,Round of 128,San Fernando CD,Albacete,3,2,et,0.33983536822327487,False
+2025-26,Copa del Rey,Round of 128,Toledo,Sevilla FC,3,1,et,0.14005175527120162,False
+2025-26,Copa del Rey,Round of 128,Tropezón,Cultural Leonesa,3,2,et,0.39440687288694376,False
+2025-26,Copa del Rey,Round of 128,UCAM Murcia,Cadiz,3,2,et,0.40817100436594533,False
+2025-26,Copa del Rey,Round of 128,Utebo,Huesca,3,2,et,0.3097943212933235,False
+2025-26,League Cup,Round 4,Grimsby,Brentford,4,1,pens,0.09300285113271552,False
+2025-26,League Cup,Round 4,Wrexham,Cardiff,2,3,pens,0.598287810614196,False
+2025-26,League Cup,Round 4,Wycombe,Fulham,3,1,pens,0.2311129203981412,False
+2025-26,Copa del Rey,Round of 128,Atlético Astorga,Mirandes,3,2,et,0.3497527569843535,False
+2025-26,Copa del Rey,Round of 128,Azuaga,Leganes,3,2,et,0.2365817362778948,False
+2025-26,Copa del Rey,Round of 128,Caudal,Sporting Gijón,3,2,et,0.33052086458223856,False
+2025-26,Copa del Rey,Round of 128,Cieza,Cordoba,3,2,et,0.36109739971620997,True
+2025-26,Copa del Rey,Round of 128,Ciudad de Lucena,Villarreal,3,1,et,0.06495099643322955,False
+2025-26,Copa del Rey,Round of 128,Ebro,Tarazona CF,3,3,et,0.5148910866467775,True
+2025-26,Copa del Rey,Round of 128,La Unión Atlético,AD Ceuta FC,3,2,et,0.40301848517618466,False
+2025-26,Copa del Rey,Round of 128,Lorca Deportiva,Almería,3,2,et,0.2503909875587189,False
+2025-26,Copa del Rey,Round of 128,Los Garres,Elche,3,1,et,0.15870655623396912,False
+2025-26,Copa del Rey,Round of 128,Mutilvera,Zaragoza,3,2,et,0.4488926868138712,False
+2025-26,Copa del Rey,Round of 128,Navalcarnero,Mérida AD,3,3,et,0.5239446492022883,True
+2025-26,Copa del Rey,Round of 128,Náxara,Eibar,3,2,et,0.2859418814649655,False
+2025-26,Copa del Rey,Round of 128,Numancia,Arenas Getxo,3,3,et,0.6370685298388956,True
+2025-26,Copa del Rey,Round of 128,UD Ourense,Pontevedra,3,3,et,0.44855308701464336,False
+2025-26,Copa del Rey,Round of 128,Poblense,Sabadell,3,3,et,0.3852224963504077,False
+2025-26,Copa del Rey,Round of 128,Portugalete,Valladolid,3,2,et,0.3528703207668574,True
+2025-26,Copa del Rey,Round of 128,Puente Genil,FC Cartagena,3,3,et,0.5511841031583935,False
+2025-26,Copa del Rey,Round of 128,Quintanar del Rey,Ibiza,3,3,et,0.5083254065158042,True
+2025-26,Copa del Rey,Round of 128,Real Jaén,Eldense,3,3,et,0.40951266293694244,False
+2025-26,Copa del Rey,Round of 128,Reddis,Europa Fc,3,3,et,0.5275252089608247,True
+2025-26,Copa del Rey,Round of 128,Sant Andreu,Teruel,3,3,et,0.5253310013727093,True
+2025-26,Copa del Rey,Round of 128,CD Sant Jordi,Osasuna,3,1,et,0.14156026465359278,False
+2025-26,Copa del Rey,Round of 128,Sant Just,Mallorca,3,1,et,0.17323022667266263,False
+2025-26,Copa del Rey,Round of 128,Torrent,Juventud Torremolinos,3,3,et,0.5324492799493012,True
+2025-26,Copa del Rey,Round of 128,CD Yuncos,Rayo Vallecano,3,1,et,0.1299524618493592,False
+2025-26,League Cup,Round 4,Arsenal,Brighton,1,1,pens,0.6624204652292285,True
+2025-26,League Cup,Round 4,Liverpool,Crystal Palace,1,1,pens,0.6241553655143682,False
+2025-26,League Cup,Round 4,Newcastle United,Tottenham,1,1,pens,0.5966745651731128,True
+2025-26,League Cup,Round 4,Swansea,Manchester City,2,1,pens,0.12062766662667318,False
+2025-26,League Cup,Round 4,Wolves,Chelsea,1,1,pens,0.34458543604970937,False
+2025-26,Copa del Rey,Round of 128,Antoniano,Castellón,3,2,et,0.35771839580293474,True
+2025-26,Copa del Rey,Round of 128,Atlètic Lleida,Espanyol,3,1,et,0.13681271094853253,False
+2025-26,Copa del Rey,Round of 128,Atlético Baleares,Gimnastic,3,3,et,0.48990592330303684,True
+2025-26,Copa del Rey,Round of 128,Deportivo Getxo,Alavés,3,1,et,0.15037490510837404,False
+2025-26,Copa del Rey,Round of 128,Estepona,Malaga,3,2,et,0.3677700057449149,False
+2025-26,Copa del Rey,Round of 128,UD Logroñés,Ponferradina,3,3,et,0.43919432570397016,False
+2025-26,Copa del Rey,Round of 128,Orihuela,Levante,3,1,et,0.18389225745494864,False
+2025-26,Copa del Rey,Round of 128,Palma del Rio,Real Betis,3,1,et,0.09979365674210788,False
+2025-26,Copa del Rey,Round of 128,Puerto de Vega,Celta de Vigo,3,1,et,0.12688740040551844,False
+2025-26,Copa del Rey,Round of 128,Real Ávila,Real Avilés,3,3,et,0.5312953593327467,True
+2025-26,Copa del Rey,Round of 128,Real Murcia,Antequera,3,3,et,0.5044678972814176,True
+2025-26,Copa del Rey,Round of 128,Sámano,Deportivo La Coruña,3,2,et,0.31253973696098025,False
+2025-26,Copa del Rey,Round of 128,Valle Egüés,FC Andorra,3,2,et,0.3951347821957357,False
+2025-26,FA Cup,1/128-finals,Luton,Forest Green,3,5,et,0.71959724609402,True
+2025-26,FA Cup,1/128-finals,Barnsley,York,3,5,et,0.6622346610640563,True
+2025-26,FA Cup,1/128-finals,Blackpool,Scunthorpe,3,5,et,0.8206050223631097,True
+2025-26,FA Cup,1/128-finals,Bolton,Huddersfield,3,3,et,0.5927090234577064,True
+2025-26,FA Cup,1/128-finals,Boreham Wood,Crawley Town,5,4,et,0.4902559952685155,True
+2025-26,FA Cup,1/128-finals,Brackley Town,Notts County,5,4,et,0.20973846272259605,True
+2025-26,FA Cup,1/128-finals,Bromley,Bristol Rovers,4,4,et,0.6433839296238092,False
+2025-26,FA Cup,1/128-finals,Burton Albion,St Albans City,3,6,et,0.8449294529380372,True
+2025-26,FA Cup,1/128-finals,Buxton,Chatham Town,6,6,et,0.5704952923308542,True
+2025-26,FA Cup,1/128-finals,Cambridge United,Chester,4,6,et,0.7970990079186847,True
+2025-26,FA Cup,1/128-finals,Chelmsford City,Braintree,6,5,et,0.42683931633986316,True
+2025-26,FA Cup,1/128-finals,Cheltenham,Bradford,4,3,et,0.24921604792968172,True
+2025-26,FA Cup,1/128-finals,Colchester,Milton Keynes Dons,4,4,et,0.519562097775674,False
+2025-26,FA Cup,1/128-finals,Crewe,Doncaster,4,3,et,0.3643764024277496,False
+2025-26,FA Cup,1/128-finals,Fleetwood Town,Barnet,4,4,et,0.45247882813892715,True
+2025-26,FA Cup,1/128-finals,Grimsby,Ebbsfleet United,4,6,et,0.8834929527811086,True
+2025-26,FA Cup,1/128-finals,FC Halifax Town,Exeter City,5,3,et,0.32899351698768675,False
+2025-26,FA Cup,1/128-finals,Macclesfield,AFC Totton,6,6,et,0.7556520867805673,True
+2025-26,FA Cup,1/128-finals,Mansfield Town FC,Harrogate Town,3,4,et,0.7762180757676193,True
+2025-26,FA Cup,1/128-finals,Newport County AFC,Gillingham,4,4,et,0.37724989615825877,True
+2025-26,FA Cup,1/128-finals,Oldham,Northampton Town FC,4,3,et,0.3810335903180917,True
+2025-26,FA Cup,1/128-finals,Peterborough,Cardiff,3,3,et,0.3227054940605102,True
+2025-26,FA Cup,1/128-finals,Reading FC,Carlisle,3,5,et,0.7547814807572308,False
+2025-26,FA Cup,1/128-finals,Rotherham United,Swindon Town,3,4,et,0.5759012639626129,False
+2025-26,FA Cup,1/128-finals,Salford City,Lincoln,4,3,et,0.33558163417185605,True
+2025-26,FA Cup,1/128-finals,Slough Town,Altrincham,6,5,et,0.42210511349114227,True
+2025-26,FA Cup,1/128-finals,Spennymoor Town,Barrow,6,4,et,0.21566004116880577,False
+2025-26,FA Cup,1/128-finals,Stevenage,Chesterfield,3,4,et,0.6435538138142719,False
+2025-26,FA Cup,1/128-finals,Sutton United,AFC Telford United,5,6,et,0.6335621313515163,True
+2025-26,FA Cup,1/128-finals,Tranmere Rovers,Stockport County,4,3,et,0.19590118050910466,False
+2025-26,FA Cup,1/128-finals,Wealdstone,Southend,5,5,et,0.36069190056408656,True
+2025-26,FA Cup,1/128-finals,Weston-super-Mare,Aldershot Town,6,5,et,0.47063046513193774,True
+2025-26,FA Cup,1/128-finals,Wigan,Hemel Hempstead Town,3,6,et,0.9200753509232533,True
+2025-26,FA Cup,1/128-finals,AFC Wimbledon,Gateshead,3,5,et,0.8216760355455688,False
+2025-26,FA Cup,1/128-finals,Wycombe,Plymouth,3,3,et,0.6350516181889714,True
+2025-26,FA Cup,1/128-finals,Eastleigh,Walsall,5,4,et,0.2767184468385177,False
+2025-26,FA Cup,1/128-finals,Gainsborough Trinity,Accrington ST,6,4,et,0.2692356832228444,False
+2025-26,FA Cup,1/128-finals,Port Vale,Maldon & Tiptree,3,6,et,0.8619123226467882,True
+2025-26,FA Cup,1/128-finals,South Shields,Shrewsbury,6,4,et,0.3190889123484375,False
+2025-26,FA Cup,1/128-finals,Tamworth,Leyton Orient,5,3,et,0.20048637029618704,False
+2025-26,Copa del Rey,Round of 64,Ebro,Osasuna,3,1,et,0.13491497075578754,False
+2025-26,Copa del Rey,Round of 64,CD Guadalajara,AD Ceuta FC,3,2,et,0.4042046412777947,True
+2025-26,Copa del Rey,Round of 64,Navalcarnero,Getafe,3,1,et,0.14555220207492034,False
+2025-26,Copa del Rey,Round of 64,Numancia,Mallorca,3,1,et,0.24889350502966265,False
+2025-26,Copa del Rey,Round of 64,Portugalete,Alavés,3,1,et,0.16566131139434992,False
+2025-26,Copa del Rey,Round of 64,Racing Ferrol,Huesca,3,2,et,0.3222994023063316,False
+2025-26,Copa del Rey,Round of 64,Antoniano,Villarreal,3,1,et,0.05308485561920896,False
+2025-26,Copa del Rey,Round of 64,Cieza,Levante,3,1,et,0.2112859543514657,False
+2025-26,Copa del Rey,Round of 64,Cultural Leonesa,FC Andorra,2,2,et,0.5477415183742408,True
+2025-26,Copa del Rey,Round of 64,Eldense,Almería,3,2,et,0.3168556458441036,True
+2025-26,Copa del Rey,Round of 64,Mirandes,Sporting Gijón,2,2,et,0.5018958321178936,False
+2025-26,Copa del Rey,Round of 64,Ourense CF,Girona,3,1,et,0.18589975313678903,True
+2025-26,Copa del Rey,Round of 64,Pontevedra,Eibar,3,2,et,0.42269126641728966,False
+2025-26,Copa del Rey,Round of 64,Quintanar del Rey,Elche,3,1,et,0.16729409168513062,False
+2025-26,Copa del Rey,Round of 64,Real Murcia,Cadiz,3,2,et,0.289152117245412,True
+2025-26,Copa del Rey,Round of 64,Reddis,Real Sociedad,3,1,et,0.11521304748166557,False
+2025-26,Copa del Rey,Round of 64,CF Talavera,Malaga,3,2,et,0.3941868486240697,True
+2025-26,Copa del Rey,Round of 64,Torrent,Real Betis,3,1,et,0.08170296556059817,False
+2025-26,Copa del Rey,Round of 64,Atlético Baleares,Espanyol,3,1,et,0.16381187354138016,True
+2025-26,Copa del Rey,Round of 64,FC Cartagena,Valencia,3,1,et,0.12147694189588315,False
+2025-26,Copa del Rey,Round of 64,Extremadura 1924,Sevilla FC,3,1,et,0.1596274753231739,False
+2025-26,Copa del Rey,Round of 64,Leganes,Albacete,2,2,et,0.6175569643143592,False
+2025-26,Copa del Rey,Round of 64,Ponferradina,Racing Santander,3,2,et,0.34033454376520605,False
+2025-26,Copa del Rey,Round of 64,Zaragoza,Burgos,2,2,et,0.42748649356922075,False
+2025-26,Copa del Rey,Round of 64,Sabadell,Deportivo La Coruña,3,2,et,0.3599279637756897,False
+2025-26,Copa del Rey,Round of 64,Sant Andreu,Celta de Vigo,3,1,et,0.11976273699667775,False
+2025-26,Copa del Rey,Round of 64,Tenerife,Granada CF,3,2,et,0.3980581667002442,False
+2025-26,FA Cup,Round of 128,Salford City,Leyton Orient,4,3,et,0.3388611696222676,True
+2025-26,FA Cup,Round of 128,Accrington ST,Mansfield Town FC,4,3,et,0.3297761307183962,False
+2025-26,FA Cup,Round of 128,Chelmsford City,Weston-super-Mare,6,6,et,0.48910629828774865,False
+2025-26,FA Cup,Round of 128,Cheltenham,Buxton,4,6,et,0.7312899591828363,True
+2025-26,FA Cup,Round of 128,Chesterfield,Doncaster,4,3,et,0.4298227948230258,False
+2025-26,FA Cup,Round of 128,Exeter City,Wycombe,3,3,et,0.32532061291299386,True
+2025-26,FA Cup,Round of 128,Fleetwood Town,Luton,4,3,et,0.3350864711979175,True
+2025-26,FA Cup,Round of 128,Grimsby,Wealdstone,4,5,et,0.6966013360321914,True
+2025-26,FA Cup,Round of 128,Milton Keynes Dons,Oldham,4,4,et,0.5886233279025357,True
+2025-26,FA Cup,Round of 128,Peterborough,Barnsley,3,3,et,0.40573751424751026,False
+2025-26,FA Cup,Round of 128,Port Vale,Bristol Rovers,3,4,et,0.7083338733043988,True
+2025-26,FA Cup,Round of 128,Stockport County,Cambridge United,3,4,et,0.736262448418525,False
+2025-26,FA Cup,Round of 128,Sutton United,Shrewsbury,5,4,et,0.4489528230906608,False
+2025-26,FA Cup,Round of 128,Swindon Town,Bolton,4,3,et,0.3488653654883464,True
+2025-26,FA Cup,Round of 128,Wigan,Barrow,3,4,et,0.7137382153838625,True
+2025-26,FA Cup,Round of 128,Blackpool,Carlisle,3,5,et,0.6885032661624347,True
+2025-26,FA Cup,Round of 128,Boreham Wood,Newport County AFC,5,4,et,0.6454936181291391,True
+2025-26,FA Cup,Round of 128,Gateshead,Walsall,5,4,et,0.21245248254676533,False
+2025-26,FA Cup,Round of 128,Slough Town,Macclesfield,6,6,et,0.33863313925194116,False
+2025-26,FA Cup,Round of 128,Brackley Town,Burton Albion,5,3,et,0.1957154840607121,False
+2025-26,Copa del Rey,Round of 32,Deportivo La Coruña,Mallorca,2,1,et,0.3402654040740376,True
+2025-26,Copa del Rey,Round of 32,Eibar,Elche,2,1,et,0.3331374606273674,False
+2025-26,Copa del Rey,Round of 32,Eldense,Real Sociedad,3,1,et,0.19171324814462717,False
+2025-26,Copa del Rey,Round of 32,CD Guadalajara,Barcelona,3,1,et,0.020546471818420342,False
+2025-26,Copa del Rey,Round of 32,Sporting Gijón,Valencia,2,1,et,0.2873350499581315,False
+2025-26,League Cup,Quarter-finals,Cardiff,Chelsea,3,1,pens,0.1490002578757117,False
+2025-26,Copa del Rey,Round of 32,Alavés,Sevilla FC,1,1,et,0.510327364695661,True
+2025-26,Copa del Rey,Round of 32,Albacete,Celta de Vigo,2,1,et,0.20629036003561946,True
+2025-26,Copa del Rey,Round of 32,Atlético Baleares,Atlético Madrid,3,1,et,0.058930103282345166,False
+2025-26,Copa del Rey,Round of 32,Cultural Leonesa,Levante,2,1,et,0.3308182438499149,True
+2025-26,Copa del Rey,Round of 32,Racing Santander,Villarreal,2,1,et,0.19990319626824932,True
+2025-26,Copa del Rey,Round of 32,CF Talavera,Real Madrid,3,1,et,0.038414996077052586,False
+2025-26,League Cup,Quarter-finals,Manchester City,Brentford,1,1,pens,0.7409464188999837,True
+2025-26,League Cup,Quarter-finals,Newcastle United,Fulham,1,1,pens,0.6373221899962408,True
+2025-26,Copa del Rey,Round of 32,Burgos,Getafe,2,1,et,0.2987809747517996,True
+2025-26,Copa del Rey,Round of 32,Ourense CF,Athletic Club,3,1,et,0.11366733265555252,False
+2025-26,Copa del Rey,Round of 32,Real Murcia,Real Betis,3,1,et,0.07967629255177214,False
+2025-26,League Cup,Quarter-finals,Arsenal,Crystal Palace,1,1,pens,0.6650640543141192,True
+2025-26,Copa del Rey,Round of 32,Granada CF,Rayo Vallecano,2,1,et,0.30316027918160615,False
+2025-26,Supercopa,Semi-finals,Barcelona,Athletic Club,1,1,et,0.8185330881958846,True
+2025-26,Supercopa,Semi-finals,Real Madrid,Atlético Madrid,1,1,et,0.604680428282364,False
+2025-26,FA Cup,Round of 64,Milton Keynes Dons,Oxford United,4,2,et,0.38097942372392446,False
+2025-26,FA Cup,Round of 64,Port Vale,Fleetwood Town,3,4,et,0.5792152008786307,True
+2025-26,FA Cup,Round of 64,Preston,Wigan,2,3,et,0.7110284737002641,False
+2025-26,FA Cup,Round of 64,Wrexham,Nottingham Forest,2,1,et,0.3351263320116509,True
+2025-26,FA Cup,Round of 64,Boreham Wood,Burton Albion,5,3,et,0.46696429585317367,False
+2025-26,FA Cup,Round of 64,Bristol City,Watford,2,2,et,0.5259702129089638,True
+2025-26,FA Cup,Round of 64,Burnley,Millwall,1,2,et,0.6741578075235264,True
+2025-26,FA Cup,Round of 64,Cambridge United,Birmingham,4,2,et,0.27568299641751937,False
+2025-26,FA Cup,Round of 64,Charlton,Chelsea,2,1,et,0.11171879322939038,False
+2025-26,FA Cup,Round of 64,Cheltenham,Leicester,4,2,et,0.17260983208688688,False
+2025-26,FA Cup,Round of 64,Doncaster,Southampton,3,2,et,0.3059164300368885,False
+2025-26,FA Cup,Round of 64,Everton,Sunderland,1,1,et,0.6222058927077216,False
+2025-26,FA Cup,Round of 64,Fulham,Middlesbrough,1,2,et,0.7779878991027992,True
+2025-26,FA Cup,Round of 64,Grimsby,Weston-super-Mare,4,6,et,0.7864353749473683,True
+2025-26,FA Cup,Round of 64,Ipswich,Blackpool,2,3,et,0.76664081420037,True
+2025-26,FA Cup,Round of 64,Macclesfield,Crystal Palace,6,1,et,0.02365640566648,True
+2025-26,FA Cup,Round of 64,Manchester City,Exeter City,1,3,et,0.985558703501351,True
+2025-26,FA Cup,Round of 64,Newcastle United,Bournemouth,1,1,et,0.6706293280509532,True
+2025-26,FA Cup,Round of 64,Sheffield Wednesday FC,Brentford,2,1,et,0.08724214905254796,False
+2025-26,FA Cup,Round of 64,Stoke City,Coventry,2,2,et,0.3708000443485524,True
+2025-26,FA Cup,Round of 64,Tottenham,Aston Villa,1,1,et,0.3648253838497776,False
+2025-26,FA Cup,Round of 64,Wolves,Shrewsbury,1,4,et,0.9600337102558861,True
+2025-26,FA Cup,Round of 64,Derby,Leeds,2,1,et,0.23208054178490908,False
+2025-26,FA Cup,Round of 64,Hull City,Blackburn,2,2,et,0.5645315736275851,True
+2025-26,FA Cup,Round of 64,Manchester United,Brighton,1,1,et,0.47258177424037173,False
+2025-26,FA Cup,Round of 64,Norwich City,Walsall,2,4,et,0.6412733736850295,True
+2025-26,FA Cup,Round of 64,Portsmouth FC,Arsenal,2,1,et,0.04473459934639892,False
+2025-26,FA Cup,Round of 64,Sheffield United,Mansfield Town FC,2,3,et,0.710887091732311,False
+2025-26,FA Cup,Round of 64,Swansea,West Brom,2,2,et,0.5100062350209053,False
+2025-26,FA Cup,Round of 64,West Ham,QPR,1,2,et,0.7192739243219766,True
+2025-26,Supercopa,Final,Barcelona,Real Madrid,1,1,et,0.6287202178103105,True
+2025-26,FA Cup,Round of 64,Liverpool,Barnsley,1,3,et,0.9656502330419191,True
+2025-26,Copa del Rey,Round of 16,Cultural Leonesa,Athletic Club,2,1,et,0.183782206715766,False
+2025-26,Copa del Rey,Round of 16,Deportivo La Coruña,Atlético Madrid,2,1,et,0.13092367177927008,False
+2025-26,Copa del Rey,Round of 16,Real Sociedad,Osasuna,1,1,et,0.5473600006549895,True
+2025-26,Copa del Rey,Round of 16,Alavés,Rayo Vallecano,1,1,et,0.4777739246239422,True
+2025-26,Copa del Rey,Round of 16,Albacete,Real Madrid,2,1,et,0.07200807784022303,True
+2025-26,Copa del Rey,Round of 16,Real Betis,Elche,1,1,et,0.6833960407063473,True
+2025-26,Copa del Rey,Round of 16,Burgos,Valencia,2,1,et,0.29194844911289586,False
+2025-26,Copa del Rey,Round of 16,Racing Santander,Barcelona,2,1,et,0.08140149390515455,False
+2025-26,FA Cup,Round of 64,Salford City,Swindon Town,4,4,et,0.5204990108926486,True
+2025-26,Copa del Rey,Quarter-finals,Albacete,Barcelona,2,1,et,0.05114755865037035,False
+2025-26,Copa del Rey,Quarter-finals,Alavés,Real Sociedad,1,1,et,0.44974167433695267,False
+2025-26,Copa del Rey,Quarter-finals,Valencia,Athletic Club,1,1,et,0.482138442915713,False
+2025-26,Copa del Rey,Quarter-finals,Real Betis,Atlético Madrid,1,1,et,0.3814796892641701,False
+2025-26,FA Cup,Round of 32,Hull City,Chelsea,2,1,et,0.14635401822361407,False
+2025-26,FA Cup,Round of 32,Wrexham,Ipswich,2,2,et,0.42486877065599726,True
+2025-26,FA Cup,Round of 32,Aston Villa,Newcastle United,1,1,et,0.5799463565117603,False
+2025-26,FA Cup,Round of 32,Burnley,Mansfield Town FC,1,3,et,0.8122827418787001,False
+2025-26,FA Cup,Round of 32,Burton Albion,West Ham,3,1,et,0.14095877265390136,False
+2025-26,FA Cup,Round of 32,Liverpool,Brighton,1,1,et,0.6512944570119389,True
+2025-26,FA Cup,Round of 32,Manchester City,Salford City,1,4,et,0.9921882244308642,True
+2025-26,FA Cup,Round of 32,Norwich City,West Brom,2,2,et,0.5827782278529805,True
+2025-26,FA Cup,Round of 32,Southampton,Leicester,2,2,et,0.5765768426716888,True
+2025-26,FA Cup,Round of 32,Arsenal,Wigan,1,3,et,0.9914488273238615,True
+2025-26,FA Cup,Round of 32,Birmingham,Leeds,2,1,et,0.28665547502980077,False
+2025-26,FA Cup,Round of 32,Grimsby,Wolves,4,1,et,0.17341455855446483,False
+2025-26,FA Cup,Round of 32,Oxford United,Sunderland,2,1,et,0.20828669954788276,False
+2025-26,FA Cup,Round of 32,Stoke City,Fulham,2,1,et,0.20534389894251048,False
+2025-26,FA Cup,Round of 32,Macclesfield,Brentford,6,1,et,0.02959291415819155,False
+2025-26,FA Cup,Round of 32,Port Vale,Bristol City,3,2,et,0.274313131633183,True
+2025-26,FA Cup,Round of 16,Wolves,Liverpool,1,1,et,0.21515745984223295,False
+2025-26,FA Cup,Round of 16,Mansfield Town FC,Arsenal,3,1,et,0.025287411184711533,False
+2025-26,FA Cup,Round of 16,Newcastle United,Manchester City,1,1,et,0.30592964931623357,False
+2025-26,FA Cup,Round of 16,Wrexham,Chelsea,2,1,et,0.17682547027811235,False
+2025-26,FA Cup,Round of 16,Fulham,Southampton,1,2,et,0.7605687055491028,False
+2025-26,FA Cup,Round of 16,Leeds,Norwich City,1,2,et,0.7765185738274573,True
+2025-26,FA Cup,Round of 16,Port Vale,Sunderland,3,1,et,0.1393233605136732,True
+2025-26,FA Cup,Round of 16,West Ham,Brentford,1,1,et,0.36071197756215934,True
+2025-26,League Cup,Final,Arsenal,Manchester City,1,1,et,0.5452995947671881,False
+2025-26,FA Cup,Quarter-finals,Chelsea,Port Vale,1,3,et,0.9763239619436485,True
+2025-26,FA Cup,Quarter-finals,Manchester City,Liverpool,1,1,et,0.6632178681567299,True
+2025-26,FA Cup,Quarter-finals,Southampton,Arsenal,2,1,et,0.10058963302706116,True
+2025-26,FA Cup,Quarter-finals,West Ham,Leeds,1,1,et,0.4190515958685006,False
+2025-26,Copa del Rey,Final,Atlético Madrid,Real Sociedad,1,1,et,0.6887383437694878,False
+2025-26,FA Cup,Semi-finals,Manchester City,Southampton,1,2,et,0.928816010866121,True
+2025-26,FA Cup,Semi-finals,Chelsea,Leeds,1,1,et,0.6175826106628536,True
+2025-26,FA Cup,Final,Chelsea,Manchester City,1,1,et,0.2611348365144849,False

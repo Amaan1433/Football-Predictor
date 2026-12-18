@@ -102,7 +102,7 @@ def render_pdf(rep: dict) -> bytes:
 
         p = _Page(pdf)
         if rep["context"]:
-            p.text("Domestic league (context only, not a model input)", size=12, weight="bold")
+            p.text(rep.get("context_title", "Domestic league (context only, not a model input)"), size=12, weight="bold")
             for line in rep["context"]:
                 p.text(line, size=9.5)
             p.y -= 0.015

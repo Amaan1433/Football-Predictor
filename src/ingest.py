@@ -222,10 +222,78 @@ def download_highlightly_cups(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
             download_highlightly_season(year, age, league_id=HIGHLIGHTLY_CUP_IDS[cup])
 
 
+def is_fa_cup_qualifying(rnd: str | None) -> bool:
+    """FA Cup rounds before Round 1 (6th-10th tier clubs; the cup model starts at Round 1)."""
+    return rnd is not None and ("Qualifying" in rnd or "Preliminary" in rnd)
+
+
+def fetch_cup_extra_time(max_calls: int = 80) -> int:
+    """Match details for cup matches decided in extra time (1 call each, cached forever).
+
+    Only 'Finished after extra time': the listing has the after-extra-time score there, while
+    shoot-out matches are listed with their 90-minute score. FA Cup qualifying rounds are skipped.
+    Resumable; stops after max_calls or at the daily budget. Returns the network calls made.
+    """
+    from src.api_client import BudgetExceededError, cached, get
+
+    todo = []
+    for cup, seasons in CUP_SEASONS.items():
+        for year in seasons:
+            for m in json.loads(highlightly_season_path(year, HIGHLIGHTLY_CUP_IDS[cup]).read_text(encoding="utf-8")):
+                if m["state"]["description"] != "Finished after extra time":
+                    continue
+                if cup == "FA Cup" and is_fa_cup_qualifying(m.get("round")):
+                    continue
+                if cached("highlightly", f"/matches/{m['id']}") is None:
+                    todo.append(m["id"])
+    done = 0
+    for match_id in todo[:max_calls]:
+        try:
+            get("highlightly", f"/matches/{match_id}")
+        except BudgetExceededError as e:
+            print(f"Stopped: {e}")
+            break
+        done += 1
+    print(f"Cup extra-time details: {done} fetched, {len(todo) - done} still missing")
+    return done
+
+
+OPENFOOTBALL_TXT_URL = "https://raw.githubusercontent.com/openfootball/{repo}/master/{season}/{file}.txt"
+CUP_DATA_FIRST_SEASON_START = 2014  # warm-up seasons before the first cup seasons (England 2018-19, Spain 2020-21)
+# (repo, local country code) -> files per season; a file a season does not have is cached as '.missing'
+OPENFOOTBALL_PYRAMIDS = {
+    ("england", "ENG"): ["1-premierleague", "2-championship", "3-league1", "4-league2", "5-nationalleague",
+                         "facup", "eflcup"],
+    ("espana", "ESP"): ["1-liga", "2-liga2", "cup"],
+}
+
+
+def download_openfootball_cups() -> None:
+    """English and Spanish league pyramids and domestic cups (openfootball text files, CC0), cached."""
+    counts: dict[str, int] = {}
+    for (repo, country), files in OPENFOOTBALL_PYRAMIDS.items():
+        for y in range(CUP_DATA_FIRST_SEASON_START, CURRENT_SEASON_START):  # current season comes from Highlightly
+            for f in files:
+                url = OPENFOOTBALL_TXT_URL.format(repo=repo, season=season_label(y), file=f)
+                status = fetch_optional(url, OPENFOOTBALL_DIR / "pyramids" / country / f"{season_label(y)}_{f}.txt")
+                counts[status] = counts.get(status, 0) + 1
+                if status in ("downloaded", "missing"):
+                    time.sleep(REQUEST_DELAY_S / 2)
+    print(f"openfootball pyramids and cups: {counts}")
+
+
+# openfootball stopped mid-season in 2025-26 for these (e.g. Segunda 131 of 462 matches)
+LOWER_FINISHED_FROM_HIGHLIGHTLY = {2025: ("ENG3", "ENG4", "ENG5", "ESP2")}
+
+
 def download_highlightly_lower(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
-    """Current season of the English tiers 2-5 and Segunda (openfootball lacks most of 2026-27)."""
+    """Current season of the English tiers 2-5 and Segunda (openfootball lacks most of 2026-27),
+    plus the finished seasons openfootball has only in part (cached for good)."""
     for league_id in HIGHLIGHTLY_LOWER_IDS.values():
         download_highlightly_season(CURRENT_SEASON_START, max_age_h, league_id=league_id)
+    for year, leagues in LOWER_FINISHED_FROM_HIGHLIGHTLY.items():
+        for key in leagues:
+            download_highlightly_season(year, FINISHED_MAX_AGE_H, league_id=HIGHLIGHTLY_LOWER_IDS[key])
 
 
 def refresh_openfootball_current(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> int:

@@ -129,6 +129,37 @@ def laliga_cost(teams: set[str], now: pd.Timestamp | None = None) -> Cost:
     return c
 
 
+def cup_cost(competition: str, refresh_lower: bool = False) -> Cost:
+    """Cost of a domestic cup prediction (src.predict_cup.refresh_cup)."""
+    from src.api_client import cached
+    from src.ingest import (CUP_SEASONS, HIGHLIGHTLY_CUP_IDS, HIGHLIGHTLY_LOWER_IDS, is_fa_cup_qualifying)
+    from src.predict_cup import CUPS, LOWER_IDS, TOP_LEAGUE_IDS
+
+    country = dict(CUPS.values())[competition]
+    c = Cost()
+    parts = [(f"{competition} fixtures and results", HIGHLIGHTLY_CUP_IDS[competition]),
+             ("top-division fixtures and results", TOP_LEAGUE_IDS[country])]
+    if refresh_lower:
+        parts += [("lower divisions", HIGHLIGHTLY_LOWER_IDS[k]) for k in LOWER_IDS[country]]
+    for name, league_id in parts:
+        calls, exact = listing_cost(league_id)
+        c.add(name, calls)
+        c.exact &= exact
+    et = 0  # fetch_cup_extra_time covers every cup season; count what is not cached yet
+    for cup, seasons in CUP_SEASONS.items():
+        for year in seasons:
+            path = highlightly_season_path(year, HIGHLIGHTLY_CUP_IDS[cup])
+            if not path.exists():
+                continue
+            for m in json.loads(path.read_text(encoding="utf-8")):
+                if (m["state"]["description"] == "Finished after extra time"
+                        and not (cup == "FA Cup" and is_fa_cup_qualifying(m.get("round")))
+                        and cached(PROVIDER, f"/matches/{m['id']}") is None):
+                    et += 1
+    c.add("extra-time match details", et)
+    return c
+
+
 def ucl_cost(refresh_leagues: bool = False) -> Cost:
     """Cost of `python -m src.predict --competition ucl --team ...` (the same for every club)."""
     c = Cost()

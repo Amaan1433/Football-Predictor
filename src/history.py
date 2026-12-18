@@ -52,7 +52,16 @@ def _results() -> pd.DataFrame:
     eu = load_euro_matches()
     eu = eu[eu.competition == "UCL"].assign(competition="Champions League", home=eu.home_raw, away=eu.away_raw)
     cols = ["competition", "season", "stage", "home", "away", "home_goals", "away_goals"]
-    return pd.concat([ll[cols], eu[cols]], ignore_index=True).dropna(subset=["home_goals"])
+    frames = [ll[cols], eu[cols]]
+    from src.cups import CUP_COMPETITIONS, CUP_MATCHES_PATH
+    if CUP_MATCHES_PATH.exists():
+        from src.predict_cup import stage_label
+        cm = pd.read_csv(CUP_MATCHES_PATH)
+        cm = cm[cm.competition.isin(CUP_COMPETITIONS)]
+        cm = cm.assign(home=cm.home_raw, away=cm.away_raw,
+                       stage=[stage_label(c, s) for c, s in zip(cm.competition, cm.stage)])  # as shown in reports
+        frames.append(cm[cols])
+    return pd.concat(frames, ignore_index=True).dropna(subset=["home_goals"])
 
 
 def with_outcomes(h: pd.DataFrame, results: pd.DataFrame | None = None) -> pd.DataFrame:
