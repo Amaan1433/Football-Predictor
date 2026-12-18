@@ -194,8 +194,9 @@ def norm_name(name: str) -> str:
     """Accent-free lowercase name without legal-form words: 'RC Celta de Vigo' -> 'celta vigo'."""
     import unicodedata
     s = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c)).casefold()
+    s = s.replace(".", "")                       # "C.F." -> "cf" (a legal word); keeps reserve-team "B"
     s = re.sub(r"[^\w\s]", " ", s)
-    return " ".join(t for t in s.split() if t not in LEGAL_WORDS and len(t) > 1)
+    return " ".join(t for t in s.split() if t not in LEGAL_WORDS)
 
 
 
@@ -242,6 +243,18 @@ CUP_FIXTURES_PATH = PROCESSED_DIR / "cup_fixtures.csv"
 CUP_COMPETITIONS = ["FA Cup", "League Cup", "Copa del Rey", "Supercopa"]
 
 
+def check_one_division_per_season(m: pd.DataFrame) -> None:
+    """A club plays in one division per season; two means two clubs share an id (e.g. a reserve team)."""
+    lg = m[m.tier > 0]
+    long = pd.concat([lg[["season", "competition", "home_id"]].set_axis(["season", "competition", "club"], axis=1),
+                      lg[["season", "competition", "away_id"]].set_axis(["season", "competition", "club"], axis=1)])
+    n = long.drop_duplicates().groupby(["season", "club"]).competition.agg(sorted)
+    bad = n[n.map(len) > 1]
+    if len(bad):
+        raise ValueError("Clubs in two divisions in one season (two clubs share an id?):\n  "
+                         + "\n  ".join(f"{s} {c}: {v}" for (s, c), v in bad.items()))
+
+
 def build_cup_matches() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     """(played league + cup matches, upcoming cup fixtures, notes). Highlightly replaces openfootball
     for any (competition, season) it covers; club ids are '<country>:<key>'."""
@@ -271,6 +284,7 @@ def build_cup_matches() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
             df.loc[sel, "home_id"] = cty + ":" + df.loc[sel, "home_raw"].map(keys)
             df.loc[sel, "away_id"] = cty + ":" + df.loc[sel, "away_raw"].map(keys)
     check_dates_in_season(played)
+    check_one_division_per_season(played)
     notes += [f"unrecognised line: {x}" for x in odd]
     return _with_match_id(played), (_with_match_id(up) if len(up) else up), notes
 

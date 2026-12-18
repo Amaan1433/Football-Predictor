@@ -261,6 +261,49 @@ on unknown, duplicated or silently renamed clubs.
 - Small samples for ties (121); qualification probabilities ignore squad changes between legs.
 - No qualification probability for the league phase yet.
 
+## Domestic cups (FA Cup, League Cup, Copa del Rey, Supercopa)
+
+```
+python -m src.ingest                 # see src/ingest.py: download_openfootball_cups, download_highlightly_cups,
+                                     # download_highlightly_lower, fetch_cup_extra_time
+python -m src.cups                   # cup_matches + cup_fixtures (no API calls)
+python -m src.cup_elo                # tune the pyramid Elo -> models/cup_elo_config.json
+python -m src.cup_model --backtest   # choose the model, held-out test -> reports/cup_*
+python -m src.predict --competition copadelrey --team "Real Madrid"   # also facup, leaguecup, supercopa
+```
+
+**Data.** League pyramids and cups: openfootball `england` / `espana` text files (CC0) up to 2025-26;
+Highlightly for what openfootball lacks (2025-26 English tiers 3-5 and Segunda, all 2026-27 data,
+2025-26 and 2026-27 cups, every Supercopa). FA Cup from Round 1 (qualifying rounds left out).
+Club names are reconciled across sources and years; the build stops if a club plays in two divisions in
+one season. Left out: 5 cup matches whose 90-minute score cannot be known (missing or contradictory
+data, listed in `src/cups.py`) and 3 lower-league play-off matches decided in extra time.
+
+**Method.**
+- Pyramid Elo (`src/cup_elo.py`): one rating per club across English tiers 1-5 and Spanish tiers 1-2,
+  carried through promotion and relegation; cup matches calibrate the divisions against each other.
+  Clubs below the covered divisions enter 100 points under the lowest one and are rated from cup
+  matches. Tuned on the cup seasons 2019-20..2021-22.
+- Match model (`src/cup_model.py`): Poisson + Dixon-Coles on the rating difference and a neutral-venue
+  flag, fitted on earlier cup matches. Division difference on top of the ratings added nothing.
+- Going through: League Cup ties before the final go straight to penalties; FA Cup (no replays since
+  2024-25), Copa del Rey and Supercopa ties go to extra time (same scoring rates) and 50/50 penalties;
+  League Cup and Copa del Rey semi-finals are two-legged (no away goals). Formats read from the data.
+
+**Results, held-out seasons 2022-23..2025-26 (1,433 cup matches)**
+
+| Model | RPS | Log loss | Accuracy | RPS vs division only [95% CI] |
+|---|---|---|---|---|
+| Class frequencies | 0.236 | 1.071 | 41% | +0.030 [+0.024, +0.037] |
+| Division only (logistic) | 0.206 | 0.989 | 52% | – |
+| **Poisson, pyramid Elo** (used) | **0.195** | **0.956** | 56% | −0.011 [−0.015, −0.006] |
+
+- Going through, 1,119 single-match ties: Brier 0.196 (coin flip 0.250, "higher division goes through"
+  0.241); calibrated within a few points in every 20% band.
+- 2026-27 so far (262 cup matches): log loss 0.94, RPS 0.192.
+- Limitations: lower divisions refresh only on request (`--refresh-leagues`, about 25 calls for England);
+  no lineups, so cup rotation is invisible to the model; 12 Supercopa matches in the test.
+
 ## Repository layout
 ```
 data/raw/          cached downloads (gitignored)

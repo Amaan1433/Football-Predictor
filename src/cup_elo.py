@@ -211,7 +211,7 @@ def league_score(m: pd.DataFrame, p: CupEloParams) -> float:
 def tune(m: pd.DataFrame) -> tuple[CupEloParams, pd.DataFrame, pd.DataFrame]:
     """Stage 1 league settings, stage 2 cup settings. Returns (best, league grid, cup grid)."""
     rows = []
-    for k, h, reg in itertools.product([10, 15, 20, 25], [20, 40, 60, 80], [0.1, 0.2, 0.3, 0.4, 0.5]):
+    for k, h, reg in itertools.product([5, 7.5, 10, 15, 20], [20, 40, 60], [0.1, 0.2, 0.3, 0.4, 0.5]):
         p = CupEloParams(k_league=k, h_league=h, season_regress=reg)
         rows.append({**asdict(p), "log_loss": league_score(m, p)})
     lg = pd.DataFrame(rows).sort_values("log_loss").reset_index(drop=True)
@@ -219,7 +219,7 @@ def tune(m: pd.DataFrame) -> tuple[CupEloParams, pd.DataFrame, pd.DataFrame]:
     base = CupEloParams(k_league=float(b.k_league), h_league=float(b.h_league), season_regress=float(b.season_regress))
 
     rows = []
-    for k, h, gap, out in itertools.product([10, 20, 30], [20, 40, 70], [0, 25, 50, 100], [100, 200, 300, 400]):
+    for k, h, gap, out in itertools.product([5, 7.5, 10, 20], [20, 40, 70], [0, 25, 50, 100], [50, 100, 200, 300]):
         p = replace(base, k_cup=k, h_cup=h, tier_gap=gap, outsider_gap=out)
         pre, _ = run_cup_elo(m, p)
         prob, y = rolling_cup_scores(add_features(m, pre), TUNE_SEASONS)

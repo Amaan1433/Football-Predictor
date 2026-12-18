@@ -245,7 +245,7 @@ def print_report(rep: dict) -> None:
     elif rep["competition"] != "La Liga":
         print("\n  League-phase match: qualification depends on the whole 36-team table (not modelled here).")
     if rep["context"]:
-        print("\nDomestic league (context only, not a model input):")
+        print(f"\n{rep.get('context_title', 'Domestic league (context only, not a model input)')}:")
         for line in rep["context"]:
             print(f"  {line}")
     for t, lr in rep["last5"].items():
@@ -372,12 +372,12 @@ def main() -> None:
     who.add_argument("--team", help='e.g. "Barcelona", "Atletico Madrid", "Sevilla FC"')
     who.add_argument("--date", help="YYYY-MM-DD: all matches that day (past dates: forecast vs actual result)")
     parser.add_argument("--next", type=int, metavar="N", help="with --team: the next N matches in one table")
-    parser.add_argument("--competition", choices=["laliga", "ucl", "all"],
+    parser.add_argument("--competition", choices=["laliga", "ucl", "all", "facup", "leaguecup", "copadelrey", "supercopa"],
                         help="default: laliga with --team, all with --date or --next")
     parser.add_argument("--offline", action="store_true", help="no API calls; use cached data only")
     parser.add_argument("--refresh-leagues", action="store_true",
-                        help="ucl only: fetch current English/German/Italian/French/Portuguese/Dutch league "
-                             "results from Highlightly (~18 calls if older than 12 h)")
+                        help="ucl: fetch current English/German/Italian/French/Portuguese/Dutch league results "
+                             "from Highlightly (~18 calls if older than 12 h); cups: also the country's lower divisions")
     args = parser.parse_args()
     if args.date:
         if args.next:
@@ -390,11 +390,14 @@ def main() -> None:
     args.competition = args.competition or "laliga"
     if args.competition == "all":
         parser.error("--competition all only applies with --date")
+    if args.competition in ("facup", "leaguecup", "copadelrey", "supercopa"):
+        from src.predict_cup import CUPS, predict_cup
+        sys.exit(predict_cup(args.team, CUPS[args.competition][0], args.offline, args.refresh_leagues))
     if args.competition == "ucl":
         from src.predict_ucl import predict_ucl
         sys.exit(predict_ucl(args.team, offline=args.offline, refresh_leagues=args.refresh_leagues))
     if args.refresh_leagues:
-        parser.error("--refresh-leagues only applies to --competition ucl")
+        parser.error("--refresh-leagues only applies to --competition ucl or a cup")
     sys.exit(predict(args.team, offline=args.offline))
 
 

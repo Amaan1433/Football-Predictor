@@ -16,7 +16,8 @@ from src import budget
 from src.history import load_history, log_prediction, with_outcomes
 from src.report_pdf import render_pdf
 
-COMPETITIONS = ["La Liga", "Champions League"]
+COMPETITIONS = ["La Liga", "Champions League", "Copa del Rey", "Supercopa", "FA Cup", "League Cup"]
+CUPS = COMPETITIONS[2:]
 
 st.set_page_config(page_title="Football predictor", page_icon="⚽", layout="wide")
 
@@ -40,6 +41,15 @@ def ucl_clubs() -> list[str]:
 
 
 @st.cache_data(ttl=600, show_spinner=False)
+def cup_clubs(competition: str) -> list[str]:
+    """Clubs with an upcoming fixture in the cup first, then the rest of this season's field."""
+    from src.cup_elo import load_cup_matches
+    from src.predict_cup import load_fixtures, season_cup_clubs
+    c = season_cup_clubs(load_cup_matches(), load_fixtures(), competition)
+    return sorted(c[c.upcoming].name) + sorted(c[~c.upcoming].name)
+
+
+@st.cache_data(ttl=600, show_spinner=False)
 def laliga_opponents(team: str) -> set[str]:
     """Both teams of the cached next fixture (the stats part of the cost depends on them)."""
     from src.build_tables import build_matches
@@ -54,21 +64,28 @@ def run_cost(comp: str, team: str, refresh_leagues: bool, offline: bool) -> budg
         return budget.Cost()
     if comp == "La Liga":
         return budget.laliga_cost(laliga_opponents(team))
+    if comp in CUPS:
+        return budget.cup_cost(comp, refresh_leagues)
     return budget.ucl_cost(refresh_leagues)
 
 
 def run_prediction(comp: str, team: str, refresh_leagues: bool, offline: bool) -> tuple[dict | None, str, str | None]:
     """(report, captured log, error message)."""
     from src.predict import NoFixtureError, TeamNotFoundError, laliga_report
+    from src.predict_cup import CupClubNotFoundError, cup_report
     from src.predict_ucl import ClubNotFoundError, ucl_report
 
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf):
-            rep = (laliga_report(team, offline) if comp == "La Liga"
-                   else ucl_report(team, offline, refresh_leagues=refresh_leagues))
+            if comp == "La Liga":
+                rep = laliga_report(team, offline)
+            elif comp in CUPS:
+                rep = cup_report(team, comp, offline, refresh_lower=refresh_leagues)
+            else:
+                rep = ucl_report(team, offline, refresh_leagues=refresh_leagues)
         return rep, buf.getvalue(), None
-    except (TeamNotFoundError, ClubNotFoundError, NoFixtureError) as e:
+    except (TeamNotFoundError, ClubNotFoundError, CupClubNotFoundError, NoFixtureError) as e:
         return None, buf.getvalue(), str(e)
 
 
@@ -91,13 +108,19 @@ tab_predict, tab_history = st.tabs(["Predict", "Dashboard"])
 with tab_predict:
     c1, c2, c3 = st.columns([1, 2, 1])
     comp = c1.radio("Competition", COMPETITIONS)
-    options = laliga_teams() if comp == "La Liga" else ucl_clubs()
+    options = laliga_teams() if comp == "La Liga" else cup_clubs(comp) if comp in CUPS else ucl_clubs()
     team = c2.selectbox("Team", options, index=options.index("Real Madrid") if "Real Madrid" in options else 0)
     refresh_leagues = False
     if comp == "Champions League":
         refresh_leagues = c3.checkbox("Refresh other domestic leagues",
                                       help="English, German, Italian, French, Portuguese and Dutch results from "
                                            "Highlightly (otherwise openfootball, which can lag by weeks)")
+    elif comp in CUPS:
+        refresh_leagues = c3.checkbox("Refresh lower divisions",
+                                      help="Current lower-division results from Highlightly (England: Championship to "
+                                           "National League, about 25 calls; Spain: Segunda, about 4). The cup and the "
+                                           "top division are always refreshed.")
+
 
     cost = run_cost(comp, team, refresh_leagues, offline)
     need = f"{cost.total}" if cost.exact else f"at least {cost.total}"
@@ -152,7 +175,8 @@ with tab_predict:
         elif rep["competition"] == "Champions League":
             st.caption("League-phase match: qualification depends on the whole 36-team table (not modelled).")
         if rep["context"]:
-            st.markdown("**Domestic league** (context only, not a model input)  \n" + "  \n".join(rep["context"]))
+            st.markdown(f"**{rep.get('context_title', 'Domestic league (context only, not a model input)')}**  \n"
+                        + "  \n".join(rep["context"]))
 
         cols = st.columns(2)
         for col, (t, lr) in zip(cols, rep["last5"].items()):

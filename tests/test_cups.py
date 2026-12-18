@@ -45,6 +45,8 @@ def test_parse_txt_skips_scorers_fixtures_and_unplayed(tmp_path):
 def test_names():
     assert norm_name("RC Celta de Vigo") == "celta vigo"
     assert norm_name("Real Madrid C.F.") == "real madrid"
+    assert norm_name("Real Sociedad B") == "real sociedad b"      # reserve team stays a separate club
+    assert norm_name("FC Barcelona B") != norm_name("FC Barcelona")
     assert club_key("RC Celta de Vigo", "ESP") == club_key("RC Celta", "ESP") == "celta"
     league = {"bolton wanderers", "bradford city", "real oviedo", "west ham united"}
     keys = resolve_keys({"Bolton", "Oviedo", "Bradford Park Avenue", "Wolves"}, "ENG", league, set())
@@ -52,6 +54,26 @@ def test_names():
     assert keys["Bradford Park Avenue"] == "bradford park avenue"   # a different club, not a prefix match
     assert keys["Wolves"] == "wolverhampton wanderers"              # alias
     assert resolve_keys({"Oviedo"}, "ESP", league, set())["Oviedo"] == "real oviedo"
+
+
+def test_one_division_per_season_catches_shared_ids():
+    import pandas as pd
+    from src.cups import check_one_division_per_season
+    m = pd.DataFrame({"season": ["2026-27"] * 2, "competition": ["ESP1", "ESP2"], "tier": [1, 2],
+                      "home_id": ["ESP:real sociedad", "ESP:real sociedad"], "away_id": ["ESP:a", "ESP:b"]})
+    with pytest.raises(ValueError, match="two divisions"):
+        check_one_division_per_season(m)
+
+
+def test_tie_rules_and_penalty_shootout_probability():
+    import numpy as np
+    from src.cup_model import decider, p_home_through
+    assert decider("League Cup", "Round of 16") == "pens" and decider("League Cup", "Final") == "et"
+    assert decider("League Cup", "Semi-finals") == decider("Copa del Rey", "Semi-finals") == "two_leg"
+    assert decider("FA Cup", "Round of 64") == decider("Supercopa", "Semi-finals") == "et"
+    grid = np.zeros((11, 11))
+    grid[1, 0], grid[1, 1], grid[0, 1] = 0.5, 0.3, 0.2   # home win 0.5, draw 0.3, away win 0.2
+    assert p_home_through(grid, 1.0, 1.0, "pens") == pytest.approx(0.5 + 0.15)
 
 
 def test_neutral_venues():
