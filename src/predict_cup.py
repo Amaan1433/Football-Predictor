@@ -251,7 +251,7 @@ def cup_report(team_text: str, competition: str, offline: bool = False, now: pd.
         "data_note": f"results up to {before.date.max():%Y-%m-%d}; Highlightly calls this run: {calls}",
         "calls": calls, "warnings": warnings,
         "note": "Based on past league and cup results only - no lineups, injuries, rotation or odds. Backtest "
-                "2022-23..2025-26: RPS 0.196 per match (division-only model 0.207); going through: Brier 0.197.",
+                "2022-23..2025-26: RPS 0.195 per match (division-only model 0.206); going through: Brier 0.196.",
     }
 
 

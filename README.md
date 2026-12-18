@@ -323,6 +323,10 @@ src/names_europe.py club identities across leagues and sources
 src/europe.py      UCL + domestic tables, validation
 src/euro_elo.py    cross-league Elo + tuning
 src/ucl.py         UCL match models, tie probabilities, backtest
+src/cups.py        pyramid + cup parsing, club identities, cup_matches / cup_fixtures
+src/cup_elo.py     pyramid Elo across divisions + tuning
+src/cup_model.py   cup match model, tie rules, backtest
+src/predict_cup.py next cup match for a club (--competition facup|leaguecup|copadelrey|supercopa)
 src/budget.py      API meter: calls left today, cost of a run counted from the cache
 src/history.py     prediction log and outcome grading
 src/report_pdf.py  PDF export of a prediction
