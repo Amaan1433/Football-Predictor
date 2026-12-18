@@ -1,8 +1,8 @@
 """Log of predictions made from the app, and their outcomes once the match is played.
 
 One CSV row per prediction (data/predictions/history.csv, gitignored). Outcomes are looked
-up from the cached result tables only (no API calls): La Liga by season + teams, the
-Champions League by season + stage + teams.
+up from the cached result tables only (no API calls): La Liga and the Premier League by
+season + teams, the Champions League and the cups by season + stage + teams.
 """
 
 from __future__ import annotations
@@ -46,13 +46,17 @@ def _results() -> pd.DataFrame:
     """Played matches from the cached tables: competition, season, stage, home, away, goals."""
     from src.build_tables import build_matches
     from src.euro_elo import load_euro_matches
+    from src.leagues import LEAGUES
 
-    ll, _ = build_matches()
-    ll = ll.assign(competition="La Liga", stage="", home=ll.home_team, away=ll.away_team)
+    cols = ["competition", "season", "stage", "home", "away", "home_goals", "away_goals"]
+    frames = []
+    for lg in LEAGUES.values():
+        if any(lg.raw_dir.glob("season-*.csv")):
+            ll, _ = build_matches(lg)
+            frames.append(ll.assign(competition=lg.name, stage="", home=ll.home_team, away=ll.away_team)[cols])
     eu = load_euro_matches()
     eu = eu[eu.competition == "UCL"].assign(competition="Champions League", home=eu.home_raw, away=eu.away_raw)
-    cols = ["competition", "season", "stage", "home", "away", "home_goals", "away_goals"]
-    frames = [ll[cols], eu[cols]]
+    frames.append(eu[cols])
     from src.cups import CUP_COMPETITIONS, CUP_MATCHES_PATH
     if CUP_MATCHES_PATH.exists():
         from src.predict_cup import stage_label
@@ -69,8 +73,11 @@ def with_outcomes(h: pd.DataFrame, results: pd.DataFrame | None = None) -> pd.Da
     if h.empty:
         return h.assign(result="", outcome="", correct=np.nan, rps=np.nan)
     r = _results() if results is None else results
-    r = r.assign(stage=np.where(r.competition == "La Liga", "", r.stage))
-    key = h.assign(stage_key=np.where(h.competition == "La Liga", "", h.stage))
+    from src.leagues import LEAGUE_NAMES
+
+    leagues = list(LEAGUE_NAMES)  # league matches are matched without the stage (matchweeks can move)
+    r = r.assign(stage=np.where(r.competition.isin(leagues), "", r.stage))
+    key = h.assign(stage_key=np.where(h.competition.isin(leagues), "", h.stage))
     out = key.merge(r.rename(columns={"stage": "stage_key"}), how="left",
                     on=["competition", "season", "stage_key", "home", "away"]).drop(columns="stage_key")
     played = out.home_goals.notna()

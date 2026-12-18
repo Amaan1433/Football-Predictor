@@ -20,6 +20,7 @@ import pandas as pd
 from src.api_client import PROVIDERS, _cache_path, _read_usage, calls_today
 from src.ingest import (CURRENT_SEASON_START, HIGHLIGHTLY_DOMESTIC_IDS, HIGHLIGHTLY_LALIGA_ID, HIGHLIGHTLY_MAX_AGE_H,
                         HIGHLIGHTLY_UCL_ID, highlightly_season_path)
+from src.leagues import LALIGA, League
 
 PROVIDER = "highlightly"
 FINISHED = {"Finished", "Finished after extra time", "Finished after penalties"}
@@ -92,14 +93,14 @@ def _past_kickoff(m: dict, now: pd.Timestamp) -> bool:
     return m["state"]["description"] == "Not started" and pd.Timestamp(m["date"]) <= now
 
 
-def stats_cost(teams: set[str], cap: int, refreshing: bool, now: pd.Timestamp) -> int:
-    """La Liga per-match stats the run would fetch for these teams (capped like fetch_season_stats)."""
+def stats_cost(teams: set[str], cap: int, refreshing: bool, now: pd.Timestamp, league: League = LALIGA) -> int:
+    """Per-match stats the run would fetch for these teams (capped like fetch_season_stats)."""
     from src.api_client import cached
-    from src.names import ALIASES
 
+    aliases = league.aliases
     n = 0
-    for m in _season(HIGHLIGHTLY_LALIGA_ID):
-        if not {ALIASES.get(m["homeTeam"]["name"]), ALIASES.get(m["awayTeam"]["name"])} & teams:
+    for m in _season(league.highlightly_id):
+        if not {aliases.get(m["homeTeam"]["name"]), aliases.get(m["awayTeam"]["name"])} & teams:
             continue
         if m["state"]["description"] == "Finished" and cached(PROVIDER, f"/statistics/{m['id']}") is None:
             n += 1
@@ -117,15 +118,20 @@ def extra_time_cost() -> int:
 
 
 def laliga_cost(teams: set[str], now: pd.Timestamp | None = None) -> Cost:
-    """Cost of `python -m src.predict --team ...` for a fixture between `teams`."""
-    from src.predict import PREDICT_STATS_MAX_CALLS
+    """Cost of `python -m src.predict --team ...` (La Liga) for a fixture between `teams`."""
+    return league_cost(teams, LALIGA, now)
+
+
+def league_cost(teams: set[str], league: League = LALIGA, now: pd.Timestamp | None = None) -> Cost:
+    """Cost of a league prediction (src.predict.league_report) for a fixture between `teams`."""
+    from src.predict import stats_cap
 
     now = now or pd.Timestamp(datetime.now(timezone.utc))
     c = Cost()
-    calls, exact = listing_cost(HIGHLIGHTLY_LALIGA_ID)
-    c.add("La Liga fixtures and results", calls)
+    calls, exact = listing_cost(league.highlightly_id)
+    c.add(f"{league.name} fixtures and results", calls)
     c.exact &= exact
-    c.add("match stats for the two teams", stats_cost(teams, PREDICT_STATS_MAX_CALLS, calls > 0, now))
+    c.add("match stats for the two teams", stats_cost(teams, stats_cap(league), calls > 0, now, league))
     return c
 
 

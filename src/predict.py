@@ -1,7 +1,8 @@
-"""CLI: pick a team -> find its next La Liga fixture -> predict it.
+"""CLI: pick a team -> find its next La Liga or Premier League fixture -> predict it.
 
     python -m src.predict --team "Barcelona"
     python -m src.predict --team "Real Madrid" --offline   # no API calls, cache only
+    python -m src.predict --competition epl --team "Arsenal"   # Premier League, same model
     python -m src.predict --competition ucl --team "Arsenal"   # Champions League: src/predict_ucl.py
 
 Uses the Poisson + Dixon-Coles model, refitted on every played match from
@@ -23,29 +24,37 @@ from src.build_tables import build_matches
 from src.evaluate import OUTCOMES
 from src.features import EloParams, build_features
 from src.ingest import CURRENT_SEASON_START, download_highlightly_season, fetch_season_stats
-from src.models import CONFIG_PATH, MAX_GOALS, TRAIN_SEASONS, PoissonModel
-from src.names import ALIASES, CANONICAL
+from src.leagues import EPL, LALIGA, LEAGUE_NAMES, LEAGUES, League
+from src.models import MAX_GOALS, TRAIN_SEASONS, PoissonModel
 
-LOCAL_TZ = "Europe/Madrid"
-PREDICT_STATS_MAX_CALLS = 10  # stats for the two teams' recent matches only
+LOCAL_TZ = "Europe/Madrid"  # Champions League and mixed tables are shown in Madrid time
+PREDICT_STATS_MAX_CALLS = 10  # La Liga: stats for the two teams' recent matches only (the season is mostly cached)
+# Premier League current-season stats are fetched on demand only (user's choice, 2026-12-19): the first
+# prediction for two clubs needs ~15 matches each; later runs need only the newest rounds.
+EPL_STATS_MAX_CALLS = 40
+
+
+def stats_cap(league: League) -> int:
+    """Most per-match stats calls one prediction may make in this league."""
+    return PREDICT_STATS_MAX_CALLS if league.key == "laliga" else EPL_STATS_MAX_CALLS
 
 
 class TeamNotFoundError(ValueError):
     """Raised when the --team text matches no known team."""
 
 
-def resolve_team(text: str) -> str:
-    """Map user text to a canonical team name (case/accent-insensitive aliases); suggest on failure."""
+def resolve_team(text: str, league: League = LALIGA) -> str:
+    """Map user text to a canonical team name of the league (case/accent-insensitive); suggest on failure."""
     def norm(s: str) -> str:
         import unicodedata
         return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).casefold().strip()
 
-    lookup = {norm(alias): canon for alias, canon in ALIASES.items()}
+    lookup = {norm(alias): canon for alias, canon in league.aliases.items()}
     if norm(text) in lookup:
         return lookup[norm(text)]
     close = difflib.get_close_matches(norm(text), lookup, n=3, cutoff=0.6)
     hint = f" Did you mean: {', '.join(sorted({lookup[c] for c in close}))}?" if close else ""
-    raise TeamNotFoundError(f"Unknown team '{text}'.{hint}")
+    raise TeamNotFoundError(f"Unknown {league.name} team '{text}'.{hint}")
 
 
 def next_fixture(fixtures: pd.DataFrame, team: str, now: pd.Timestamp) -> tuple[pd.Series | None, pd.DataFrame]:
@@ -60,13 +69,13 @@ def next_fixture(fixtures: pd.DataFrame, team: str, now: pd.Timestamp) -> tuple[
     return (upcoming.iloc[0] if len(upcoming) else None), overdue
 
 
-def refresh_data(teams: set[str]) -> int:
+def refresh_data(teams: set[str], league: League = LALIGA, max_stats: int = PREDICT_STATS_MAX_CALLS) -> int:
     """Refresh the current season (only if cache > 12 h old) and the two teams' missing stats."""
     from src.api_client import BudgetExceededError
 
     try:
-        download_highlightly_season(CURRENT_SEASON_START)
-        return fetch_season_stats(CURRENT_SEASON_START, PREDICT_STATS_MAX_CALLS, teams=teams)
+        download_highlightly_season(CURRENT_SEASON_START, league_id=league.highlightly_id)
+        return fetch_season_stats(CURRENT_SEASON_START, max_stats, teams=teams, league=league)
     except (BudgetExceededError, OSError, RuntimeError) as e:
         print(f"WARNING: refresh failed ({e}); using cached data.")
         return 0
@@ -94,12 +103,12 @@ def head_to_head(matches: pd.DataFrame, team: str, opp: str, n: int = 6) -> tupl
     return full.tail(n), record
 
 
-def forecast_many(played: pd.DataFrame, fixtures: pd.DataFrame) -> dict:
+def forecast_many(played: pd.DataFrame, fixtures: pd.DataFrame, league: League = LALIGA) -> dict:
     """Poisson + Dixon-Coles forecasts for fixtures, trained on `played` (all before every fixture date).
 
     Returns arrays in the order of `rows` (the fixtures' feature rows).
     """
-    cfg = json.loads(CONFIG_PATH.read_text())
+    cfg = json.loads(league.config_path.read_text())
     f = build_features(played, fixtures, elo=EloParams(**cfg["elo"]))
     train = f[(f.season >= TRAIN_SEASONS[0]) & f.target_result.notna()]
     model = PoissonModel().fit(train)
@@ -109,9 +118,9 @@ def forecast_many(played: pd.DataFrame, fixtures: pd.DataFrame) -> dict:
             "grid": model.score_grid(rows), "rows": rows}
 
 
-def forecast(played: pd.DataFrame, fixture: pd.Series) -> dict:
+def forecast(played: pd.DataFrame, fixture: pd.Series, league: League = LALIGA) -> dict:
     """Poisson + Dixon-Coles forecast for one fixture, trained on `played` (all before the fixture date)."""
-    fc = forecast_many(played, fixture.to_frame().T.infer_objects())
+    fc = forecast_many(played, fixture.to_frame().T.infer_objects(), league)
     return {"proba": fc["proba"][0], "xg_home": float(fc["xg_home"][0]), "xg_away": float(fc["xg_away"][0]),
             "grid": fc["grid"][0], "row": fc["rows"]}
 
@@ -130,12 +139,12 @@ def day_table(names: pd.DataFrame, proba: np.ndarray, xg_home: np.ndarray, xg_aw
     return t
 
 
-def predict_date_laliga(day: pd.Timestamp, offline: bool = False) -> pd.DataFrame | None:
-    """All La Liga matches on a date (Madrid time): forecasts from results before that date; actual results if played."""
+def predict_date_laliga(day: pd.Timestamp, offline: bool = False, league: League = LALIGA) -> pd.DataFrame | None:
+    """All matches of a league on a date (local time): forecasts from results before that date; actual results if played."""
     if not offline:
-        refresh_data(set())
-    matches, fixtures = build_matches()
-    local = fixtures.kickoff_utc.dt.tz_convert(LOCAL_TZ).dt.tz_localize(None).dt.normalize()
+        refresh_data(set(), league)
+    matches, fixtures = build_matches(league)
+    local = fixtures.kickoff_utc.dt.tz_convert(league.tz).dt.tz_localize(None).dt.normalize()
     todo = fixtures[(local == day) & (fixtures.status == "Not started")]
     done = matches[matches.date == day]
     if todo.empty and done.empty:
@@ -144,7 +153,7 @@ def predict_date_laliga(day: pd.Timestamp, offline: bool = False) -> pd.DataFram
     cols = ["match_id", "date", "season", "competition", "home_team", "away_team"]
     games = pd.concat([hidden[cols + ["home_goals", "away_goals"]], todo[cols]], ignore_index=True)
     games["date"] = pd.to_datetime(games.date)
-    fc = forecast_many(matches[matches.date < day], games)
+    fc = forecast_many(matches[matches.date < day], games, league)
     res = done.set_index("match_id")
     r = fc["rows"]
     names = pd.DataFrame({"home": r.home_team.to_numpy(), "away": r.away_team.to_numpy()})
@@ -163,8 +172,24 @@ def top_scores(grid: np.ndarray, k: int = 3) -> list[tuple[int, int, float]]:
     return [(int(i), int(j), float(grid[i, j])) for i, j in idx]
 
 
+def test_season_note(league: League) -> str:
+    """'Test-season (2025-26) RPS 0.198' from the league's saved evaluation, for the report note."""
+    try:
+        r = pd.read_csv(league.report("results.csv"))
+        r = r[(r.model == "Poisson + Dixon-Coles")].iloc[0]
+        return f"Test-season ({r.season}) RPS {r.rps:.3f}"
+    except (OSError, IndexError, KeyError):
+        return "Not evaluated yet (run `python -m src.evaluate`)"
+
+
 def laliga_report(team_text: str, offline: bool = False, now: pd.Timestamp | None = None) -> dict:
-    """Forecast a team's next La Liga fixture as a report dict (used by the CLI and the app).
+    """La Liga version of league_report (kept for existing callers)."""
+    return league_report(team_text, LALIGA, offline, now)
+
+
+def league_report(team_text: str, league: League = LALIGA, offline: bool = False,
+                  now: pd.Timestamp | None = None) -> dict:
+    """Forecast a team's next league fixture as a report dict (used by the CLI and the app).
 
     Raises TeamNotFoundError or NoFixtureError. Keys shared with the Champions League report:
     competition, team, home, away, when, kickoff_date, stage, season, proba, xg_home, xg_away,
@@ -172,52 +197,60 @@ def laliga_report(team_text: str, offline: bool = False, now: pd.Timestamp | Non
     h2h, data_note, calls, warnings, note.
     """
     now = now or pd.Timestamp(datetime.now(timezone.utc))
-    team = resolve_team(team_text)
+    team = resolve_team(team_text, league)
 
-    _, fixtures = build_matches()  # cache only, to find the opponent before refreshing
+    _, fixtures = build_matches(league)  # cache only, to find the opponent before refreshing
     fixture, _ = next_fixture(fixtures, team, now)
     calls = 0
     if not offline:
         teams = {team} | ({fixture.home_team, fixture.away_team} if fixture is not None else set())
-        calls = refresh_data(teams)
-    matches, fixtures = build_matches()
+        calls = refresh_data(teams, league, stats_cap(league))
+    matches, fixtures = build_matches(league)
     fixture, overdue = next_fixture(fixtures, team, now)
 
     current = matches[matches.season == matches.season.max()]
     if team not in set(current.home_team) | set(current.away_team):
-        raise NoFixtureError(f"{team} is not playing in La Liga {current.season.iloc[0]}; no fixture to predict.")
+        raise NoFixtureError(f"{team} is not playing in the {league.name} {current.season.iloc[0]}; "
+                             "no fixture to predict.")
     warnings = []
     if len(overdue):
         warnings.append(f"{len(overdue)} fixture(s) for {team} are past kickoff but not marked finished "
                         f"(postponed, or data not refreshed): "
                         + "; ".join(f"{r.home_team} v {r.away_team} {r.kickoff_utc:%Y-%m-%d}" for r in overdue.itertuples()))
     if fixture is None:
-        raise NoFixtureError(f"No upcoming La Liga fixture found for {team} in the published schedule "
+        raise NoFixtureError(f"No upcoming {league.name} fixture found for {team} in the published schedule "
                              f"(latest published kickoff: {fixtures.kickoff_utc.max():%Y-%m-%d}). Not guessing.")
 
     played = matches[matches.date < fixture.date]
-    fc = forecast(played, fixture)
+    fc = forecast(played, fixture, league)
     home, away = fixture.home_team, fixture.away_team
     opp = away if team == home else home
-    kickoff = fixture.kickoff_utc.tz_convert(LOCAL_TZ)
+    kickoff = fixture.kickoff_utc.tz_convert(league.tz)
+    current = played[played.season == fixture.season]
+    no_shots = sorted(t for t in (home, away) if current[(current.home_team == t) | (current.away_team == t)]
+                      .home_sot.isna().any())
+    if no_shots:
+        warnings.append(f"Shot data for this season is missing for {', '.join(no_shots)} "
+                        f"(not fetched{' - offline run' if offline else ' - daily API limit or per-run cap'}); "
+                        "the forecast uses their older shot form. Run again online to fill it in.")
     r = fc["row"].iloc[0]
     meetings, rec = head_to_head(played, team, opp)
     return {
-        "competition": "La Liga", "team": team, "home": home, "away": away,
-        "when": f"kickoff {kickoff:%a %d %b %Y %H:%M} (Madrid)", "kickoff_date": kickoff.date().isoformat(),
+        "competition": league.name, "team": team, "home": home, "away": away,
+        "when": f"kickoff {kickoff:%a %d %b %Y %H:%M} ({league.tz_label})", "kickoff_date": kickoff.date().isoformat(),
         "stage": f"matchweek {fixture.matchweek}", "season": fixture.season,
         "proba": [float(x) for x in fc["proba"]], "xg_home": fc["xg_home"], "xg_away": fc["xg_away"],
         "top_scores": top_scores(fc["grid"]),
         "ratings_label": "Pre-match Elo", "rating_home": float(r.home_elo), "rating_away": float(r.away_elo),
         "through": None, "context": [],
         "last5": {t: last_results(played, t) for t in (team, opp)},
-        "h2h_title": f"Head-to-head, {team} v {opp} (La Liga since 1993-94): "
+        "h2h_title": f"Head-to-head, {team} v {opp} ({league.name} since 1993-94): "
                      f"{rec['W']}W {rec['D']}D {rec['L']}L for {team}",
         "h2h": meetings,
         "data_note": f"results up to {played.date.max():%Y-%m-%d}; API calls this run: {calls}",
         "calls": calls, "warnings": warnings,
         "note": "Based on past results and shots only - no lineups, injuries or odds. "
-                "Test-season RPS 0.198; treat as rough probabilities, not certainties.",
+                f"{test_season_note(league)}; treat as rough probabilities, not certainties.",
     }
 
 
@@ -230,7 +263,7 @@ def print_report(rep: dict) -> None:
     print(f"{rep['competition']} {rep['season']}, {rep['stage']}, {rep['when']}")
     print(f"Data: {rep['data_note']}\n")
     width = max(len(home), len(away), 4) + 6
-    if rep["competition"] != "La Liga":
+    if rep["competition"] not in LEAGUE_NAMES:
         print("90 minutes:")
     for label, prob in zip([f"{home} win", "Draw", f"{away} win"], rep["proba"]):
         print(f"  {label:<{width}} {prob:6.1%}")
@@ -242,7 +275,7 @@ def print_report(rep: dict) -> None:
     if th is not None:
         print(f"\nTo qualify ({th['desc']}):")
         print(f"  {home:<{width}} {th['home']:6.1%}\n  {away:<{width}} {1 - th['home']:6.1%}")
-    elif rep["competition"] != "La Liga":
+    elif rep["competition"] not in LEAGUE_NAMES:
         print("\n  League-phase match: qualification depends on the whole 36-team table (not modelled here).")
     if rep["context"]:
         print(f"\n{rep.get('context_title', 'Domestic league (context only, not a model input)')}:")
@@ -257,10 +290,10 @@ def print_report(rep: dict) -> None:
     print(f"\nNote: {rep['note']}")
 
 
-def predict(team_text: str, offline: bool = False, now: pd.Timestamp | None = None) -> int:
+def predict(team_text: str, offline: bool = False, now: pd.Timestamp | None = None, league: League = LALIGA) -> int:
     """Run the full prediction for one team. Returns a process exit code."""
     try:
-        rep = laliga_report(team_text, offline, now)
+        rep = league_report(team_text, league, offline, now)
     except TeamNotFoundError as e:
         print(e)
         return 2
@@ -273,22 +306,27 @@ def predict(team_text: str, offline: bool = False, now: pd.Timestamp | None = No
 
 def predict_next(team_text: str, n: int, competition: str, offline: bool = False, refresh_leagues: bool = False,
                  now: pd.Timestamp | None = None) -> int:
-    """A team's next n fixtures (La Liga and/or Champions League), all forecast from today's data."""
+    """A team's next n fixtures (its league - La Liga or Premier League - and/or Champions League),
+    all forecast from today's data."""
     from src.predict_ucl import (ClubNotFoundError, load_ucl_fixtures, next_ucl_forecasts, refresh_ucl, resolve_club,
                                  season_clubs)
     from src.euro_elo import load_euro_matches
 
     now = now or pd.Timestamp(datetime.now(timezone.utc))
     today = now.tz_convert(LOCAL_TZ).tz_localize(None).normalize()
-    team = club = None
+    team = club = league = None
     notes = []
-    if competition in ("laliga", "all"):
+    for lg in (LEAGUES.values() if competition == "all" else [LEAGUES[competition]] if competition in LEAGUES else []):
         try:
-            team = resolve_team(team_text)
+            team, league = resolve_team(team_text, lg), lg
+            break
         except TeamNotFoundError as e:
-            notes.append(f"La Liga: {e}")
+            notes.append(str(e))
+    if team:
+        notes = []
     if not offline:
-        refresh_data({team} if team else set())
+        if league:
+            refresh_data({team}, league, stats_cap(league))
         if competition in ("ucl", "all"):
             refresh_ucl(refresh_leagues)
     label = team
@@ -303,18 +341,18 @@ def predict_next(team_text: str, n: int, competition: str, offline: bool = False
         print("\n".join(notes))
         return 2
     if team is None and competition == "all":  # found in the UCL only: its own league is not predicted
-        notes = [f"{label} is not a La Liga club; only La Liga and Champions League matches are predicted, "
-                 "so its domestic league matches are not listed."]
+        notes = [f"{label} is not a La Liga or Premier League club; only those leagues and the Champions League "
+                 "are predicted match by match, so its domestic league matches are not listed."]
 
     games = []
     if team:
-        matches, fixtures = build_matches()
+        matches, fixtures = build_matches(league)
         mine = fixtures[((fixtures.home_team == team) | (fixtures.away_team == team))
                         & (fixtures.status == "Not started") & (fixtures.kickoff_utc > now)]
         for fx in mine.sort_values("kickoff_utc").head(n).itertuples(index=False):
             fx = pd.Series(fx._asdict())
-            fc = forecast(matches, fx)  # every played match is before every fixture
-            games.append({"date": fx.kickoff_utc.tz_convert(LOCAL_TZ).tz_localize(None), "comp": "La Liga",
+            fc = forecast(matches, fx, league)  # every played match is before every fixture
+            games.append({"date": fx.kickoff_utc.tz_convert(LOCAL_TZ).tz_localize(None), "comp": league.name,
                           "stage": f"Matchweek {fx.matchweek}", "home": fx.home_team, "away": fx.away_team,
                           "proba": fc["proba"], "xg_home": fc["xg_home"], "xg_away": fc["xg_away"],
                           "grid": fc["grid"], "home_through": None})
@@ -332,7 +370,8 @@ def predict_next(team_text: str, n: int, competition: str, offline: bool = False
     if g.home_through.notna().any():
         t["home through"] = [f"{p:.0%}" if pd.notna(p) else "" for p in g.home_through]
     print(f"\nNext {len(t)} match{'es' if len(t) > 1 else ''}, {label} "
-          f"({' + '.join(c for c, x in (('La Liga', team), ('Champions League', club)) if x)}), 90-minute probabilities:")
+          f"({' + '.join(c for c, x in ((league.name if league else '', team), ('Champions League', club)) if x)}), "
+          f"90-minute probabilities{', times in Madrid' if league is not LALIGA else ''}:")
     print(t.to_string(index=False))
     for note in notes:
         print(f"Note - {note}")
@@ -346,8 +385,9 @@ def predict_date(day: pd.Timestamp, competition: str, offline: bool = False, ref
     from src.predict_ucl import predict_date_ucl
 
     tables = {}
-    if competition in ("laliga", "all"):
-        tables["La Liga"] = predict_date_laliga(day, offline)
+    for lg in LEAGUES.values():
+        if competition in (lg.key, "all"):
+            tables[lg.name] = predict_date_laliga(day, offline, lg)
     if competition in ("ucl", "all"):
         tables["Champions League"] = predict_date_ucl(day, offline, refresh_leagues)
     found = {k: t for k, t in tables.items() if t is not None}
@@ -366,13 +406,14 @@ def predict_date(day: pd.Timestamp, competition: str, offline: bool = False, ref
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Predict a team's next La Liga or Champions League fixture, "
-                                                 "or every match on a date.")
+    parser = argparse.ArgumentParser(description="Predict a team's next La Liga, Premier League, Champions League "
+                                                 "or domestic cup fixture, or every match on a date.")
     who = parser.add_mutually_exclusive_group(required=True)
     who.add_argument("--team", help='e.g. "Barcelona", "Atletico Madrid", "Sevilla FC"')
     who.add_argument("--date", help="YYYY-MM-DD: all matches that day (past dates: forecast vs actual result)")
     parser.add_argument("--next", type=int, metavar="N", help="with --team: the next N matches in one table")
-    parser.add_argument("--competition", choices=["laliga", "ucl", "all", "facup", "leaguecup", "copadelrey", "supercopa"],
+    parser.add_argument("--competition", choices=["laliga", "epl", "ucl", "all", "facup", "leaguecup", "copadelrey",
+                                                  "supercopa"],
                         help="default: laliga with --team, all with --date or --next")
     parser.add_argument("--offline", action="store_true", help="no API calls; use cached data only")
     parser.add_argument("--refresh-leagues", action="store_true",
@@ -398,7 +439,7 @@ def main() -> None:
         sys.exit(predict_ucl(args.team, offline=args.offline, refresh_leagues=args.refresh_leagues))
     if args.refresh_leagues:
         parser.error("--refresh-leagues only applies to --competition ucl or a cup")
-    sys.exit(predict(args.team, offline=args.offline))
+    sys.exit(predict(args.team, offline=args.offline, league=LEAGUES[args.competition]))
 
 
 if __name__ == "__main__":

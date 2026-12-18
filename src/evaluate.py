@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from src.ingest import ROOT
+from src.leagues import LALIGA, LEAGUES, League
 
 OUTCOMES = ["H", "D", "A"]
 REPORTS_DIR = ROOT / "reports"
@@ -136,16 +137,16 @@ def plot_calibration(tables: dict[str, pd.DataFrame], title: str, path: Path) ->
 
 # ------------------------------------------------------------------ final evaluation
 
-def evaluate_final(n_boot: int = 2000) -> None:
+def evaluate_final(n_boot: int = 2000, league: League = LALIGA) -> None:
     """Refit every model on train+valid seasons with the tuned settings; score test and live seasons once."""
-    from src.build_tables import MATCHES_PATH
     from src.features import EloParams, build_features
-    from src.models import (CONFIG_PATH, LOGIT_FEATURES, ClassFrequencyModel, LogitModel, PoissonModel,
+    from src.models import (LOGIT_FEATURES, ClassFrequencyModel, LogitModel, PoissonModel,
                             XGBModel, elo_only_model, split)
 
-    cfg = json.loads(CONFIG_PATH.read_text())
+    cfg = json.loads(league.config_path.read_text())
     test_season, live_season = cfg["splits"]["test"], LIVE_SEASON
-    f = build_features(pd.read_csv(MATCHES_PATH, parse_dates=["date"]), elo=EloParams(**cfg["elo"]))
+    matches = pd.read_csv(league.processed("matches.csv"), parse_dates=["date"])
+    f = build_features(matches, elo=EloParams(**cfg["elo"]))
 
     def fresh_models() -> dict:
         return {
@@ -162,6 +163,10 @@ def evaluate_final(n_boot: int = 2000) -> None:
     for season, last_train in ((test_season, cfg["splits"]["valid"]), (live_season, test_season)):
         train_seasons = (cfg["splits"]["train"][0], last_train)
         train, ev = split(f, train_seasons, season)
+        missing = int(matches[(matches.season == season) & matches.home_goals.notna()].home_sot.isna().sum())
+        if missing:  # shot form would be stale for these matches: do not score a half-informed model
+            print(f"\n=== {league.name} {season}: shots not fetched for {missing} of {len(ev)} matches; not scored ===")
+            continue
         models = {name: m.fit(train) for name, m in fresh_models().items()}
         y = ev.target_result.to_numpy()
         probs = {name: m.predict_proba(ev) for name, m in models.items()}
@@ -172,7 +177,7 @@ def evaluate_final(n_boot: int = 2000) -> None:
                          "rps_vs_elo": diff, "rps_vs_elo_ci_low": lo, "rps_vs_elo_ci_high": hi})
         res = pd.DataFrame(rows)
         all_rows.append(res)
-        print(f"\n=== {season}: {len(ev)} matches (trained on {train_seasons[0]}..{train_seasons[1]}, "
+        print(f"\n=== {league.name} {season}: {len(ev)} matches (trained on {train_seasons[0]}..{train_seasons[1]}, "
               f"{len(train)} matches) ===")
         with pd.option_context("display.width", 220):
             print(res.drop(columns=["season", "matches"]).round(4).to_string(index=False))
@@ -181,34 +186,32 @@ def evaluate_final(n_boot: int = 2000) -> None:
             plotted = {k: calibration_table(probs[k], y) for k in
                        ("Elo only", "Poisson + Dixon-Coles", "XGBoost + temperature")}
             cal = pd.concat([calibration_table(p, y).assign(model=n) for n, p in probs.items()])
-            cal.to_csv(REPORTS_DIR / f"calibration_{season}.csv", index=False)
-            plot_calibration(plotted, f"Calibration on the {season} test season ({len(ev)} matches)",
-                             REPORTS_DIR / f"calibration_{season}.png")
+            cal.to_csv(league.report(f"calibration_{season}.csv"), index=False)
+            plot_calibration(plotted, f"{league.name}: calibration on the {season} test season ({len(ev)} matches)",
+                             league.report(f"calibration_{season}.png"))
             obs_rate = pd.Series(y).value_counts(normalize=True).reindex(OUTCOMES)
             print("\nMean predicted vs observed H/D/A rate:")
             print(pd.DataFrame({n: p.mean(axis=0) for n, p in probs.items()}, index=OUTCOMES)
                   .assign(observed=obs_rate.to_numpy()).round(3).T.to_string())
 
-    pd.concat(all_rows).to_csv(REPORTS_DIR / "results.csv", index=False)
-    print(f"\nWrote {REPORTS_DIR.relative_to(ROOT)}/results.csv, calibration_{test_season}.csv/.png")
+    pd.concat(all_rows).to_csv(league.report("results.csv"), index=False)
+    print(f"\nWrote {league.report('results.csv').relative_to(ROOT)}, calibration_{test_season}.csv/.png")
 
 
 BACKTEST_SEASONS = ["2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 
 
-def backtest(n_boot: int = 2000) -> pd.DataFrame:
+def backtest(n_boot: int = 2000, league: League = LALIGA) -> pd.DataFrame:
     """Rolling-origin backtest: each season is predicted by models trained on all earlier seasons.
 
     Caveat: model settings (Elo K, XGBoost depth, ...) were chosen on 2024-25, so for
     seasons before that the settings carry a little information from later data.
     """
-    from src.build_tables import MATCHES_PATH
     from src.features import EloParams, build_features
-    from src.models import (CONFIG_PATH, LOGIT_FEATURES, LogitModel, PoissonModel, XGBModel,
-                            elo_only_model, split)
+    from src.models import LOGIT_FEATURES, LogitModel, PoissonModel, XGBModel, elo_only_model, split
 
-    cfg = json.loads(CONFIG_PATH.read_text())
-    f = build_features(pd.read_csv(MATCHES_PATH, parse_dates=["date"]), elo=EloParams(**cfg["elo"]))
+    cfg = json.loads(league.config_path.read_text())
+    f = build_features(pd.read_csv(league.processed("matches.csv"), parse_dates=["date"]), elo=EloParams(**cfg["elo"]))
     first = cfg["splits"]["train"][0]
     probs: dict[str, list[np.ndarray]] = {}
     ys, rows = [], []
@@ -235,14 +238,14 @@ def backtest(n_boot: int = 2000) -> pd.DataFrame:
                        "ci_low": lo, "ci_high": hi, "seasons_beating_elo": int((per_season[name] < per_season["Elo only"]).sum())})
     pooled = pd.DataFrame(pooled)
 
-    print(f"Rolling backtest, RPS per season (train {first}..previous season):")
+    print(f"{league.name} rolling backtest, RPS per season (train {first}..previous season):")
     print(per_season.round(4).to_string())
     print(f"\nPooled over {len(BACKTEST_SEASONS)} seasons ({len(y_all)} matches):")
     with pd.option_context("display.width", 220):
         print(pooled.round(4).to_string(index=False))
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    per_season.to_csv(REPORTS_DIR / "backtest_per_season.csv")
-    pooled.to_csv(REPORTS_DIR / "backtest_pooled.csv", index=False)
+    per_season.to_csv(league.report("backtest_per_season.csv"))
+    pooled.to_csv(league.report("backtest_pooled.csv"), index=False)
     return pooled
 
 
@@ -250,12 +253,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Final evaluation on the test and live seasons.")
     parser.add_argument("--n-boot", type=int, default=2000)
     parser.add_argument("--backtest", action="store_true", help="rolling backtest over 2018-19..2025-26")
+    parser.add_argument("--league", choices=sorted(LEAGUES), default="laliga")
     args = parser.parse_args()
     np.random.seed(42)
     if args.backtest:
-        backtest(args.n_boot)
+        backtest(args.n_boot, LEAGUES[args.league])
     else:
-        evaluate_final(args.n_boot)
+        evaluate_final(args.n_boot, LEAGUES[args.league])
 
 
 if __name__ == "__main__":

@@ -17,6 +17,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 
+from src.leagues import LEAGUE_NAMES  # noqa: E402
+
 A4 = (8.27, 11.69)
 COLORS = ["#2b6cb0", "#a0aec0", "#c05621"]  # home, draw, away
 MARGIN = 0.07
@@ -73,7 +75,7 @@ def render_pdf(rep: dict) -> bytes:
         for w in rep["warnings"]:
             p.text(f"Warning: {w}", size=9, color="#c53030")
 
-        p.text("90-minute probabilities" if rep["competition"] != "La Liga" else "Probabilities", size=12, weight="bold")
+        p.text("Probabilities" if rep["competition"] in LEAGUE_NAMES else "90-minute probabilities", size=12, weight="bold")
         h = 0.16
         ax = p.fig.add_axes([MARGIN + 0.2, p.y - h, 1 - 2 * MARGIN - 0.3, h])
         labels = [f"{home} win", "Draw", f"{away} win"]

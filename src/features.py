@@ -255,13 +255,17 @@ def compare_form_variants(f: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
+    from src.leagues import LEAGUES
+
     parser = argparse.ArgumentParser(description="Build leakage-safe features.")
-    parser.parse_args()
-    matches = pd.read_csv(MATCHES_PATH, parse_dates=["date"])
+    parser.add_argument("--league", choices=sorted(LEAGUES), default="laliga")
+    league = LEAGUES[parser.parse_args().league]
+    matches = pd.read_csv(league.processed("matches.csv"), parse_dates=["date"])
     f = build_features(matches)
-    f.to_csv(FEATURES_PATH, index=False)
+    out = league.processed("features.csv")
+    f.to_csv(out, index=False)
     cols = feature_columns(f)
-    print(f"Wrote {len(f)} rows x {len(cols)} features to {FEATURES_PATH.relative_to(ROOT)}")
+    print(f"Wrote {len(f)} rows x {len(cols)} features to {out.relative_to(ROOT)}")
     recent = f[f.season >= TRAIN_SEASONS[0]]
     nan = recent[cols].isna().mean().sort_values(ascending=False)
     print(f"\nMissing values (seasons >= {TRAIN_SEASONS[0]}), worst 6:")

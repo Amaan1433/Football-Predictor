@@ -1,7 +1,8 @@
-# La Liga and Champions League match predictor (phase 1)
+# La Liga, Premier League and Champions League match predictor (phase 1)
 
-Predicts home win / draw / away win probabilities and expected goals for La Liga
-matches from past results and shot counts, and (separate model, see
+Predicts home win / draw / away win probabilities and expected goals for La Liga and
+[Premier League](#premier-league) matches from past results and shot counts, domestic
+[cup](#domestic-cups-fa-cup-league-cup-copa-del-rey-supercopa) matches, and (separate model, see
 [Champions League](#champions-league)) for Champions League matches, including the
 probability of going through a knockout tie. Phase 1 covers data, features, models,
 evaluation and a CLI. No lineup, injury or news information is used.
@@ -45,6 +46,7 @@ python -m src.predict --team "Atletico Madrid" --offline   # cached data only, z
 python -m src.predict --team "Barcelona" --next 5           # next 5 matches, La Liga + Champions League combined
 python -m src.predict --date 2026-11-04                     # every La Liga + Champions League match that day
 python -m src.predict --date 2026-10-25 --competition laliga   # past date: forecast (without that day's results) vs result
+python -m src.predict --competition epl --team "Arsenal"     # Premier League (see below)
 ```
 
 `--next N` lists a team's next N fixtures across La Liga and the Champions League (`--competition`
@@ -173,6 +175,47 @@ probabilities were well calibrated but never exceeded ~35%.
 - Current-season shots come from a different provider (Highlightly) than history (DataHub). One match cross-checked exactly, but small definitional differences between providers are possible; 2026-27 shot averages run slightly higher than 2025-26.
 - Head-to-head looks at the last 6 meetings regardless of how long ago they were.
 - Highlightly has only published fixtures through matchweek 26 so far; kickoff times can change.
+
+## Premier League
+
+Same pipeline and model family as La Liga, with its own tuned settings and reports:
+
+```
+python -m src.ingest --league epl         # DataHub 1993-94..2025-26 + current listing (no stats calls by default)
+python -m src.build_tables --league epl   # data/processed/epl_matches.csv, epl_fixtures.csv
+python -m src.models --league epl         # tune on 2024-25 -> models/epl_config.json
+python -m src.evaluate --league epl       # test season 2025-26 -> reports/epl_results.csv (--backtest too)
+python -m src.predict --competition epl --team "Arsenal"
+```
+
+- **Data**: DataHub `english-premier-league` (the same football-data.co.uk mirror as La Liga):
+  results from 1993-94, shots from 2000-01, every season complete. 2026-27 results and fixtures
+  come from the Highlightly listing already used for the cups and the Champions League.
+- **2026-27 shots are fetched on demand** (1 call per match): a prediction fetches the two clubs'
+  missing matches, up to 40 calls (about 30 the first time for a pair of clubs, a few per new
+  round after that). Until then the forecast uses their older shot form and says so in a warning.
+  So the 2026-27 live season is not scored yet.
+- **Settings** (validation 2024-25): Elo k 10, home advantage 80, season regression 0.6 (ratings
+  shrink more between seasons than in La Liga, 0.2). The regression grid was widened for this
+  (La Liga's choice is unchanged); home advantage barely matters because the models have their
+  own home intercept. Poisson + Dixon-Coles was best on validation, so predictions use it.
+
+**Results, test season 2025-26 (380 matches, trained on 2006-07..2024-25)**
+
+| Model | RPS | Log loss | Accuracy | RPS vs Elo [95% CI] |
+|---|---|---|---|---|
+| Class frequencies | 0.228 | 1.082 | 43% | +0.004 [−0.010, +0.019] |
+| Elo only | 0.224 | 1.074 | 47% | – |
+| Logistic regression | 0.211 | 1.031 | 49% | −0.013 [−0.019, −0.007] |
+| **Poisson + Dixon-Coles** (used) | **0.215** | **1.045** | 48% | −0.008 [−0.012, −0.004] |
+| XGBoost + temperature | 0.212 | 1.043 | 48% | −0.011 [−0.018, −0.004] |
+
+- 2025-26 was a hard season to predict (27% draws; Elo alone 0.224 vs 0.200 on 2024-25).
+- Rolling backtest 2018-19..2025-26 (3,040 matches): Poisson 0.2020 vs Elo 0.2060, better in all
+  8 seasons; logistic regression 0.2005 was a little better still. It is not switched in: it was
+  not the validation choice, and it gives no expected goals or scorelines.
+- Elo numbers drift down over the years in both leagues (promoted clubs enter at the relegated
+  clubs' rating and lose more than they win), so read them relative to each other, not to 1500.
 
 ## Champions League
 
@@ -318,7 +361,8 @@ src/build_tables.py matches, team_match, fixtures
 src/features.py    leakage-safe features
 src/models.py      models + tuning on the validation season
 src/evaluate.py    metrics, bootstrap intervals, calibration, final evaluation
-src/predict.py     CLI: next fixture -> prediction (--competition ucl -> src/predict_ucl.py)
+src/leagues.py     La Liga / Premier League settings (DataHub slug, Highlightly id, time zone, file names)
+src/predict.py     CLI: next fixture -> prediction (--competition epl; ucl -> src/predict_ucl.py)
 src/names_europe.py club identities across leagues and sources
 src/europe.py      UCL + domestic tables, validation
 src/euro_elo.py    cross-league Elo + tuning

@@ -73,14 +73,57 @@ CANONICAL: frozenset[str] = frozenset(ALIASES.values())
 # A canonical name is always a valid spelling of itself.
 ALIASES.update({c: c for c in CANONICAL})
 
+# Premier League: DataHub short names, Highlightly names and common short forms -> canonical name
+EPL_ALIASES: dict[str, str] = {
+    "Birmingham": "Birmingham City",
+    "Blackburn": "Blackburn Rovers",
+    "Bolton": "Bolton Wanderers",
+    "Bradford": "Bradford City",
+    "Cardiff": "Cardiff City",
+    "Charlton": "Charlton Athletic",
+    "Coventry": "Coventry City",
+    "Derby": "Derby County",
+    "Huddersfield": "Huddersfield Town",
+    "Hull": "Hull City",
+    "Ipswich": "Ipswich Town",
+    "Leeds": "Leeds United",
+    "Leicester": "Leicester City",
+    "Luton": "Luton Town",
+    "Man City": "Manchester City",
+    "Man United": "Manchester United",
+    "Man Utd": "Manchester United",
+    "Newcastle": "Newcastle United",
+    "Norwich": "Norwich City",
+    "Nott'm Forest": "Nottingham Forest",
+    "Oldham": "Oldham Athletic",
+    "QPR": "Queens Park Rangers",
+    "Sheffield Weds": "Sheffield Wednesday",
+    "Spurs": "Tottenham",
+    "Stoke": "Stoke City",
+    "Swansea": "Swansea City",
+    "Swindon": "Swindon Town",
+    "West Brom": "West Bromwich Albion",
+    "West Ham": "West Ham United",
+    "Wigan": "Wigan Athletic",
+    "Wolves": "Wolverhampton Wanderers",
+    # same spelling in every source
+    **{n: n for n in ["Arsenal", "Aston Villa", "Barnsley", "Blackpool", "Bournemouth", "Brentford", "Brighton",
+                      "Burnley", "Chelsea", "Crystal Palace", "Everton", "Fulham", "Liverpool", "Middlesbrough",
+                      "Portsmouth", "Reading", "Sheffield United", "Southampton", "Sunderland", "Tottenham",
+                      "Watford", "Wimbledon"]},
+}
+EPL_CANONICAL: frozenset[str] = frozenset(EPL_ALIASES.values())
+EPL_ALIASES.update({c: c for c in EPL_CANONICAL})
+
 
 class UnmappedTeamError(KeyError):
     """Raised when a raw team name has no entry in ALIASES."""
 
 
-def check_mapped(names: Iterable[str]) -> None:
-    """Raise UnmappedTeamError listing every raw name missing from ALIASES."""
-    missing = sorted({n for n in names if n not in ALIASES})
+def check_mapped(names: Iterable[str], aliases: dict[str, str] | None = None) -> None:
+    """Raise UnmappedTeamError listing every raw name missing from the alias table (default: La Liga)."""
+    aliases = ALIASES if aliases is None else aliases
+    missing = sorted({n for n in names if n not in aliases})
     if missing:
         raise UnmappedTeamError(f"Unmapped team names (add to src/names.py): {missing}")
 

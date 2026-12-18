@@ -1,7 +1,7 @@
 """Download and cache raw data under data/raw/.
 
 Sources:
-- DataHub La Liga CSVs (mirror of football-data.co.uk, odds columns removed).
+- DataHub La Liga and Premier League CSVs (mirror of football-data.co.uk, odds columns removed).
   One file per season, 1993-94 to 2025-26.
 - Highlightly API: current-season results and fixtures (free tier, 100 calls/day).
 
@@ -18,10 +18,12 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from src.leagues import LALIGA, League
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 DATAHUB_DIR = RAW_DIR / "datahub_laliga"
-DATAHUB_URL = "https://datahub.io/football/spanish-la-liga/_r/-/season-{code}.csv"
+DATAHUB_URL = "https://datahub.io/football/{slug}/_r/-/season-{code}.csv"
 
 FIRST_SEASON_START = 1993  # 1993-94 is the earliest season on DataHub
 LAST_SEASON_START = 2025   # 2025-26 is the latest complete season on DataHub
@@ -81,12 +83,13 @@ def fetch(url: str, dest: Path) -> bool:
     return True
 
 
-def download_datahub(first: int = FIRST_SEASON_START, last: int = LAST_SEASON_START) -> list[Path]:
-    """Download every DataHub La Liga season in [first, last]. Fails loudly on errors."""
+def download_datahub(first: int = FIRST_SEASON_START, last: int = LAST_SEASON_START,
+                     league: League = LALIGA) -> list[Path]:
+    """Download every DataHub season of a league in [first, last]. Fails loudly on errors."""
     paths = []
     for year in range(first, last + 1):
-        dest = DATAHUB_DIR / f"season-{season_code(year)}.csv"
-        url = DATAHUB_URL.format(code=season_code(year))
+        dest = league.raw_dir / f"season-{season_code(year)}.csv"
+        url = DATAHUB_URL.format(slug=league.datahub_slug, code=season_code(year))
         try:
             downloaded = fetch(url, dest)
         except urllib.error.HTTPError as e:
@@ -123,7 +126,7 @@ def download_highlightly_season(start_year: int, max_age_h: float = HIGHLIGHTLY_
 
 
 def fetch_season_stats(start_year: int, max_calls: int = STATS_MAX_CALLS_PER_RUN,
-                       teams: set[str] | None = None) -> int:
+                       teams: set[str] | None = None, league: League = LALIGA) -> int:
     """Fetch per-match statistics for finished matches, 1 call each, cached forever.
 
     teams: only matches involving these canonical team names (None = all).
@@ -132,16 +135,16 @@ def fetch_season_stats(start_year: int, max_calls: int = STATS_MAX_CALLS_PER_RUN
     Returns the number of network calls made.
     """
     from src.api_client import BudgetExceededError, cached, get
-    from src.names import ALIASES
 
-    season = json.loads(highlightly_season_path(start_year).read_text(encoding="utf-8"))
+    aliases = league.aliases
+    season = json.loads(highlightly_season_path(start_year, league.highlightly_id).read_text(encoding="utf-8"))
     finished = [
         m["id"] for m in season
         if m["state"]["description"] == "Finished"
-        and (teams is None or {ALIASES.get(m["homeTeam"]["name"]), ALIASES.get(m["awayTeam"]["name"])} & teams)
+        and (teams is None or {aliases.get(m["homeTeam"]["name"]), aliases.get(m["awayTeam"]["name"])} & teams)
     ]
     todo = [i for i in finished if cached("highlightly", f"/statistics/{i}") is None]
-    print(f"{season_label(start_year)} stats: {len(finished) - len(todo)}/{len(finished)} cached, "
+    print(f"{league.name} {season_label(start_year)} stats: {len(finished) - len(todo)}/{len(finished)} cached, "
           f"{len(todo)} to fetch (cap {max_calls} this run)")
     done = 0
     for match_id in todo[:max_calls]:
@@ -323,17 +326,25 @@ def highlightly_season_path(start_year: int, league_id: int = HIGHLIGHTLY_LALIGA
 
 
 def main() -> None:
+    from src.leagues import LEAGUES
+
     parser = argparse.ArgumentParser(description="Download and cache raw data.")
+    parser.add_argument("--league", choices=sorted(LEAGUES), default="laliga")
     parser.add_argument("--first", type=int, default=FIRST_SEASON_START)
     parser.add_argument("--last", type=int, default=LAST_SEASON_START)
     parser.add_argument("--no-current", action="store_true", help="skip the Highlightly current season")
     parser.add_argument("--europe", action="store_true", help="also download openfootball UCL + domestic leagues")
     parser.add_argument("--refresh-leagues", action="store_true",
                         help="with --europe: current domestic seasons from Highlightly (~18 calls)")
-    parser.add_argument("--stats-max-calls", type=int, default=STATS_MAX_CALLS_PER_RUN,
-                        help="max Highlightly calls for per-match stats this run (0 = skip)")
+    parser.add_argument("--stats-max-calls", type=int, default=None,
+                        help=f"max Highlightly calls for per-match stats this run (0 = skip; default "
+                             f"{STATS_MAX_CALLS_PER_RUN} for La Liga, 0 for the Premier League, whose "
+                             "current-season stats are fetched on demand by predictions)")
     args = parser.parse_args()
-    download_datahub(args.first, args.last)
+    league = LEAGUES[args.league]
+    stats_max = args.stats_max_calls if args.stats_max_calls is not None else (
+        STATS_MAX_CALLS_PER_RUN if league.key == "laliga" else 0)
+    download_datahub(args.first, args.last, league)
     if args.europe:
         download_openfootball()
         if not args.no_current:
@@ -342,9 +353,9 @@ def main() -> None:
             if args.refresh_leagues:
                 download_highlightly_domestic()
     if not args.no_current:
-        download_highlightly_season(CURRENT_SEASON_START)
-        if args.stats_max_calls > 0:
-            fetch_season_stats(CURRENT_SEASON_START, args.stats_max_calls)
+        download_highlightly_season(CURRENT_SEASON_START, league_id=league.highlightly_id)
+        if stats_max > 0:
+            fetch_season_stats(CURRENT_SEASON_START, stats_max, league=league)
 
 
 if __name__ == "__main__":
