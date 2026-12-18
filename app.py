@@ -211,7 +211,8 @@ with tab_history:
         s2.metric("Matches played", len(played))
         s3.metric("Most likely outcome right", f"{played.correct.mean():.0%}" if len(played) else "–")
         s4.metric("Mean RPS (lower is better)", f"{played.rps.mean():.3f}" if len(played) else "–",
-                  help="Ranked probability score. Backtests: 0.198 La Liga, 0.190 Champions League.")
+                  help="Ranked probability score. Backtests: 0.198 La Liga, 0.190 Champions League, "
+                       "0.195 domestic cups.")
         show = v.assign(
             predicted=pd.to_datetime(v.predicted_at_utc).dt.strftime("%Y-%m-%d %H:%M"),
             match=v.home + " vs " + v.away,
