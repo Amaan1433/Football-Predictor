@@ -282,10 +282,18 @@ def download_openfootball_cups() -> None:
     print(f"openfootball pyramids and cups: {counts}")
 
 
+# openfootball stopped mid-season in 2025-26 for these (e.g. Segunda 131 of 462 matches)
+LOWER_FINISHED_FROM_HIGHLIGHTLY = {2025: ("ENG3", "ENG4", "ENG5", "ESP2")}
+
+
 def download_highlightly_lower(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
-    """Current season of the English tiers 2-5 and Segunda (openfootball lacks most of 2026-27)."""
+    """Current season of the English tiers 2-5 and Segunda (openfootball lacks most of 2026-27),
+    plus the finished seasons openfootball has only in part (cached for good)."""
     for league_id in HIGHLIGHTLY_LOWER_IDS.values():
         download_highlightly_season(CURRENT_SEASON_START, max_age_h, league_id=league_id)
+    for year, leagues in LOWER_FINISHED_FROM_HIGHLIGHTLY.items():
+        for key in leagues:
+            download_highlightly_season(year, FINISHED_MAX_AGE_H, league_id=HIGHLIGHTLY_LOWER_IDS[key])
 
 
 def refresh_openfootball_current(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> int:
