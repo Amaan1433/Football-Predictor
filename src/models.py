@@ -3,7 +3,7 @@
 Development protocol (this module's main):
 - train seasons 2006-07..2023-24, choose settings on 2024-25 (validation).
 - 2025-26 is the test season and is never used here.
-Chosen settings are written to models/config.json.
+Chosen settings are written to models/config.json (Premier League: models/epl_config.json).
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from src.features import EloParams, build_features, compute_elo, feature_columns
 from src.ingest import ROOT
 
 SEED = 42
-CONFIG_PATH = ROOT / "models" / "config.json"
+CONFIG_PATH = ROOT / "models" / "config.json"  # La Liga; any league: League.config_path
 TRAIN_SEASONS = ("2006-07", "2023-24")
 VALID_SEASON = "2024-25"
 TEST_SEASON = "2025-26"
@@ -194,11 +194,18 @@ def split(f: pd.DataFrame, train_seasons: tuple[str, str], eval_season: str) -> 
     return train, played[played.season == eval_season]
 
 
+# season_regress widened 2026-12-19 for the Premier League (its best value sat on the old edge, 0.33).
+# home_adv is left alone: the models on top of Elo have their own home intercept, so validation
+# log loss barely moves with it (< 0.0005 across 15..120) and its "best" value is noise.
+ELO_GRID = {"k": [8, 10, 15, 20, 25], "home_adv": [30, 50, 65, 80],
+            "season_regress": [0.0, 0.1, 0.2, 0.33, 0.45, 0.6, 0.8]}
+
+
 def tune_elo(matches: pd.DataFrame) -> tuple[EloParams, pd.DataFrame]:
     """Grid-search Elo settings by validation log loss of the Elo-only model."""
     base = build_features(matches)  # non-Elo columns don't depend on Elo settings
     rows = []
-    for k, h, r in itertools.product([8, 10, 15, 20, 25], [30, 50, 65, 80], [0.0, 0.1, 0.2, 0.33]):
+    for k, h, r in itertools.product(ELO_GRID["k"], ELO_GRID["home_adv"], ELO_GRID["season_regress"]):
         p = EloParams(k=k, home_adv=h, season_regress=r)
         f = base.drop(columns=["home_elo", "away_elo", "elo_diff", "elo_exp_home"]).merge(
             compute_elo(matches.sort_values(["date", "match_id"], kind="stable"), p), on="match_id")
@@ -258,18 +265,21 @@ def develop(matches: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
 
 
 def main() -> None:
+    from src.leagues import LEAGUES
+
     parser = argparse.ArgumentParser(description="Tune models on the validation season.")
-    parser.parse_args()
+    parser.add_argument("--league", choices=sorted(LEAGUES), default="laliga")
+    league = LEAGUES[parser.parse_args().league]
     np.random.seed(SEED)
-    matches = pd.read_csv(MATCHES_PATH, parse_dates=["date"])
+    matches = pd.read_csv(league.processed("matches.csv"), parse_dates=["date"])
     config, results = develop(matches)
-    CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    CONFIG_PATH.write_text(json.dumps(config, indent=2))
-    print(f"Validation season {VALID_SEASON} ({config['splits']['valid_rows']} matches), "
+    league.config_path.parent.mkdir(parents=True, exist_ok=True)
+    league.config_path.write_text(json.dumps(config, indent=2))
+    print(f"{league.name}: validation season {VALID_SEASON} ({config['splits']['valid_rows']} matches), "
           f"trained on {TRAIN_SEASONS[0]}..{TRAIN_SEASONS[1]} ({config['splits']['train_rows']} matches):")
     with pd.option_context("display.width", 200):
         print(results.round(4).to_string(index=False))
-    print(f"\nChosen settings written to {CONFIG_PATH.relative_to(ROOT)}")
+    print(f"\nChosen settings written to {league.config_path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

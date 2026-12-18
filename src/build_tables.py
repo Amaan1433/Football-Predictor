@@ -14,14 +14,14 @@ import numpy as np
 import pandas as pd
 
 from src.api_client import cached
-from src.ingest import CURRENT_SEASON_START, DATAHUB_DIR, ROOT, highlightly_season_path, season_label
-from src.names import check_mapped, ALIASES
+from src.ingest import CURRENT_SEASON_START, ROOT, highlightly_season_path, season_label
+from src.leagues import LALIGA, LEAGUES, League
+from src.names import check_mapped
 
 PROCESSED_DIR = ROOT / "data" / "processed"
-MATCHES_PATH = PROCESSED_DIR / "matches.csv"
-FIXTURES_PATH = PROCESSED_DIR / "fixtures.csv"
-TEAM_MATCH_PATH = PROCESSED_DIR / "team_match.csv"
-LOCAL_TZ = "Europe/Madrid"  # DataHub dates are local match dates
+MATCHES_PATH = LALIGA.processed("matches.csv")  # La Liga; other leagues: league.processed("matches.csv")
+FIXTURES_PATH = LALIGA.processed("fixtures.csv")
+TEAM_MATCH_PATH = LALIGA.processed("team_match.csv")
 
 FIXTURE_COLUMNS = [
     "match_id", "kickoff_utc", "date", "season", "competition", "matchweek",
@@ -42,27 +42,28 @@ def _season_start_from_code(code: str) -> int:
     return 1900 + yy if yy >= 90 else 2000 + yy
 
 
-def load_datahub_season(path: Path) -> pd.DataFrame:
+def load_datahub_season(path: Path, league: League = LALIGA) -> pd.DataFrame:
     """Read one DataHub season CSV into the matches schema."""
     raw = pd.read_csv(path, encoding="latin-1")
     raw = raw.dropna(how="all")
-    check_mapped(pd.concat([raw["HomeTeam"], raw["AwayTeam"]]))
+    aliases = league.aliases
+    check_mapped(pd.concat([raw["HomeTeam"], raw["AwayTeam"]]), aliases)
 
     start = _season_start_from_code(path.stem.split("-")[1])
     df = pd.DataFrame({
         "date": pd.to_datetime(raw["Date"], format="%Y-%m-%d"),
         "season": season_label(start),
-        "competition": "LaLiga",
-        "home_team": raw["HomeTeam"].map(ALIASES),
-        "away_team": raw["AwayTeam"].map(ALIASES),
+        "competition": league.competition,
+        "home_team": raw["HomeTeam"].map(aliases),
+        "away_team": raw["AwayTeam"].map(aliases),
         "home_goals": raw["FTHG"].astype(int),
         "away_goals": raw["FTAG"].astype(int),
         "home_xg": np.nan,  # no permitted xG source wired in yet
         "away_xg": np.nan,
-        "home_shots": raw["HS"],
-        "away_shots": raw["AS"],
-        "home_sot": raw["HST"],
-        "away_sot": raw["AST"],
+        "home_shots": raw.get("HS", np.nan),  # absent in early seasons
+        "away_shots": raw.get("AS", np.nan),
+        "home_sot": raw.get("HST", np.nan),
+        "away_sot": raw.get("AST", np.nan),
         "odds_h": np.nan,  # odds columns are stripped from the DataHub mirror
         "odds_d": np.nan,
         "odds_a": np.nan,
@@ -96,9 +97,9 @@ def _cached_shots(source_id: int, home_id: int) -> tuple[float, float, float, fl
     return by_side["home"][0], by_side["away"][0], by_side["home"][1], by_side["away"][1]
 
 
-def load_highlightly_season(start_year: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+def load_highlightly_season(start_year: int, league: League = LALIGA) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Read the cached Highlightly season. Returns (finished matches, all non-finished rows)."""
-    path = highlightly_season_path(start_year)
+    path = highlightly_season_path(start_year, league.highlightly_id)
     if not path.exists():
         raise FileNotFoundError(f"{path} missing; run `python -m src.ingest` first")
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -112,12 +113,12 @@ def load_highlightly_season(start_year: int) -> tuple[pd.DataFrame, pd.DataFrame
         "home_raw": [m["homeTeam"]["name"] for m in raw],
         "away_raw": [m["awayTeam"]["name"] for m in raw],
     })
-    check_mapped(pd.concat([df.home_raw, df.away_raw]))
-    df["home_team"] = df.home_raw.map(ALIASES)
-    df["away_team"] = df.away_raw.map(ALIASES)
-    df["date"] = df.kickoff_utc.dt.tz_convert(LOCAL_TZ).dt.tz_localize(None).dt.normalize()
+    check_mapped(pd.concat([df.home_raw, df.away_raw]), league.aliases)
+    df["home_team"] = df.home_raw.map(league.aliases)
+    df["away_team"] = df.away_raw.map(league.aliases)
+    df["date"] = df.kickoff_utc.dt.tz_convert(league.tz).dt.tz_localize(None).dt.normalize()
     df["season"] = season_label(start_year)
-    df["competition"] = "LaLiga"
+    df["competition"] = league.competition
 
     fin = df[df.status == "Finished"].copy()
     goals = fin.score.str.split(" - ", expand=True).astype(int)
@@ -161,13 +162,13 @@ def validate_matches(df: pd.DataFrame, complete_seasons: set[str]) -> None:
             raise ValueError(f"{season}: {len(g)} matches but {n} teams (expected {n * (n - 1)})")
 
 
-def build_matches() -> tuple[pd.DataFrame, pd.DataFrame]:
+def build_matches(league: League = LALIGA) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Combine DataHub seasons and the current Highlightly season. Returns (matches, fixtures)."""
-    files = sorted(DATAHUB_DIR.glob("season-*.csv"))
+    files = sorted(league.raw_dir.glob("season-*.csv"))
     if not files:
-        raise FileNotFoundError(f"No raw files in {DATAHUB_DIR}; run `python -m src.ingest` first")
-    hist = pd.concat([load_datahub_season(f) for f in files], ignore_index=True)
-    current, fixtures = load_highlightly_season(CURRENT_SEASON_START)
+        raise FileNotFoundError(f"No raw files in {league.raw_dir}; run `python -m src.ingest --league {league.key}` first")
+    hist = pd.concat([load_datahub_season(f, league) for f in files], ignore_index=True)
+    current, fixtures = load_highlightly_season(CURRENT_SEASON_START, league)
     df = pd.concat([hist, current], ignore_index=True)
     df["match_id"] = make_match_id(df)
     df = df.sort_values(["date", "home_team"], kind="stable").reset_index(drop=True)[MATCH_COLUMNS]
@@ -239,16 +240,18 @@ def report_matches(df: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build processed tables.")
-    parser.parse_args()
+    parser.add_argument("--league", choices=sorted(LEAGUES), default="laliga")
+    league = LEAGUES[parser.parse_args().league]
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-    matches, fixtures = build_matches()
+    matches, fixtures = build_matches(league)
     team_match = build_team_match(matches)
-    matches.to_csv(MATCHES_PATH, index=False)
-    fixtures.to_csv(FIXTURES_PATH, index=False)
-    team_match.to_csv(TEAM_MATCH_PATH, index=False)
-    print(f"Wrote {len(matches)} matches to {MATCHES_PATH.relative_to(ROOT)}")
-    print(f"Wrote {len(team_match)} team-match rows to {TEAM_MATCH_PATH.relative_to(ROOT)}")
-    print(f"Wrote {len(fixtures)} non-finished fixtures to {FIXTURES_PATH.relative_to(ROOT)} "
+    paths = {n: league.processed(f"{n}.csv") for n in ("matches", "fixtures", "team_match")}
+    matches.to_csv(paths["matches"], index=False)
+    fixtures.to_csv(paths["fixtures"], index=False)
+    team_match.to_csv(paths["team_match"], index=False)
+    print(f"Wrote {len(matches)} matches to {paths['matches'].relative_to(ROOT)}")
+    print(f"Wrote {len(team_match)} team-match rows to {paths['team_match'].relative_to(ROOT)}")
+    print(f"Wrote {len(fixtures)} non-finished fixtures to {paths['fixtures'].relative_to(ROOT)} "
           f"(status counts: {fixtures.status.value_counts().to_dict()})\n")
     with pd.option_context("display.width", 200, "display.max_rows", 100, "display.max_columns", None):
         print(report_matches(matches))

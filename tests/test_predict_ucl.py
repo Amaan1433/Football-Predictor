@@ -70,7 +70,7 @@ def test_past_date_forecast_ignores_that_days_results(monkeypatch):
     flipped = matches.copy()
     on_day = flipped.date == day
     flipped.loc[on_day, ["home_goals", "away_goals"]] = flipped.loc[on_day, ["away_goals", "home_goals"]].to_numpy() + [5, 0]
-    monkeypatch.setattr(pr, "build_matches", lambda: (flipped, fixtures))
+    monkeypatch.setattr(pr, "build_matches", lambda *a, **k: (flipped, fixtures))
     after = pr.predict_date_laliga(day, offline=True)
     cols = ["home win", "draw", "away win", "xG"]
     pd.testing.assert_frame_equal(base[cols], after[cols])

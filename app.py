@@ -16,8 +16,9 @@ from src import budget
 from src.history import load_history, log_prediction, with_outcomes
 from src.report_pdf import render_pdf
 
-COMPETITIONS = ["La Liga", "Champions League", "Copa del Rey", "Supercopa", "FA Cup", "League Cup"]
-CUPS = COMPETITIONS[2:]
+COMPETITIONS = ["La Liga", "Premier League", "Champions League", "Copa del Rey", "Supercopa", "FA Cup", "League Cup"]
+LEAGUES = ["La Liga", "Premier League"]  # predicted match by match with the same model (src.leagues)
+CUPS = ["Copa del Rey", "Supercopa", "FA Cup", "League Cup"]
 
 st.set_page_config(page_title="Football predictor", page_icon="⚽", layout="wide")
 
@@ -25,9 +26,10 @@ st.set_page_config(page_title="Football predictor", page_icon="⚽", layout="wid
 # ------------------------------------------------------------------ cached lookups (no API calls)
 
 @st.cache_data(ttl=600, show_spinner=False)
-def laliga_teams() -> list[str]:
+def league_teams(name: str) -> list[str]:
     from src.build_tables import build_matches
-    matches, fixtures = build_matches()
+    from src.leagues import by_name
+    matches, fixtures = build_matches(by_name(name))
     cur = matches[matches.season == matches.season.max()]
     return sorted(set(cur.home_team) | set(cur.away_team) | set(fixtures.home_team) | set(fixtures.away_team))
 
@@ -50,11 +52,12 @@ def cup_clubs(competition: str) -> list[str]:
 
 
 @st.cache_data(ttl=600, show_spinner=False)
-def laliga_opponents(team: str) -> set[str]:
+def league_opponents(team: str, name: str) -> set[str]:
     """Both teams of the cached next fixture (the stats part of the cost depends on them)."""
     from src.build_tables import build_matches
+    from src.leagues import by_name
     from src.predict import next_fixture
-    _, fixtures = build_matches()
+    _, fixtures = build_matches(by_name(name))
     fx, _ = next_fixture(fixtures, team, pd.Timestamp(datetime.now(timezone.utc)))
     return {team} | ({fx.home_team, fx.away_team} if fx is not None else set())
 
@@ -62,8 +65,9 @@ def laliga_opponents(team: str) -> set[str]:
 def run_cost(comp: str, team: str, refresh_leagues: bool, offline: bool) -> budget.Cost:
     if offline:
         return budget.Cost()
-    if comp == "La Liga":
-        return budget.laliga_cost(laliga_opponents(team))
+    if comp in LEAGUES:
+        from src.leagues import by_name
+        return budget.league_cost(league_opponents(team, comp), by_name(comp))
     if comp in CUPS:
         return budget.cup_cost(comp, refresh_leagues)
     return budget.ucl_cost(refresh_leagues)
@@ -71,15 +75,16 @@ def run_cost(comp: str, team: str, refresh_leagues: bool, offline: bool) -> budg
 
 def run_prediction(comp: str, team: str, refresh_leagues: bool, offline: bool) -> tuple[dict | None, str, str | None]:
     """(report, captured log, error message)."""
-    from src.predict import NoFixtureError, TeamNotFoundError, laliga_report
+    from src.leagues import by_name
+    from src.predict import NoFixtureError, TeamNotFoundError, league_report
     from src.predict_cup import CupClubNotFoundError, cup_report
     from src.predict_ucl import ClubNotFoundError, ucl_report
 
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf):
-            if comp == "La Liga":
-                rep = laliga_report(team, offline)
+            if comp in LEAGUES:
+                rep = league_report(team, by_name(comp), offline)
             elif comp in CUPS:
                 rep = cup_report(team, comp, offline, refresh_lower=refresh_leagues)
             else:
@@ -108,7 +113,7 @@ tab_predict, tab_history = st.tabs(["Predict", "Dashboard"])
 with tab_predict:
     c1, c2, c3 = st.columns([1, 2, 1])
     comp = c1.radio("Competition", COMPETITIONS)
-    options = laliga_teams() if comp == "La Liga" else cup_clubs(comp) if comp in CUPS else ucl_clubs()
+    options = league_teams(comp) if comp in LEAGUES else cup_clubs(comp) if comp in CUPS else ucl_clubs()
     team = c2.selectbox("Team", options, index=options.index("Real Madrid") if "Real Madrid" in options else 0)
     refresh_leagues = False
     if comp == "Champions League":
@@ -211,7 +216,7 @@ with tab_history:
         s2.metric("Matches played", len(played))
         s3.metric("Most likely outcome right", f"{played.correct.mean():.0%}" if len(played) else "–")
         s4.metric("Mean RPS (lower is better)", f"{played.rps.mean():.3f}" if len(played) else "–",
-                  help="Ranked probability score. Backtests: 0.198 La Liga, 0.190 Champions League, "
+                  help="Ranked probability score. Test seasons: 0.198 La Liga, 0.215 Premier League, 0.190 Champions League, "
                        "0.195 domestic cups.")
         show = v.assign(
             predicted=pd.to_datetime(v.predicted_at_utc).dt.strftime("%Y-%m-%d %H:%M"),
