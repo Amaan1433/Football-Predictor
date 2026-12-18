@@ -1,0 +1,21 @@
+{
+  "elo": {
+    "k_league": 15.0,
+    "k_cup": 20.0,
+    "h_league": 20.0,
+    "h_cup": 20.0,
+    "season_regress": 0.3,
+    "tier_gap": 50.0,
+    "outsider_gap": 200.0,
+    "init": 1500.0
+  },
+  "tune_seasons": [
+    "2019-20",
+    "2020-21",
+    "2021-22"
+  ],
+  "league_tune_seasons": [
+    "2016-17",
+    "2017-18"
+  ]
+}
