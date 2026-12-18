@@ -258,6 +258,30 @@ def fetch_cup_extra_time(max_calls: int = 80) -> int:
     return done
 
 
+OPENFOOTBALL_TXT_URL = "https://raw.githubusercontent.com/openfootball/{repo}/master/{season}/{file}.txt"
+CUP_DATA_FIRST_SEASON_START = 2014  # warm-up seasons before the first cup seasons (England 2018-19, Spain 2020-21)
+# (repo, local country code) -> files per season; a file a season does not have is cached as '.missing'
+OPENFOOTBALL_PYRAMIDS = {
+    ("england", "ENG"): ["1-premierleague", "2-championship", "3-league1", "4-league2", "5-nationalleague",
+                         "facup", "eflcup"],
+    ("espana", "ESP"): ["1-liga", "2-liga2", "cup"],
+}
+
+
+def download_openfootball_cups() -> None:
+    """English and Spanish league pyramids and domestic cups (openfootball text files, CC0), cached."""
+    counts: dict[str, int] = {}
+    for (repo, country), files in OPENFOOTBALL_PYRAMIDS.items():
+        for y in range(CUP_DATA_FIRST_SEASON_START, CURRENT_SEASON_START):  # current season comes from Highlightly
+            for f in files:
+                url = OPENFOOTBALL_TXT_URL.format(repo=repo, season=season_label(y), file=f)
+                status = fetch_optional(url, OPENFOOTBALL_DIR / "pyramids" / country / f"{season_label(y)}_{f}.txt")
+                counts[status] = counts.get(status, 0) + 1
+                if status in ("downloaded", "missing"):
+                    time.sleep(REQUEST_DELAY_S / 2)
+    print(f"openfootball pyramids and cups: {counts}")
+
+
 def download_highlightly_lower(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
     """Current season of the English tiers 2-5 and Segunda (openfootball lacks most of 2026-27)."""
     for league_id in HIGHLIGHTLY_LOWER_IDS.values():
