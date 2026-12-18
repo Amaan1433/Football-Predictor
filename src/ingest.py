@@ -222,6 +222,42 @@ def download_highlightly_cups(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
             download_highlightly_season(year, age, league_id=HIGHLIGHTLY_CUP_IDS[cup])
 
 
+def is_fa_cup_qualifying(rnd: str | None) -> bool:
+    """FA Cup rounds before Round 1 (6th-10th tier clubs; the cup model starts at Round 1)."""
+    return rnd is not None and ("Qualifying" in rnd or "Preliminary" in rnd)
+
+
+def fetch_cup_extra_time(max_calls: int = 80) -> int:
+    """Match details for cup matches decided in extra time (1 call each, cached forever).
+
+    Only 'Finished after extra time': the listing has the after-extra-time score there, while
+    shoot-out matches are listed with their 90-minute score. FA Cup qualifying rounds are skipped.
+    Resumable; stops after max_calls or at the daily budget. Returns the network calls made.
+    """
+    from src.api_client import BudgetExceededError, cached, get
+
+    todo = []
+    for cup, seasons in CUP_SEASONS.items():
+        for year in seasons:
+            for m in json.loads(highlightly_season_path(year, HIGHLIGHTLY_CUP_IDS[cup]).read_text(encoding="utf-8")):
+                if m["state"]["description"] != "Finished after extra time":
+                    continue
+                if cup == "FA Cup" and is_fa_cup_qualifying(m.get("round")):
+                    continue
+                if cached("highlightly", f"/matches/{m['id']}") is None:
+                    todo.append(m["id"])
+    done = 0
+    for match_id in todo[:max_calls]:
+        try:
+            get("highlightly", f"/matches/{match_id}")
+        except BudgetExceededError as e:
+            print(f"Stopped: {e}")
+            break
+        done += 1
+    print(f"Cup extra-time details: {done} fetched, {len(todo) - done} still missing")
+    return done
+
+
 def download_highlightly_lower(max_age_h: float = HIGHLIGHTLY_MAX_AGE_H) -> None:
     """Current season of the English tiers 2-5 and Segunda (openfootball lacks most of 2026-27)."""
     for league_id in HIGHLIGHTLY_LOWER_IDS.values():
